@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Training Schedule Planner | Week 1</title><style>
+*{box-sizing:border-box}body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+[hidden]{display:none!important}p,h2,h3,dl,dd,fieldset{margin:0}
+.section{padding:40px 5% 0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:'';display:block;width:160px;max-width:100%;border-top:2px solid #0070F0;margin:15px 0 18px}
+h3{display:flex;gap:15px;align-items:center;font:bold 20px/1.3 Arial,sans-serif;color:#002855;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card,.shift{min-width:0;background:white;border:1px solid #EEF6F9;border-radius:16px;padding:26px 28px;box-shadow:0 5px 18px rgba(0,40,85,.08)}
+ol,ul{padding-left:22px;margin:0}li+li{margin-top:10px}li::marker{font-weight:bold;color:#0070F0}
+ol strong,.outlook strong{color:#002855}
+
+.field-label,.duration-label,dt{display:block;color:#002855;font-weight:bold;margin-bottom:5px}
+input,select,button{font:16px/1.4 Arial,sans-serif;color:#002855}
+input,select{min-width:0;width:100%;height:46px;background:white;border:1px solid #829bb0;border-radius:8px;padding:0 10px}
+select:disabled{background:#EEF6F9;opacity:1;color:#435a72}
+.zone-help{margin-top:6px}.band{margin-top:40px;padding:32px 5%;background:#EEF6F9}
+.shifts{display:grid;gap:18px;margin-top:20px}
+.shift{position:relative;padding:22px 24px;min-inline-size:0}
+legend{position:absolute;top:0;bottom:0;display:flex;align-items:center;font:bold 20px Arial;color:#002855;padding:0}
+.shift-fields{margin-left:100px;display:grid;grid-template-columns:1.25fr 1fr 1fr .55fr;gap:16px;align-items:end}
+label{display:block;min-width:0}.duration{text-align:center}output{display:block;color:#002855;font-weight:bold;line-height:46px}
+.overview{margin-top:24px;align-items:start}
+.rules p,.schedule-tip{border-left:3px solid #97E152;padding-left:16px;margin-top:18px}
+.progress>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+dd{color:#002855;font-weight:bold}.track{background:#EEF6F9;height:16px;border-radius:16px;overflow:hidden;margin:18px 0 24px}
+#hours-bar{display:block;width:0;height:100%;background:#97E152;border-radius:inherit;transition:width .25s}
+.actions,.day-tabs{display:flex;gap:12px;flex-wrap:wrap}
+button{border:1px solid transparent;padding:11px 22px;border-radius:32px;background:#97E152;color:#001731;font-weight:bold;cursor:pointer}
+.reset-button,.day-tabs button{background:white;border-color:#002855}
+button:hover,.day-tabs button[aria-selected=true],.day-tabs button:hover{background:#002855;color:white}
+:focus-visible{outline:3px solid #0070F0;outline-offset:3px}
+.row-error,.feedback[data-state=error]{color:#9f2635}[aria-invalid=true]{border:2px solid #9f2635}
+.row-error,.feedback{margin-top:12px}.feedback[data-state=success]{border-left:4px solid #97E152;padding-left:12px}
+.day-tabs{margin:22px 0}.event{padding:24px;background:#EEF6F9}.event h3{margin-bottom:4px}.event>p:first-of-type{font-weight:bold;margin-bottom:16px}.workshop-note,.schedule-tip p+p{margin-top:14px}
+.schedule-approval{padding:32px 5% 40px;text-align:center}
+#approval-dialog{width:min(94vw,590px);max-height:90vh;overflow:auto;padding:0;border:0;border-radius:16px;box-shadow:0 18px 60px #00173140;color:#001731;font:16px/1.65 Arial,sans-serif}
+#approval-dialog::backdrop{background:rgba(0,23,49,.65)}
+#approval-dialog h2{background:#002855;color:white;padding:22px 6%;text-transform:none}
+#approval-dialog h2:after{margin-bottom:0;border-color:#97E152}
+.approval-content{padding:24px 6% 28px}
+.approval-content ul{margin:12px 0 20px}
+#approval-help{margin-top:14px}
+#confirm-approval:disabled{background:#eef6f9;color:#435a72;cursor:not-allowed}
+#approval-dialog input{font:16px Arial,sans-serif}
+.build-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;width:100%;gap:24px;margin:22px 0 36px}
+.setup-fields{display:grid;gap:10px;min-width:0}
+.setup-fields input,.setup-fields select{height:42px}
+.setup-fields .field-label{margin-bottom:3px}
+.setup-fields .zone-help{margin-top:4px;line-height:1.35}
+.build-row .card{padding:18px 22px}
+.build-row h3{margin-bottom:12px;gap:12px}
+.build-row h3 img{width:36px!important;height:36px!important}
+.build-row .progress>div{margin-bottom:6px}
+.build-row dt{margin:0}
+.build-row .track{height:12px;margin:12px 0 0}
+@media(max-width:760px){.grid.build-row{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:32px}.setup-fields{grid-template-columns:minmax(0,1fr)}}
+
+.actions{margin-top:24px}
+
+
+
+#requirements{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 36px}
+#requirements li{margin:0}
+body,body *,input,button,select,option,output{font-family:Arial,sans-serif}
+body,button,select,input,option,output,legend,label,li,p,dt,dd{font-size:16px}
+legend{font:bold 20px/1.3 Arial,sans-serif}
+input::-webkit-datetime-edit{font:16px Arial,sans-serif}
+#outlook-heading{scroll-margin-top:20px}
+@media(max-width:940px){legend{position:static;float:left;margin-bottom:12px}.shift-fields{clear:both;margin:0;gap:10px}.overview{grid-template-columns:1fr}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.card,.shift{padding:20px}.shift-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.day-field,.duration{grid-column:1/-1}.duration{display:flex;align-items:center;gap:10px}.duration-label{margin:0}output{line-height:1.65}select{padding:0 3px}}
+@media(max-width:370px){.shift-fields{grid-template-columns:1fr}}
+@media(min-width:1000px){
+ .setup-fields .zone-field,.setup-fields .date-field{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;column-gap:12px}
+ .setup-fields .field-label{margin:0}
+ .setup-fields p{grid-column:1/-1}
+ .setup-fields{gap:16px}
+}
+#training-date-help{text-align:center;margin-top:12px}
+#submit-schedule{font:bold 20px/1.3 Arial,sans-serif;padding:17px 36px;max-width:100%;border-radius:48px}
+.demo{margin:32px auto;width:100%;max-width:680px}
+.demo h3{justify-content:center;text-align:center}
+.demo-frame{aspect-ratio:16/9;background:#002855;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px}
+.demo-frame svg{width:56px;height:56px;color:#97E152}
+</style></head>
+<body><main id="training-planner">
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 1</div>
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:17px 0">Training Schedule Planner</h1>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+<div style="margin-top:14px;padding:26px 5% 0">
+<h3 style="font:bold 24px/1.3 Arial,sans-serif;color:#002855;margin:0">LEARNING OBJECTIVE</h3>
+<ul style="margin:10px 0 0;padding-left:22px;color:#0070F0;font-size:16px;line-height:1.65"><li style="margin-bottom:6px"><span style="color:#001731">Build a 10-hour weekly training schedule across three days and set up recurring Training blocks in Outlook using your local time zone.</span></li></ul></div>
+<section class="section rules" aria-labelledby="rules-heading">
+          <h2 id="rules-heading">Schedule requirements</h2><ul id="requirements"></ul>
+          <p><strong>Note:</strong> You may need to make small adjustments to your schedule in some weeks to fit orientation, live instruction, or meetings. These sessions count toward your 10 training hours.</p>
+        </section>
+<section class="section" aria-labelledby="zone-heading">
+<h2 id="zone-heading">Set up your Outlook time zones</h2>
+<div class="card"><ol><li>Open Outlook with your WGU account. On the left, select <strong>Calendar</strong>, usually the second icon down.</li><li>In the upper-right corner, select the <strong>three dots (…)</strong> and choose <strong>Settings</strong>. If you see a Settings gear, you can open Settings directly.</li><li>In the Settings window, choose <strong>Calendar</strong> on the left, then <strong>View</strong>. Under <strong>Time zones</strong>, use <strong>Display my calendar in my time zone</strong> to confirm or select your local time zone. Give it a label such as <strong>PST</strong>, <strong>CST</strong>, <strong>MST</strong>, or <strong>EST</strong>.</li><li>Select <strong>Add time zone</strong>. Add <strong>Mountain Time (US &amp; Canada)</strong> or search for <strong>Denver</strong>. Label it <strong>MST</strong>, select <strong>Show in calendar</strong>, and save. If Mountain Time is already your primary zone, you only need it once.</li></ol></div></section>
+
+<section class="band" aria-labelledby="schedule-heading">
+<h2 id="schedule-heading">Build your training schedule</h2>
+<p id="schedule-help">Select your time zone and enter your official start date. Choose three different training days and set each shift’s start and end times in <strong>your local time</strong>, on the hour or half hour. When your shifts total 10 hours, select <strong>Check my schedule</strong> for Outlook instructions.</p><p class="row-error" id="planner-loading">If the planner fields don’t appear, open this HTML file directly in a browser with JavaScript enabled.</p>
+<div id="planner" hidden>
+          <div class="grid build-row"><div class="setup-fields"><div class="settings"><div class="zone-field">
+        <label for="time-zone"><span class="field-label">Your time zone</span></label>
+        <select id="time-zone" aria-describedby="zone-error">
+          <option value="">Select your local time zone</option>
+          <option value="Pacific/Honolulu">Hawaii (HST)</option>
+          <option value="America/Anchorage">Alaska (AKST)</option>
+          <option value="America/Los_Angeles">Pacific (PST)</option>
+          <option value="America/Phoenix">Arizona (MST)</option>
+          <option value="America/Denver">Mountain (MST)</option>
+          <option value="America/Chicago">Central (CST)</option>
+          <option value="America/New_York">Eastern (EST)</option>
+        </select>
+        
+        <p class="row-error" id="zone-error" hidden>Choose your local time zone to see available shift times.</p>
+      </div></div>
+<div class="date-field">
+            <label class="field-label" for="training-start">Training start date</label>
+            <input type="date" id="training-start" aria-describedby="training-date-help training-date-error" required>
+            <p class="zone-help" id="training-date-help">Use your official start date (the day of orientation).</p>
+            <p class="row-error" id="training-date-error" hidden>Enter your training start date.</p>
+          </div>
+          </div><section class="card" aria-labelledby="summary-heading">
+          <h3 id="summary-heading"><img src="data:image/png;base64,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" alt="" width="48" height="48" style="display:block;flex:none;width:48px;height:48px;border-radius:50%">Schedule summary</h3>
+          <dl class="progress">
+            <div><dt>Weekly hours</dt><dd id="weekly-total">0 of 10 hours</dd></div>
+            <div><dt>Training days</dt><dd id="day-total">0 of 3 days</dd></div>
+          </dl>
+          <div class="track" aria-hidden="true"><span id="hours-bar"></span></div>
+        </section></div><div class="shifts" id="shifts"></div>
+          <div class="actions">
+            <button type="button" id="check-schedule">Check my schedule</button>
+            <button type="button" class="reset-button" id="reset-schedule">Reset</button>
+          </div>
+          <div class="feedback" id="feedback" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        </div>
+
+</section>
+<section class="outlook section" id="outlook" aria-labelledby="outlook-heading" hidden>
+      <h2 id="outlook-heading" tabindex="-1">Add your schedule to Outlook</h2>
+      <div class="divider"></div>
+      <p class="intro">See the video below for a demonstration on adding your office hours. Step-by-step directions can be found underneath. Once your calendar is set, click the <strong>submit schedule for approval</strong> button.</p>
+      <section class="demo" aria-labelledby="demo-title">
+        <h3 id="demo-title">Video demonstration: Setting up training blocks in Outlook</h3>
+        <!-- Replace the demo-frame div with the video embed when available. -->
+        <div class="demo-frame">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="42" height="30" rx="4"/><path d="M20 17L31 24L20 31Z" fill="currentColor"/></svg>
+          <span>Video coming soon</span>
+        </div>
+      </section>
+      <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Outlook directions by training day"></div>
+      <div id="event-steps"></div>
+      <aside class="schedule-tip" aria-label="Adjusting your training blocks">
+        <p><strong>Tip:</strong> If a workshop requires a schedule change, hover over the bottom center of that week’s Training block in Outlook until a dot appears. When your cursor changes, click and drag the dot up to shorten the block or down to extend it. If Outlook asks, apply the change to that event only.</p>
+      </aside>
+      </section>
+<div class="schedule-approval">
+  <button type="button" id="submit-schedule" aria-haspopup="dialog" aria-controls="approval-dialog">Submit your schedule for approval</button>
+</div>
+<dialog id="approval-dialog" aria-labelledby="approval-title">
+  <h2 id="approval-title" tabindex="-1" autofocus>Confirm your training schedule</h2>
+  <div class="approval-content">
+    <p>By submitting my schedule for approval, I have confirmed that:</p>
+    <ul>
+      <li>My training hours are on my calendar for the next four weeks.</li>
+      <li>During these hours I will be at my laptop and available, working on training tasks.</li>
+      <li>I will not adjust my training hours without approval from the training supervisor.</li>
+    </ul>
+    <label for="approval-name" class="field-label">Your name</label>
+    <input id="approval-name" name="name" type="text" autocomplete="name" required placeholder="Enter your full name">
+    <div class="actions">
+      <button type="button" class="reset-button" id="cancel-approval">Cancel</button>
+      <!-- Connect the automation to this button and remove disabled when ready. -->
+      <button type="button" id="confirm-approval" disabled aria-describedby="approval-help">Submit for approval</button>
+    </div>
+    <p id="approval-help">Submission is not yet available. No information has been sent.</p>
+  </div>
+</dialog>
+</main>
+<template id="shift-template">
+    <fieldset class="shift">
+      <legend></legend>
+      <div class="shift-fields">
+        <label class="day-field"><span class="field-label">Day</span><select data-field="day" required></select></label>
+        <label><span class="field-label">Start</span><select data-field="start" required disabled></select></label>
+        <label><span class="field-label">End</span><select data-field="end" required disabled></select></label>
+        <div class="duration"><span class="duration-label">Hours</span><output>—</output></div>
+      </div>
+      <p class="row-error" hidden></p>
+    </fieldset>
+  </template>
+<script>
+    const settings = {
+      recurrenceDays: 29,
+      opens: 12 * 60,
+      closes: 20 * 60,
+      total: 10 * 60,
+      minimum: 3 * 60,
+      maximum: 5 * 60,
+      interval: 30,
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+    };
+
+    const mountainZone = 'America/Denver';
+    const dateParts = new Intl.DateTimeFormat('en-CA', {
+      year: 'numeric', month: '2-digit', day: '2-digit', timeZone: mountainZone,
+    });
+    const mountainClock = new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric', hourCycle: 'h23', timeZone: mountainZone,
+    });
+    const zonesWithSeasonalDifferences = ['America/Phoenix', 'Pacific/Honolulu'];
+    const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const weekdayOrder = weekdays.slice(1).concat('Sunday');
+    const dayMilliseconds = 86400000;
+    const dateLabel = new Intl.DateTimeFormat('en-US', {
+      month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+    });
+
+    function timeLabel(minutes) {
+      const clock = ((minutes % 1440) + 1440) % 1440;
+      const hour = Math.floor(clock / 60);
+      const minute = clock % 60;
+      const time = minute ? `${hour % 12 || 12}:${String(minute).padStart(2, '0')}` : String(hour % 12 || 12);
+      return `${time} ${hour < 12 ? 'AM' : 'PM'}`;
+    }
+
+    function durationLabel(minutes) {
+      const hours = Math.floor(minutes / 60);
+      const remainder = minutes % 60;
+      return remainder ? `${hours}h ${remainder}m` : `${hours}h`;
+    }
+
+    function summarize(shifts) {
+      return {
+        total: shifts.reduce((sum, shift) => sum + Math.max(0, shift.duration ?? 0), 0),
+        days: new Set(shifts.filter(shift => settings.days.includes(shift.day)).map(shift => shift.day)).size,
+      };
+    }
+
+    function validate(shifts) {
+      const rows = shifts.map(shift => {
+        if (!settings.days.includes(shift.day)) {
+          return { message: 'Choose an approved training day.', fields: ['day'] };
+        }
+        if (shifts.filter(other => other.day === shift.day).length > 1) {
+          return { message: 'Choose a different day for each shift.', fields: ['day'] };
+        }
+        const missing = ['start', 'end'].filter(field => shift[field] === null);
+        if (missing.length) {
+          return { message: 'Choose a start and end time.', fields: missing };
+        }
+        if (shift.start % settings.interval !== 0 || shift.end % settings.interval !== 0) {
+          return { message: 'Choose start and end times on the hour or half hour.', fields: ['start', 'end'] };
+        }
+        if (shift.start < settings.opens || shift.end > settings.closes || shift.end <= shift.start) {
+          return { message: `Choose an end time after the start. The shift must fit within ${timeLabel(settings.opens)}–${timeLabel(settings.closes)} MT.`, fields: ['start', 'end'] };
+        }
+        if (shift.duration < settings.minimum || shift.duration > settings.maximum) {
+          return { message: `This shift is ${durationLabel(shift.duration)}. Each shift must be ${settings.minimum / 60}–${settings.maximum / 60} hours.`, fields: ['start', 'end'] };
+        }
+        return null;
+      });
+      const errors = [];
+      const { total } = summarize(shifts);
+      if (total !== settings.total) {
+        errors.push(`Your shifts add up to ${durationLabel(total)}. Adjust them to total exactly ${settings.total / 60} hours.`);
+      }
+      return { rows, errors, valid: rows.every(error => error === null) && errors.length === 0 };
+    }
+
+    function parseDate(value) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+      const date = new Date(`${value}T00:00:00Z`);
+      return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value ? date : null;
+    }
+
+    function addDays(date, days) {
+      return new Date(+date + days * dayMilliseconds);
+    }
+
+    function firstShiftDate(start, day) {
+      return addDays(start, (weekdays.indexOf(day) - start.getUTCDay() + 7) % 7);
+    }
+
+    function currentWeekStart() {
+      const parts = Object.fromEntries(dateParts.formatToParts(new Date()).map(part => [part.type, part.value]));
+      const today = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
+      return addDays(today, -weekdayOrder.indexOf(weekdays[today.getUTCDay()]));
+    }
+
+    function localMinutes(date, minutes, timeZone) {
+      // Calculate Denver's offset for the selected weekday. These training shifts
+      // take place after noon, away from the daylight-saving clock change.
+      const noonUTC = new Date(+date + 12 * 60 * 60 * 1000);
+      const mountainHour = Number(mountainClock.formatToParts(noonUTC).find(part => part.type === 'hour').value);
+      const instant = new Date(+date + (minutes + (12 - mountainHour) * 60) * 60000);
+      const clock = new Intl.DateTimeFormat('en-US', {
+        hour: 'numeric', minute: '2-digit', hourCycle: 'h23', timeZone,
+      });
+      const parts = Object.fromEntries(clock.formatToParts(instant).map(part => [part.type, part.value]));
+      return Number(parts.hour) * 60 + Number(parts.minute);
+    }
+
+    function element(tag, content, className) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (content) node.textContent = content;
+      return node;
+    }
+
+    function step(list, before, highlighted, after = '') {
+      const item = element('li', before);
+      if (highlighted) item.append(element('strong', highlighted), after);
+      list.append(item);
+    }
+
+    const form = document.querySelector('#planner');
+    const status = document.querySelector('#feedback');
+    const outlook = document.querySelector('#outlook');
+    const zone = document.querySelector('#time-zone');
+    const zoneError = document.querySelector('#zone-error');
+    const trainingStart = document.querySelector('#training-start');
+    const dateError = document.querySelector('#training-date-error');
+    const outlookHeading = document.querySelector('#outlook-heading');
+    const eventSteps = document.querySelector('#event-steps');
+    const dayTabs = document.querySelector('#day-tabs');
+    const requirements = document.querySelector('#requirements');
+    const template = document.querySelector('#shift-template');
+    const shiftCount = 3;
+    let approvedShifts = null;
+    let activeDay = null;
+
+    const rowElements = Array.from({ length: shiftCount }, (_, index) => {
+      const row = template.content.firstElementChild.cloneNode(true);
+      row.querySelector('legend').textContent = `Shift ${index + 1}`;
+      const error = row.querySelector('.row-error');
+      error.id = `shift-error-${index + 1}`;
+      for (const field of row.querySelectorAll('select')) {
+        field.setAttribute('aria-describedby', error.id);
+      }
+
+      const day = row.querySelector('[data-field="day"]');
+      const start = row.querySelector('[data-field="start"]');
+      const end = row.querySelector('[data-field="end"]');
+      day.add(new Option('Select day', ''));
+      settings.days.forEach(name => day.add(new Option(name, name)));
+      document.querySelector('#shifts').append(row);
+      return { day, start, end, error, duration: row.querySelector('output') };
+    });
+
+    for (const rule of [
+      `${settings.total / 60} hours across exactly ${shiftCount} days`,
+      `${settings.days[0]} through ${settings.days.at(-1)}`,
+      `At least ${settings.minimum / 60} hours and no more than ${settings.maximum / 60} hours per shift`,
+      `${timeLabel(settings.opens)}–${timeLabel(settings.closes)} MT training window`,
+    ]) requirements.append(element('li', rule));
+
+    function updateTimeOptions() {
+      const date = parseDate(trainingStart.value);
+      for (const row of rowElements) {
+        const startValue = row.start.value;
+        const endValue = row.end.value;
+        row.start.replaceChildren(new Option('Select time', ''));
+        row.end.replaceChildren(new Option('Select time', ''));
+
+        const ready = Boolean(date && zone.value && settings.days.includes(row.day.value));
+        row.start.disabled = row.end.disabled = !ready;
+        if (!ready) continue;
+
+        const firstDate = firstShiftDate(date, row.day.value);
+        const offset = localMinutes(firstDate, settings.opens, zone.value) - settings.opens;
+        for (let minute = settings.opens; minute <= settings.closes; minute += settings.interval) {
+          // Keep each option value in Mountain Time so schedule checks use the same rules for everyone.
+          const label = timeLabel(minute + offset);
+          if (minute < settings.closes) row.start.add(new Option(label, minute));
+          if (minute > settings.opens) row.end.add(new Option(label, minute));
+        }
+        row.start.value = startValue;
+        row.end.value = endValue;
+      }
+    }
+
+    function readShifts() {
+      return rowElements.map(row => {
+        const start = row.start.value === '' ? null : Number(row.start.value);
+        const end = row.end.value === '' ? null : Number(row.end.value);
+        return {
+          day: row.day.value, start, end,
+          duration: start === null || end === null ? null : end - start,
+        };
+      });
+    }
+
+    function updateSummary(shifts) {
+      const summary = summarize(shifts);
+      shifts.forEach((shift, index) => {
+        rowElements[index].duration.textContent =
+          shift.duration > 0 ? durationLabel(shift.duration) : '—';
+      });
+      document.querySelector('#weekly-total').textContent =
+        `${durationLabel(summary.total)} of ${settings.total / 60}h`;
+      document.querySelector('#day-total').textContent = `${summary.days} of ${shiftCount} days`;
+      document.querySelector('#hours-bar').style.width = `${Math.min(100, summary.total / settings.total * 100)}%`;
+    }
+
+    function paintErrors(errors) {
+      rowElements.forEach((row, index) => {
+        const error = errors[index];
+        row.error.hidden = !error;
+        row.error.textContent = error?.message ?? '';
+        for (const field of ['day', 'start', 'end']) {
+          if (error?.fields.includes(field)) row[field].setAttribute('aria-invalid', 'true');
+          else row[field].removeAttribute('aria-invalid');
+        }
+      });
+    }
+
+    function showStatus(state, title, errors = []) {
+      status.dataset.state = state;
+      status.replaceChildren(element('strong', title));
+      if (errors.length) {
+        const list = element('ul');
+        errors.forEach(error => list.append(element('li', error)));
+        status.append(list);
+      }
+      status.hidden = false;
+    }
+
+    function selectDay(day, focus = false) {
+      activeDay = day;
+      for (const tab of dayTabs.children) {
+        const selected = tab.dataset.day === day;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && focus) tab.focus();
+      }
+      for (const panel of eventSteps.children) {
+        panel.hidden = panel.dataset.day !== day;
+      }
+    }
+
+    function renderOutlook() {
+      dayTabs.replaceChildren();
+      eventSteps.replaceChildren();
+      if (!approvedShifts || !zone.value) return;
+
+      const startDate = parseDate(trainingStart.value);
+      const endDate = addDays(startDate, settings.recurrenceDays);
+      const weekStart = currentWeekStart();
+      const nextWeekStart = addDays(weekStart, 7);
+      const zoneText = zone.selectedOptions[0].textContent;
+      for (const shift of approvedShifts) {
+        const firstDate = firstShiftDate(startDate, shift.day);
+        const suffix = shift.day.toLowerCase();
+        const tab = element('button', shift.day);
+        tab.type = 'button';
+        tab.id = `outlook-tab-${suffix}`;
+        tab.dataset.day = shift.day;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', `outlook-panel-${suffix}`);
+        tab.addEventListener('click', () => selectDay(shift.day));
+        dayTabs.append(tab);
+
+        const event = element('article', '', 'event');
+        event.id = `outlook-panel-${suffix}`;
+        event.dataset.day = shift.day;
+        event.tabIndex = 0;
+        event.setAttribute('role', 'tabpanel');
+        event.setAttribute('aria-labelledby', tab.id);
+        const start = timeLabel(localMinutes(firstDate, shift.start, zone.value));
+        const end = timeLabel(localMinutes(firstDate, shift.end, zone.value));
+        event.append(element('h3', `${shift.day} Training block`), element('p', `${start}–${end} · ${zoneText}`));
+
+        const list = element('ol');
+        const day = `${shift.day}, ${dateLabel.format(firstDate)}`;
+        const inCurrentWeek = firstDate >= weekStart && firstDate < nextWeekStart;
+        step(list, inCurrentWeek ? 'In the current week, select ' : 'Select ', day, ' on your calendar.');
+        step(list, 'Click ', 'New event', ' in the upper-left corner.');
+        step(list, 'Name the event ', 'Training', '.');
+        step(list, 'Click the date and change it to ', day, '.');
+        step(list, 'Enter ', `${start}–${end}`, ` as the start and end times in your time zone (${timeLabel(shift.start)}–${timeLabel(shift.end)} MT).`);
+        const recurring = element('li', 'Click ');
+        recurring.append(
+          element('strong', 'Recurring'), '. Set ',
+          element('strong', 'Repeat every'), ' to ',
+          element('strong', '1 week'), ' and make sure ',
+          element('strong', shift.day), ' is highlighted.',
+        );
+        list.append(recurring);
+        step(list, 'Next to ', 'Until', ' and the dropdown menu, click the trash icon to remove the default date.');
+        step(list, 'Click ', 'Choose an end date', ` and enter ${dateLabel.format(endDate)}.`);
+        step(list, 'Click ', 'Save', '.');
+        event.append(list);
+        if (zonesWithSeasonalDifferences.includes(zone.value)) {
+          event.append(element('p',
+            'If your schedule crosses a daylight-saving change, check the Training block against the Mountain Time column and adjust any affected weeks.',
+            'workshop-note'));
+        }
+        eventSteps.append(event);
+      }
+      const firstDay = approvedShifts[0].day;
+      selectDay(approvedShifts.some(shift => shift.day === activeDay) ? activeDay : firstDay);
+    }
+
+    dayTabs.addEventListener('keydown', event => {
+      const tabs = Array.from(dayTabs.children);
+      const index = tabs.indexOf(event.target);
+      if (index < 0) return;
+      const next = {
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      selectDay(tabs[next].dataset.day, true);
+    });
+
+    function clearOutlook() {
+      approvedShifts = null;
+      activeDay = null;
+      outlook.hidden = true;
+      renderOutlook();
+    }
+
+    function showZoneError(show) {
+      zoneError.hidden = !show;
+      if (show) zone.setAttribute('aria-invalid', 'true');
+      else zone.removeAttribute('aria-invalid');
+    }
+
+    function showDateError(show) {
+      dateError.hidden = !show;
+      if (show) trainingStart.setAttribute('aria-invalid', 'true');
+      else trainingStart.removeAttribute('aria-invalid');
+    }
+
+    form.addEventListener('change', event => {
+      if (event.target === zone) return;
+      showDateError(false);
+      if (event.target === trainingStart || rowElements.some(row => event.target === row.day)) {
+        updateTimeOptions();
+      }
+      updateSummary(readShifts());
+      paintErrors([]);
+      if (approvedShifts) {
+        clearOutlook();
+        showStatus('edited', 'Schedule updated. Check it again for your Outlook instructions.');
+      } else {
+        status.hidden = true;
+      }
+    });
+
+    function checkSchedule() {
+      showZoneError(false);
+      showDateError(false);
+      if (!zone.value) {
+        clearOutlook();
+        showZoneError(true);
+        showStatus('error', 'Choose your local time zone above to see available shift times.');
+        zone.focus();
+        return;
+      }
+      if (!parseDate(trainingStart.value)) {
+        clearOutlook();
+        status.hidden = true;
+        showDateError(true);
+        trainingStart.focus();
+        return;
+      }
+
+      const shifts = readShifts();
+      updateSummary(shifts);
+      const result = validate(shifts);
+      paintErrors(result.rows);
+      if (!result.valid) {
+        clearOutlook();
+        const title = result.rows.some(Boolean) ? 'Needs changes. Review the messages by your shifts.' : 'Needs changes.';
+        showStatus('error', title, result.errors);
+        (form.querySelector('[aria-invalid="true"]') || status).focus();
+        return;
+      }
+
+      approvedShifts = shifts.slice().sort((a, b) => weekdayOrder.indexOf(a.day) - weekdayOrder.indexOf(b.day));
+      renderOutlook();
+      outlook.hidden = false;
+      showStatus('success', 'Your schedule meets the training requirements. Your Outlook steps are below.');
+      outlookHeading.focus();
+    }
+
+    document.querySelector('#check-schedule').addEventListener('click', checkSchedule);
+
+    document.querySelector('#reset-schedule').addEventListener('click', () => {
+      for (const row of rowElements) {
+        row.day.value = '';
+        row.start.value = '';
+        row.end.value = '';
+      }
+      trainingStart.value = '';
+      updateTimeOptions();
+      clearOutlook();
+      updateSummary(readShifts());
+      paintErrors([]);
+      showZoneError(false);
+      showDateError(false);
+      status.hidden = true;
+      rowElements[0].day.focus();
+    });
+
+    zone.addEventListener('change', () => {
+      const awaitingZone = !zoneError.hidden;
+      showZoneError(false);
+      updateTimeOptions();
+      updateSummary(readShifts());
+      if (awaitingZone && zone.value) {
+        status.hidden = true;
+        trainingStart.focus();
+      } else if (approvedShifts && !zone.value) {
+        clearOutlook();
+        showStatus('edited', 'Select your local time zone and check your schedule again.');
+      } else {
+        renderOutlook();
+      }
+    });
+    updateTimeOptions();
+    updateSummary(readShifts());
+    form.hidden = false;
+    document.querySelector('#planner-loading').hidden = true;
+  
+    const approvalDialog = document.getElementById('approval-dialog');
+    document.getElementById('submit-schedule').addEventListener('click', () => approvalDialog.showModal());
+    document.getElementById('cancel-approval').addEventListener('click', () => approvalDialog.close());
+    approvalDialog.addEventListener('close', () => {document.getElementById('approval-name').value = '';});
+</script>
+</body></html>
