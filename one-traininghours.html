@@ -84,6 +84,11 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
 .demo h3{justify-content:center;text-align:center}
 .demo-frame{aspect-ratio:16/9;background:#002855;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px}
 .demo-frame svg{width:56px;height:56px;color:#97E152}
+#schedule-recap{background:#EEF6F9;padding:14px 18px;margin-bottom:20px;color:#002855;border-left:4px solid #97E152}
+#schedule-recap>strong{font-size:20px}
+.recap-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding-top:8px;margin-top:8px;border-top:1px solid #c9dce6;line-height:1.45}
+.recap-mt{color:#435a72}
+@media(max-width:540px){.recap-row{grid-template-columns:1fr auto}.recap-row>div{grid-row:2;grid-column:1/-1}}
 </style></head>
 <body><main id="training-planner">
 <div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
@@ -167,6 +172,7 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
 <dialog id="approval-dialog" aria-labelledby="approval-title">
   <h2 id="approval-title" tabindex="-1" autofocus>Confirm your training schedule</h2>
   <div class="approval-content">
+    <section id="schedule-recap" aria-label="Weekly schedule"></section>
     <p>By submitting my schedule for approval, I have confirmed that:</p>
     <ul>
       <li>My training hours are on my calendar for the next four weeks.</li>
@@ -636,7 +642,60 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
     document.querySelector('#planner-loading').hidden = true;
   
     const approvalDialog = document.getElementById('approval-dialog');
-    document.getElementById('submit-schedule').addEventListener('click', () => approvalDialog.showModal());
+    function scheduleSnapshot() {
+      const start = parseDate(trainingStart.value);
+      const shifts = readShifts();
+      if (!start || !zone.value || !validate(shifts).valid) return null;
+      shifts.sort((a,b) => weekdayOrder.indexOf(a.day)-weekdayOrder.indexOf(b.day));
+      const localShifts = shifts.map(shift => {
+        const first = firstShiftDate(start,shift.day);
+        const range = date => [shift.start,shift.end].map(minute =>
+          timeLabel(localMinutes(date,minute,zone.value))).join(' – ');
+        const times = range(first);
+        let change = '';
+        for (let week=1; week<4; week++) {
+          const date = addDays(first,week*7);
+          if (range(date) !== times) {
+            change = 'From ' + dateLabel.format(date) + ': ' + range(date);
+            break;
+          }
+        }
+        return {day:shift.day,times,change};
+      });
+      return {localShifts, zone:zone.value, startDate:trainingStart.value,
+        shifts: shifts.map(({day,start,end}) => ({
+          day, mountainStart: timeLabel(start), mountainEnd: timeLabel(end)
+        }))};
+    }
+
+    let reviewedSchedule = null;
+    // Future automation: call getApprovalPayload() on final confirmation and POST its JSON to the Worker.
+    function getApprovalPayload() {
+      const name = document.getElementById('approval-name').value.trim();
+      if (!name) throw new Error('Enter your name.');
+      if (!approvalDialog.open || !reviewedSchedule ||
+          JSON.stringify(reviewedSchedule) !== JSON.stringify(scheduleSnapshot()))
+        throw new Error('Review your current schedule before submitting.');
+      return {shifts: reviewedSchedule.shifts, name};
+    }
+    document.getElementById('submit-schedule').addEventListener('click', () => {
+      const data = scheduleSnapshot();
+      if (!data) { checkSchedule(); return; }
+      reviewedSchedule = data;
+      const recap = document.getElementById('schedule-recap');
+      const zoneName = zone.selectedOptions[0].textContent.replace(/\s*\(.+\)$/,'');
+      recap.replaceChildren(element('strong','Your schedule in '+zoneName+' Time'));
+      for (const shift of data.localShifts) {
+        const row = element('div','','recap-row');
+        const times = element('div',shift.times);
+        if (shift.change) times.append(element('div',shift.change));
+        row.append(element('strong',shift.day),times);
+        recap.append(row);
+      }
+      approvalDialog.showModal();
+    });
+    approvalDialog.addEventListener('close', () => {reviewedSchedule=null;});
+
     document.getElementById('cancel-approval').addEventListener('click', () => approvalDialog.close());
     approvalDialog.addEventListener('close', () => {document.getElementById('approval-name').value = '';});
 </script>
