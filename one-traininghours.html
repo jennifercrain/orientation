@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Training Schedule Planner | Week 1</title><style>
 *{box-sizing:border-box}body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
 main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
@@ -15,7 +16,7 @@ ol strong,.outlook strong{color:#002855}
 .field-label,.duration-label,dt{display:block;color:#002855;font-weight:bold;margin-bottom:5px}
 input,select,button{font:16px/1.4 Arial,sans-serif;color:#002855}
 input,select{min-width:0;width:100%;height:46px;background:white;border:1px solid #829bb0;border-radius:8px;padding:0 10px}
-select:disabled{background:#EEF6F9;opacity:1;color:#435a72}
+select
 .zone-help{margin-top:6px}.band{margin-top:40px;padding:32px 5%;background:#EEF6F9}
 .shifts{display:grid;gap:18px;margin-top:20px}
 .shift{position:relative;padding:22px 24px;min-inline-size:0}
@@ -30,8 +31,8 @@ dd{color:#002855;font-weight:bold}.track{background:#EEF6F9;height:16px;border-r
 .actions,.day-tabs{display:flex;gap:12px;flex-wrap:wrap}
 button{border:1px solid transparent;padding:11px 22px;border-radius:32px;background:#97E152;color:#001731;font-weight:bold;cursor:pointer}
 .reset-button,.day-tabs button{background:white;border-color:#002855}
-button:hover,.day-tabs button[aria-selected=true],.day-tabs button:hover{background:#002855;color:white}
-:focus-visible{outline:3px solid #0070F0;outline-offset:3px}
+button:hover,.day-tabs button[aria-selected=true],.day-tabs button
+
 .row-error,.feedback[data-state=error]{color:#9f2635}[aria-invalid=true]{border:2px solid #9f2635}
 .row-error,.feedback{margin-top:12px}.feedback[data-state=success]{border-left:4px solid #97E152;padding-left:12px}
 .day-tabs{margin:22px 0}.event{padding:24px;background:#EEF6F9}.event h3{margin-bottom:4px}.event>p:first-of-type{font-weight:bold;margin-bottom:16px}.workshop-note,.schedule-tip p+p{margin-top:14px}
@@ -43,7 +44,7 @@ button:hover,.day-tabs button[aria-selected=true],.day-tabs button:hover{backgro
 .approval-content{padding:24px 6% 28px}
 .approval-content ul{margin:12px 0 20px}
 #approval-help{margin-top:14px}
-#confirm-approval:disabled{background:#eef6f9;color:#435a72;cursor:not-allowed}
+#confirm-approval
 #approval-dialog input{font:16px Arial,sans-serif}
 .build-row{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;width:100%;gap:24px;margin:22px 0 36px}
 .setup-fields{display:grid;gap:10px;min-width:0}
@@ -73,10 +74,10 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.card,.shift{padding:20px}.shift-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.day-field,.duration{grid-column:1/-1}.duration{display:flex;align-items:center;gap:10px}.duration-label{margin:0}output{line-height:1.65}select{padding:0 3px}}
 @media(max-width:370px){.shift-fields{grid-template-columns:1fr}}
 @media(min-width:1000px){
- .setup-fields .zone-field,.setup-fields .date-field{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;column-gap:12px}
- .setup-fields .field-label{margin:0}
- .setup-fields p{grid-column:1/-1}
- .setup-fields{gap:16px}
+.setup-fields .zone-field,.setup-fields .date-field{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;column-gap:12px}
+.setup-fields .field-label{margin:0}
+.setup-fields p{grid-column:1/-1}
+.setup-fields{gap:16px}
 }
 #training-date-help{text-align:center;margin-top:12px}
 #submit-schedule{font:bold 20px/1.3 Arial,sans-serif;padding:17px 36px;max-width:100%;border-radius:48px}
@@ -90,6 +91,7 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
 .recap-mt{color:#435a72}
 @media(max-width:540px){.recap-row{grid-template-columns:1fr auto}.recap-row>div{grid-row:2;grid-column:1/-1}}
 </style></head>
+
 <body><main id="training-planner">
 <div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
 <div style="font-size:16px;font-weight:bold;letter-spacing:1px">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 1</div>
@@ -123,9 +125,10 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
           <option value="America/Chicago">Central (CST)</option>
           <option value="America/New_York">Eastern (EST)</option>
         </select>
-        
-        <p class="row-error" id="zone-error" hidden>Choose your local time zone to see available shift times.</p>
-      </div></div>
+
+    <p class="row-error" id="zone-error" hidden>Choose your local time zone to see available shift times.</p>
+  </div></div>
+
 <div class="date-field">
             <label class="field-label" for="training-start">Training start date</label>
             <input type="date" id="training-start" aria-describedby="training-date-help training-date-error" required>
@@ -180,13 +183,14 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
       <li>I will not adjust my training hours without approval from the training supervisor.</li>
     </ul>
     <label for="approval-name" class="field-label">Your name</label>
-    <input id="approval-name" name="name" type="text" autocomplete="name" required placeholder="Enter your full name">
+    <input id="approval-name" name="name" maxlength="120" type="text" autocomplete="name" required placeholder="Enter your full name">
     <div class="actions">
       <button type="button" class="reset-button" id="cancel-approval">Cancel</button>
-      <!-- Connect the automation to this button and remove disabled when ready. -->
-      <button type="button" id="confirm-approval" disabled aria-describedby="approval-help">Submit for approval</button>
-    </div>
-    <p id="approval-help">Submission is not yet available. No information has been sent.</p>
+
+  <button type="button" id="confirm-approval" disabled aria-describedby="approval-help">Submit for approval</button>
+</div>
+<p id="approval-help" role="status" aria-live="polite"></p>
+
   </div>
 </dialog>
 </main>
@@ -214,489 +218,539 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
       days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
     };
 
-    const mountainZone = 'America/Denver';
-    const dateParts = new Intl.DateTimeFormat('en-CA', {
-      year: 'numeric', month: '2-digit', day: '2-digit', timeZone: mountainZone,
-    });
-    const mountainClock = new Intl.DateTimeFormat('en-US', {
-      hour: 'numeric', hourCycle: 'h23', timeZone: mountainZone,
-    });
-    const zonesWithSeasonalDifferences = ['America/Phoenix', 'Pacific/Honolulu'];
-    const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const weekdayOrder = weekdays.slice(1).concat('Sunday');
-    const dayMilliseconds = 86400000;
-    const dateLabel = new Intl.DateTimeFormat('en-US', {
-      month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
-    });
+const mountainZone = 'America/Denver';
+const dateParts = new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric', month: '2-digit', day: '2-digit', timeZone: mountainZone,
+});
+const mountainClock = new Intl.DateTimeFormat('en-US', {
+  hour: 'numeric', hourCycle: 'h23', timeZone: mountainZone,
+});
+const zonesWithSeasonalDifferences = ['America/Phoenix', 'Pacific/Honolulu'];
+const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const weekdayOrder = weekdays.slice(1).concat('Sunday');
+const dayMilliseconds = 86400000;
+const dateLabel = new Intl.DateTimeFormat('en-US', {
+  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
 
-    function timeLabel(minutes) {
-      const clock = ((minutes % 1440) + 1440) % 1440;
-      const hour = Math.floor(clock / 60);
-      const minute = clock % 60;
-      const time = minute ? `${hour % 12 || 12}:${String(minute).padStart(2, '0')}` : String(hour % 12 || 12);
-      return `${time} ${hour < 12 ? 'AM' : 'PM'}`;
+function timeLabel(minutes) {
+  const clock = ((minutes % 1440) + 1440) % 1440;
+  const hour = Math.floor(clock / 60);
+  const minute = clock % 60;
+  const time = minute ? `${hour % 12 || 12}:${String(minute).padStart(2, '0')}` : String(hour % 12 || 12);
+  return `${time} ${hour < 12 ? 'AM' : 'PM'}`;
+}
+
+function durationLabel(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+  return remainder ? `${hours}h ${remainder}m` : `${hours}h`;
+}
+
+function summarize(shifts) {
+  return {
+    total: shifts.reduce((sum, shift) => sum + Math.max(0, shift.duration ?? 0), 0),
+    days: new Set(shifts.filter(shift => settings.days.includes(shift.day)).map(shift => shift.day)).size,
+  };
+}
+
+function validate(shifts) {
+  const rows = shifts.map(shift => {
+    if (!settings.days.includes(shift.day)) {
+      return { message: 'Choose an approved training day.', fields: ['day'] };
     }
-
-    function durationLabel(minutes) {
-      const hours = Math.floor(minutes / 60);
-      const remainder = minutes % 60;
-      return remainder ? `${hours}h ${remainder}m` : `${hours}h`;
+    if (shifts.filter(other => other.day === shift.day).length > 1) {
+      return { message: 'Choose a different day for each shift.', fields: ['day'] };
     }
-
-    function summarize(shifts) {
-      return {
-        total: shifts.reduce((sum, shift) => sum + Math.max(0, shift.duration ?? 0), 0),
-        days: new Set(shifts.filter(shift => settings.days.includes(shift.day)).map(shift => shift.day)).size,
-      };
+    const missing = ['start', 'end'].filter(field => shift[field] === null);
+    if (missing.length) {
+      return { message: 'Choose a start and end time.', fields: missing };
     }
-
-    function validate(shifts) {
-      const rows = shifts.map(shift => {
-        if (!settings.days.includes(shift.day)) {
-          return { message: 'Choose an approved training day.', fields: ['day'] };
-        }
-        if (shifts.filter(other => other.day === shift.day).length > 1) {
-          return { message: 'Choose a different day for each shift.', fields: ['day'] };
-        }
-        const missing = ['start', 'end'].filter(field => shift[field] === null);
-        if (missing.length) {
-          return { message: 'Choose a start and end time.', fields: missing };
-        }
-        if (shift.start % settings.interval !== 0 || shift.end % settings.interval !== 0) {
-          return { message: 'Choose start and end times on the hour or half hour.', fields: ['start', 'end'] };
-        }
-        if (shift.start < settings.opens || shift.end > settings.closes || shift.end <= shift.start) {
-          return { message: `Choose an end time after the start. The shift must fit within ${timeLabel(settings.opens)}–${timeLabel(settings.closes)} MT.`, fields: ['start', 'end'] };
-        }
-        if (shift.duration < settings.minimum || shift.duration > settings.maximum) {
-          return { message: `This shift is ${durationLabel(shift.duration)}. Each shift must be ${settings.minimum / 60}–${settings.maximum / 60} hours.`, fields: ['start', 'end'] };
-        }
-        return null;
-      });
-      const errors = [];
-      const { total } = summarize(shifts);
-      if (total !== settings.total) {
-        errors.push(`Your shifts add up to ${durationLabel(total)}. Adjust them to total exactly ${settings.total / 60} hours.`);
-      }
-      return { rows, errors, valid: rows.every(error => error === null) && errors.length === 0 };
+    if (shift.start % settings.interval !== 0 || shift.end % settings.interval !== 0) {
+      return { message: 'Choose start and end times on the hour or half hour.', fields: ['start', 'end'] };
     }
-
-    function parseDate(value) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
-      const date = new Date(`${value}T00:00:00Z`);
-      return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value ? date : null;
+    if (shift.start < settings.opens || shift.end > settings.closes || shift.end <= shift.start) {
+      return { message: `Choose an end time after the start. The shift must fit within ${timeLabel(settings.opens)}–${timeLabel(settings.closes)} MT.`, fields: ['start', 'end'] };
     }
-
-    function addDays(date, days) {
-      return new Date(+date + days * dayMilliseconds);
+    if (shift.duration < settings.minimum || shift.duration > settings.maximum) {
+      return { message: `This shift is ${durationLabel(shift.duration)}. Each shift must be ${settings.minimum / 60}–${settings.maximum / 60} hours.`, fields: ['start', 'end'] };
     }
+    return null;
+  });
+  const errors = [];
+  const { total } = summarize(shifts);
+  if (total !== settings.total) {
+    errors.push(`Your shifts add up to ${durationLabel(total)}. Adjust them to total exactly ${settings.total / 60} hours.`);
+  }
+  return { rows, errors, valid: rows.every(error => error === null) && errors.length === 0 };
+}
 
-    function firstShiftDate(start, day) {
-      return addDays(start, (weekdays.indexOf(day) - start.getUTCDay() + 7) % 7);
+function parseDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value ? date : null;
+}
+
+function addDays(date, days) {
+  return new Date(+date + days * dayMilliseconds);
+}
+
+function firstShiftDate(start, day) {
+  return addDays(start, (weekdays.indexOf(day) - start.getUTCDay() + 7) % 7);
+}
+
+function currentWeekStart() {
+  const parts = Object.fromEntries(dateParts.formatToParts(new Date()).map(part => [part.type, part.value]));
+  const today = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
+  return addDays(today, -weekdayOrder.indexOf(weekdays[today.getUTCDay()]));
+}
+
+function localMinutes(date, minutes, timeZone) {
+  // Calculate Denver's offset for the selected weekday. These training shifts
+  // take place after noon, away from the daylight-saving clock change.
+  const noonUTC = new Date(+date + 12 * 60 * 60 * 1000);
+  const mountainHour = Number(mountainClock.formatToParts(noonUTC).find(part => part.type === 'hour').value);
+  const instant = new Date(+date + (minutes + (12 - mountainHour) * 60) * 60000);
+  const clock = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric', minute: '2-digit', hourCycle: 'h23', timeZone,
+  });
+  const parts = Object.fromEntries(clock.formatToParts(instant).map(part => [part.type, part.value]));
+  return Number(parts.hour) * 60 + Number(parts.minute);
+}
+
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content) node.textContent = content;
+  return node;
+}
+
+function step(list, before, highlighted, after = '') {
+  const item = element('li', before);
+  if (highlighted) item.append(element('strong', highlighted), after);
+  list.append(item);
+}
+
+const form = document.querySelector('#planner');
+const status = document.querySelector('#feedback');
+const outlook = document.querySelector('#outlook');
+const zone = document.querySelector('#time-zone');
+const zoneError = document.querySelector('#zone-error');
+const trainingStart = document.querySelector('#training-start');
+const dateError = document.querySelector('#training-date-error');
+const outlookHeading = document.querySelector('#outlook-heading');
+const eventSteps = document.querySelector('#event-steps');
+const dayTabs = document.querySelector('#day-tabs');
+const requirements = document.querySelector('#requirements');
+const template = document.querySelector('#shift-template');
+const shiftCount = 3;
+let approvedShifts = null;
+let activeDay = null;
+
+const rowElements = Array.from({ length: shiftCount }, (_, index) => {
+  const row = template.content.firstElementChild.cloneNode(true);
+  row.querySelector('legend').textContent = `Shift ${index + 1}`;
+  const error = row.querySelector('.row-error');
+  error.id = `shift-error-${index + 1}`;
+  for (const field of row.querySelectorAll('select')) {
+    field.setAttribute('aria-describedby', error.id);
+  }
+
+  const day = row.querySelector('[data-field="day"]');
+  const start = row.querySelector('[data-field="start"]');
+  const end = row.querySelector('[data-field="end"]');
+  day.add(new Option('Select day', ''));
+  settings.days.forEach(name => day.add(new Option(name, name)));
+  document.querySelector('#shifts').append(row);
+  return { day, start, end, error, duration: row.querySelector('output') };
+});
+
+for (const rule of [
+  `${settings.total / 60} hours across exactly ${shiftCount} days`,
+  `${settings.days[0]} through ${settings.days.at(-1)}`,
+  `At least ${settings.minimum / 60} hours and no more than ${settings.maximum / 60} hours per shift`,
+  `${timeLabel(settings.opens)}–${timeLabel(settings.closes)} MT training window`,
+]) requirements.append(element('li', rule));
+
+function updateTimeOptions() {
+  const date = parseDate(trainingStart.value);
+  for (const row of rowElements) {
+    const startValue = row.start.value;
+    const endValue = row.end.value;
+    row.start.replaceChildren(new Option('Select time', ''));
+    row.end.replaceChildren(new Option('Select time', ''));
+
+    const ready = Boolean(date && zone.value && settings.days.includes(row.day.value));
+    row.start.disabled = row.end.disabled = !ready;
+    if (!ready) continue;
+
+    const firstDate = firstShiftDate(date, row.day.value);
+    const offset = localMinutes(firstDate, settings.opens, zone.value) - settings.opens;
+    for (let minute = settings.opens; minute <= settings.closes; minute += settings.interval) {
+      // Keep each option value in Mountain Time so schedule checks use the same rules for everyone.
+      const label = timeLabel(minute + offset);
+      if (minute < settings.closes) row.start.add(new Option(label, minute));
+      if (minute > settings.opens) row.end.add(new Option(label, minute));
     }
+    row.start.value = startValue;
+    row.end.value = endValue;
+  }
+}
 
-    function currentWeekStart() {
-      const parts = Object.fromEntries(dateParts.formatToParts(new Date()).map(part => [part.type, part.value]));
-      const today = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day)));
-      return addDays(today, -weekdayOrder.indexOf(weekdays[today.getUTCDay()]));
+function readShifts() {
+  return rowElements.map(row => {
+    const start = row.start.value === '' ? null : Number(row.start.value);
+    const end = row.end.value === '' ? null : Number(row.end.value);
+    return {
+      day: row.day.value, start, end,
+      duration: start === null || end === null ? null : end - start,
+    };
+  });
+}
+
+function updateSummary(shifts) {
+  const summary = summarize(shifts);
+  shifts.forEach((shift, index) => {
+    rowElements[index].duration.textContent =
+      shift.duration > 0 ? durationLabel(shift.duration) : '—';
+  });
+  document.querySelector('#weekly-total').textContent =
+    `${durationLabel(summary.total)} of ${settings.total / 60}h`;
+  document.querySelector('#day-total').textContent = `${summary.days} of ${shiftCount} days`;
+  document.querySelector('#hours-bar').style.width = `${Math.min(100, summary.total / settings.total * 100)}%`;
+}
+
+function paintErrors(errors) {
+  rowElements.forEach((row, index) => {
+    const error = errors[index];
+    row.error.hidden = !error;
+    row.error.textContent = error?.message ?? '';
+    for (const field of ['day', 'start', 'end']) {
+      if (error?.fields.includes(field)) row[field].setAttribute('aria-invalid', 'true');
+      else row[field].removeAttribute('aria-invalid');
     }
+  });
+}
 
-    function localMinutes(date, minutes, timeZone) {
-      // Calculate Denver's offset for the selected weekday. These training shifts
-      // take place after noon, away from the daylight-saving clock change.
-      const noonUTC = new Date(+date + 12 * 60 * 60 * 1000);
-      const mountainHour = Number(mountainClock.formatToParts(noonUTC).find(part => part.type === 'hour').value);
-      const instant = new Date(+date + (minutes + (12 - mountainHour) * 60) * 60000);
-      const clock = new Intl.DateTimeFormat('en-US', {
-        hour: 'numeric', minute: '2-digit', hourCycle: 'h23', timeZone,
-      });
-      const parts = Object.fromEntries(clock.formatToParts(instant).map(part => [part.type, part.value]));
-      return Number(parts.hour) * 60 + Number(parts.minute);
+function showStatus(state, title, errors = []) {
+  status.dataset.state = state;
+  status.replaceChildren(element('strong', title));
+  if (errors.length) {
+    const list = element('ul');
+    errors.forEach(error => list.append(element('li', error)));
+    status.append(list);
+  }
+  status.hidden = false;
+}
+
+function selectDay(day, focus = false) {
+  activeDay = day;
+  for (const tab of dayTabs.children) {
+    const selected = tab.dataset.day === day;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    if (selected && focus) tab.focus();
+  }
+  for (const panel of eventSteps.children) {
+    panel.hidden = panel.dataset.day !== day;
+  }
+}
+
+function renderOutlook() {
+  dayTabs.replaceChildren();
+  eventSteps.replaceChildren();
+  if (!approvedShifts || !zone.value) return;
+
+  const startDate = parseDate(trainingStart.value);
+  const endDate = addDays(startDate, settings.recurrenceDays);
+  const weekStart = currentWeekStart();
+  const nextWeekStart = addDays(weekStart, 7);
+  const zoneText = zone.selectedOptions[0].textContent;
+  for (const shift of approvedShifts) {
+    const firstDate = firstShiftDate(startDate, shift.day);
+    const suffix = shift.day.toLowerCase();
+    const tab = element('button', shift.day);
+    tab.type = 'button';
+    tab.id = `outlook-tab-${suffix}`;
+    tab.dataset.day = shift.day;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', `outlook-panel-${suffix}`);
+    tab.addEventListener('click', () => selectDay(shift.day));
+    dayTabs.append(tab);
+
+    const event = element('article', '', 'event');
+    event.id = `outlook-panel-${suffix}`;
+    event.dataset.day = shift.day;
+    event.tabIndex = 0;
+    event.setAttribute('role', 'tabpanel');
+    event.setAttribute('aria-labelledby', tab.id);
+    const start = timeLabel(localMinutes(firstDate, shift.start, zone.value));
+    const end = timeLabel(localMinutes(firstDate, shift.end, zone.value));
+    event.append(element('h3', `${shift.day} Training block`), element('p', `${start}–${end} · ${zoneText}`));
+
+    const list = element('ol');
+    const day = `${shift.day}, ${dateLabel.format(firstDate)}`;
+    const inCurrentWeek = firstDate >= weekStart && firstDate < nextWeekStart;
+    step(list, inCurrentWeek ? 'In the current week, select ' : 'Select ', day, ' on your calendar.');
+    step(list, 'Click ', 'New event', ' in the upper-left corner.');
+    step(list, 'Name the event ', 'Training', '.');
+    step(list, 'Click the date and change it to ', day, '.');
+    step(list, 'Enter ', `${start}–${end}`, ` as the start and end times in your time zone (${timeLabel(shift.start)}–${timeLabel(shift.end)} MT).`);
+    const recurring = element('li', 'Click ');
+    recurring.append(
+      element('strong', 'Recurring'), '. Set ',
+      element('strong', 'Repeat every'), ' to ',
+      element('strong', '1 week'), ' and make sure ',
+      element('strong', shift.day), ' is highlighted.',
+    );
+    list.append(recurring);
+    step(list, 'Next to ', 'Until', ' and the dropdown menu, click the trash icon to remove the default date.');
+    step(list, 'Click ', 'Choose an end date', ` and enter ${dateLabel.format(endDate)}.`);
+    step(list, 'Click ', 'Save', '.');
+    event.append(list);
+    if (zonesWithSeasonalDifferences.includes(zone.value)) {
+      event.append(element('p',
+        'If your schedule crosses a daylight-saving change, check the Training block against the Mountain Time column and adjust any affected weeks.',
+        'workshop-note'));
     }
+    eventSteps.append(event);
+  }
+  const firstDay = approvedShifts[0].day;
+  selectDay(approvedShifts.some(shift => shift.day === activeDay) ? activeDay : firstDay);
+}
 
-    function element(tag, content, className) {
-      const node = document.createElement(tag);
-      if (className) node.className = className;
-      if (content) node.textContent = content;
-      return node;
-    }
+dayTabs.addEventListener('keydown', event => {
+  const tabs = Array.from(dayTabs.children);
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  const next = {
+    ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+    ArrowRight: (index + 1) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1,
+  }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  selectDay(tabs[next].dataset.day, true);
+});
 
-    function step(list, before, highlighted, after = '') {
-      const item = element('li', before);
-      if (highlighted) item.append(element('strong', highlighted), after);
-      list.append(item);
-    }
+function clearOutlook() {
+  approvedShifts = null;
+  activeDay = null;
+  outlook.hidden = true;
+  renderOutlook();
+}
 
-    const form = document.querySelector('#planner');
-    const status = document.querySelector('#feedback');
-    const outlook = document.querySelector('#outlook');
-    const zone = document.querySelector('#time-zone');
-    const zoneError = document.querySelector('#zone-error');
-    const trainingStart = document.querySelector('#training-start');
-    const dateError = document.querySelector('#training-date-error');
-    const outlookHeading = document.querySelector('#outlook-heading');
-    const eventSteps = document.querySelector('#event-steps');
-    const dayTabs = document.querySelector('#day-tabs');
-    const requirements = document.querySelector('#requirements');
-    const template = document.querySelector('#shift-template');
-    const shiftCount = 3;
-    let approvedShifts = null;
-    let activeDay = null;
+function showZoneError(show) {
+  zoneError.hidden = !show;
+  if (show) zone.setAttribute('aria-invalid', 'true');
+  else zone.removeAttribute('aria-invalid');
+}
 
-    const rowElements = Array.from({ length: shiftCount }, (_, index) => {
-      const row = template.content.firstElementChild.cloneNode(true);
-      row.querySelector('legend').textContent = `Shift ${index + 1}`;
-      const error = row.querySelector('.row-error');
-      error.id = `shift-error-${index + 1}`;
-      for (const field of row.querySelectorAll('select')) {
-        field.setAttribute('aria-describedby', error.id);
-      }
+function showDateError(show) {
+  dateError.hidden = !show;
+  if (show) trainingStart.setAttribute('aria-invalid', 'true');
+  else trainingStart.removeAttribute('aria-invalid');
+}
 
-      const day = row.querySelector('[data-field="day"]');
-      const start = row.querySelector('[data-field="start"]');
-      const end = row.querySelector('[data-field="end"]');
-      day.add(new Option('Select day', ''));
-      settings.days.forEach(name => day.add(new Option(name, name)));
-      document.querySelector('#shifts').append(row);
-      return { day, start, end, error, duration: row.querySelector('output') };
-    });
-
-    for (const rule of [
-      `${settings.total / 60} hours across exactly ${shiftCount} days`,
-      `${settings.days[0]} through ${settings.days.at(-1)}`,
-      `At least ${settings.minimum / 60} hours and no more than ${settings.maximum / 60} hours per shift`,
-      `${timeLabel(settings.opens)}–${timeLabel(settings.closes)} MT training window`,
-    ]) requirements.append(element('li', rule));
-
-    function updateTimeOptions() {
-      const date = parseDate(trainingStart.value);
-      for (const row of rowElements) {
-        const startValue = row.start.value;
-        const endValue = row.end.value;
-        row.start.replaceChildren(new Option('Select time', ''));
-        row.end.replaceChildren(new Option('Select time', ''));
-
-        const ready = Boolean(date && zone.value && settings.days.includes(row.day.value));
-        row.start.disabled = row.end.disabled = !ready;
-        if (!ready) continue;
-
-        const firstDate = firstShiftDate(date, row.day.value);
-        const offset = localMinutes(firstDate, settings.opens, zone.value) - settings.opens;
-        for (let minute = settings.opens; minute <= settings.closes; minute += settings.interval) {
-          // Keep each option value in Mountain Time so schedule checks use the same rules for everyone.
-          const label = timeLabel(minute + offset);
-          if (minute < settings.closes) row.start.add(new Option(label, minute));
-          if (minute > settings.opens) row.end.add(new Option(label, minute));
-        }
-        row.start.value = startValue;
-        row.end.value = endValue;
-      }
-    }
-
-    function readShifts() {
-      return rowElements.map(row => {
-        const start = row.start.value === '' ? null : Number(row.start.value);
-        const end = row.end.value === '' ? null : Number(row.end.value);
-        return {
-          day: row.day.value, start, end,
-          duration: start === null || end === null ? null : end - start,
-        };
-      });
-    }
-
-    function updateSummary(shifts) {
-      const summary = summarize(shifts);
-      shifts.forEach((shift, index) => {
-        rowElements[index].duration.textContent =
-          shift.duration > 0 ? durationLabel(shift.duration) : '—';
-      });
-      document.querySelector('#weekly-total').textContent =
-        `${durationLabel(summary.total)} of ${settings.total / 60}h`;
-      document.querySelector('#day-total').textContent = `${summary.days} of ${shiftCount} days`;
-      document.querySelector('#hours-bar').style.width = `${Math.min(100, summary.total / settings.total * 100)}%`;
-    }
-
-    function paintErrors(errors) {
-      rowElements.forEach((row, index) => {
-        const error = errors[index];
-        row.error.hidden = !error;
-        row.error.textContent = error?.message ?? '';
-        for (const field of ['day', 'start', 'end']) {
-          if (error?.fields.includes(field)) row[field].setAttribute('aria-invalid', 'true');
-          else row[field].removeAttribute('aria-invalid');
-        }
-      });
-    }
-
-    function showStatus(state, title, errors = []) {
-      status.dataset.state = state;
-      status.replaceChildren(element('strong', title));
-      if (errors.length) {
-        const list = element('ul');
-        errors.forEach(error => list.append(element('li', error)));
-        status.append(list);
-      }
-      status.hidden = false;
-    }
-
-    function selectDay(day, focus = false) {
-      activeDay = day;
-      for (const tab of dayTabs.children) {
-        const selected = tab.dataset.day === day;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        if (selected && focus) tab.focus();
-      }
-      for (const panel of eventSteps.children) {
-        panel.hidden = panel.dataset.day !== day;
-      }
-    }
-
-    function renderOutlook() {
-      dayTabs.replaceChildren();
-      eventSteps.replaceChildren();
-      if (!approvedShifts || !zone.value) return;
-
-      const startDate = parseDate(trainingStart.value);
-      const endDate = addDays(startDate, settings.recurrenceDays);
-      const weekStart = currentWeekStart();
-      const nextWeekStart = addDays(weekStart, 7);
-      const zoneText = zone.selectedOptions[0].textContent;
-      for (const shift of approvedShifts) {
-        const firstDate = firstShiftDate(startDate, shift.day);
-        const suffix = shift.day.toLowerCase();
-        const tab = element('button', shift.day);
-        tab.type = 'button';
-        tab.id = `outlook-tab-${suffix}`;
-        tab.dataset.day = shift.day;
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('aria-controls', `outlook-panel-${suffix}`);
-        tab.addEventListener('click', () => selectDay(shift.day));
-        dayTabs.append(tab);
-
-        const event = element('article', '', 'event');
-        event.id = `outlook-panel-${suffix}`;
-        event.dataset.day = shift.day;
-        event.tabIndex = 0;
-        event.setAttribute('role', 'tabpanel');
-        event.setAttribute('aria-labelledby', tab.id);
-        const start = timeLabel(localMinutes(firstDate, shift.start, zone.value));
-        const end = timeLabel(localMinutes(firstDate, shift.end, zone.value));
-        event.append(element('h3', `${shift.day} Training block`), element('p', `${start}–${end} · ${zoneText}`));
-
-        const list = element('ol');
-        const day = `${shift.day}, ${dateLabel.format(firstDate)}`;
-        const inCurrentWeek = firstDate >= weekStart && firstDate < nextWeekStart;
-        step(list, inCurrentWeek ? 'In the current week, select ' : 'Select ', day, ' on your calendar.');
-        step(list, 'Click ', 'New event', ' in the upper-left corner.');
-        step(list, 'Name the event ', 'Training', '.');
-        step(list, 'Click the date and change it to ', day, '.');
-        step(list, 'Enter ', `${start}–${end}`, ` as the start and end times in your time zone (${timeLabel(shift.start)}–${timeLabel(shift.end)} MT).`);
-        const recurring = element('li', 'Click ');
-        recurring.append(
-          element('strong', 'Recurring'), '. Set ',
-          element('strong', 'Repeat every'), ' to ',
-          element('strong', '1 week'), ' and make sure ',
-          element('strong', shift.day), ' is highlighted.',
-        );
-        list.append(recurring);
-        step(list, 'Next to ', 'Until', ' and the dropdown menu, click the trash icon to remove the default date.');
-        step(list, 'Click ', 'Choose an end date', ` and enter ${dateLabel.format(endDate)}.`);
-        step(list, 'Click ', 'Save', '.');
-        event.append(list);
-        if (zonesWithSeasonalDifferences.includes(zone.value)) {
-          event.append(element('p',
-            'If your schedule crosses a daylight-saving change, check the Training block against the Mountain Time column and adjust any affected weeks.',
-            'workshop-note'));
-        }
-        eventSteps.append(event);
-      }
-      const firstDay = approvedShifts[0].day;
-      selectDay(approvedShifts.some(shift => shift.day === activeDay) ? activeDay : firstDay);
-    }
-
-    dayTabs.addEventListener('keydown', event => {
-      const tabs = Array.from(dayTabs.children);
-      const index = tabs.indexOf(event.target);
-      if (index < 0) return;
-      const next = {
-        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-        ArrowRight: (index + 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1,
-      }[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      selectDay(tabs[next].dataset.day, true);
-    });
-
-    function clearOutlook() {
-      approvedShifts = null;
-      activeDay = null;
-      outlook.hidden = true;
-      renderOutlook();
-    }
-
-    function showZoneError(show) {
-      zoneError.hidden = !show;
-      if (show) zone.setAttribute('aria-invalid', 'true');
-      else zone.removeAttribute('aria-invalid');
-    }
-
-    function showDateError(show) {
-      dateError.hidden = !show;
-      if (show) trainingStart.setAttribute('aria-invalid', 'true');
-      else trainingStart.removeAttribute('aria-invalid');
-    }
-
-    form.addEventListener('change', event => {
-      if (event.target === zone) return;
-      showDateError(false);
-      if (event.target === trainingStart || rowElements.some(row => event.target === row.day)) {
-        updateTimeOptions();
-      }
-      updateSummary(readShifts());
-      paintErrors([]);
-      if (approvedShifts) {
-        clearOutlook();
-        showStatus('edited', 'Schedule updated. Check it again for your Outlook instructions.');
-      } else {
-        status.hidden = true;
-      }
-    });
-
-    function checkSchedule() {
-      showZoneError(false);
-      showDateError(false);
-      if (!zone.value) {
-        clearOutlook();
-        showZoneError(true);
-        showStatus('error', 'Choose your local time zone above to see available shift times.');
-        zone.focus();
-        return;
-      }
-      if (!parseDate(trainingStart.value)) {
-        clearOutlook();
-        status.hidden = true;
-        showDateError(true);
-        trainingStart.focus();
-        return;
-      }
-
-      const shifts = readShifts();
-      updateSummary(shifts);
-      const result = validate(shifts);
-      paintErrors(result.rows);
-      if (!result.valid) {
-        clearOutlook();
-        const title = result.rows.some(Boolean) ? 'Needs changes. Review the messages by your shifts.' : 'Needs changes.';
-        showStatus('error', title, result.errors);
-        (form.querySelector('[aria-invalid="true"]') || status).focus();
-        return;
-      }
-
-      approvedShifts = shifts.slice().sort((a, b) => weekdayOrder.indexOf(a.day) - weekdayOrder.indexOf(b.day));
-      renderOutlook();
-      outlook.hidden = false;
-      showStatus('success', 'Your schedule meets the training requirements. Your Outlook steps are below.');
-      outlookHeading.focus();
-    }
-
-    document.querySelector('#check-schedule').addEventListener('click', checkSchedule);
-
-    document.querySelector('#reset-schedule').addEventListener('click', () => {
-      for (const row of rowElements) {
-        row.day.value = '';
-        row.start.value = '';
-        row.end.value = '';
-      }
-      trainingStart.value = '';
-      updateTimeOptions();
-      clearOutlook();
-      updateSummary(readShifts());
-      paintErrors([]);
-      showZoneError(false);
-      showDateError(false);
-      status.hidden = true;
-      rowElements[0].day.focus();
-    });
-
-    zone.addEventListener('change', () => {
-      const awaitingZone = !zoneError.hidden;
-      showZoneError(false);
-      updateTimeOptions();
-      updateSummary(readShifts());
-      if (awaitingZone && zone.value) {
-        status.hidden = true;
-        trainingStart.focus();
-      } else if (approvedShifts && !zone.value) {
-        clearOutlook();
-        showStatus('edited', 'Select your local time zone and check your schedule again.');
-      } else {
-        renderOutlook();
-      }
-    });
+form.addEventListener('change', event => {
+  if (event.target === zone) return;
+  showDateError(false);
+  if (event.target === trainingStart || rowElements.some(row => event.target === row.day)) {
     updateTimeOptions();
-    updateSummary(readShifts());
-    form.hidden = false;
-    document.querySelector('#planner-loading').hidden = true;
-  
-    const approvalDialog = document.getElementById('approval-dialog');
-    function scheduleSnapshot() {
-      const start = parseDate(trainingStart.value);
-      const shifts = readShifts();
-      if (!start || !zone.value || !validate(shifts).valid) return null;
-      shifts.sort((a,b) => weekdayOrder.indexOf(a.day)-weekdayOrder.indexOf(b.day));
-      const localShifts = shifts.map(shift => {
-        const first = firstShiftDate(start,shift.day);
-        const range = date => [shift.start,shift.end].map(minute =>
-          timeLabel(localMinutes(date,minute,zone.value))).join(' – ');
-        const times = range(first);
-        let change = '';
-        for (let week=1; week<4; week++) {
-          const date = addDays(first,week*7);
-          if (range(date) !== times) {
-            change = 'From ' + dateLabel.format(date) + ': ' + range(date);
-            break;
-          }
-        }
-        return {day:shift.day,times,change};
-      });
-      return {localShifts, zone:zone.value, startDate:trainingStart.value,
-        shifts: shifts.map(({day,start,end}) => ({
-          day, mountainStart: timeLabel(start), mountainEnd: timeLabel(end)
-        }))};
-    }
+  }
+  updateSummary(readShifts());
+  paintErrors([]);
+  if (approvedShifts) {
+    clearOutlook();
+    showStatus('edited', 'Schedule updated. Check it again for your Outlook instructions.');
+  } else {
+    status.hidden = true;
+  }
+});
 
-    let reviewedSchedule = null;
-    // Future automation: call getApprovalPayload() on final confirmation and POST its JSON to the Worker.
-    function getApprovalPayload() {
-      const name = document.getElementById('approval-name').value.trim();
-      if (!name) throw new Error('Enter your name.');
-      if (!approvalDialog.open || !reviewedSchedule ||
-          JSON.stringify(reviewedSchedule) !== JSON.stringify(scheduleSnapshot()))
-        throw new Error('Review your current schedule before submitting.');
-      return {shifts: reviewedSchedule.shifts, name};
-    }
-    document.getElementById('submit-schedule').addEventListener('click', () => {
-      const data = scheduleSnapshot();
-      if (!data) { checkSchedule(); return; }
-      reviewedSchedule = data;
-      const recap = document.getElementById('schedule-recap');
-      const zoneName = zone.selectedOptions[0].textContent.replace(/\s*\(.+\)$/,'');
-      recap.replaceChildren(element('strong','Your schedule in '+zoneName+' Time'));
-      for (const shift of data.localShifts) {
-        const row = element('div','','recap-row');
-        const times = element('div',shift.times);
-        if (shift.change) times.append(element('div',shift.change));
-        row.append(element('strong',shift.day),times);
-        recap.append(row);
+function checkSchedule() {
+  showZoneError(false);
+  showDateError(false);
+  if (!zone.value) {
+    clearOutlook();
+    showZoneError(true);
+    showStatus('error', 'Choose your local time zone above to see available shift times.');
+    zone.focus();
+    return;
+  }
+  if (!parseDate(trainingStart.value)) {
+    clearOutlook();
+    status.hidden = true;
+    showDateError(true);
+    trainingStart.focus();
+    return;
+  }
+
+  const shifts = readShifts();
+  updateSummary(shifts);
+  const result = validate(shifts);
+  paintErrors(result.rows);
+  if (!result.valid) {
+    clearOutlook();
+    const title = result.rows.some(Boolean) ? 'Needs changes. Review the messages by your shifts.' : 'Needs changes.';
+    showStatus('error', title, result.errors);
+    (form.querySelector('[aria-invalid="true"]') || status).focus();
+    return;
+  }
+
+  approvedShifts = shifts.slice().sort((a, b) => weekdayOrder.indexOf(a.day) - weekdayOrder.indexOf(b.day));
+  renderOutlook();
+  outlook.hidden = false;
+  showStatus('success', 'Your schedule meets the training requirements. Your Outlook steps are below.');
+  outlookHeading.focus();
+}
+
+document.querySelector('#check-schedule').addEventListener('click', checkSchedule);
+
+document.querySelector('#reset-schedule').addEventListener('click', () => {
+  for (const row of rowElements) {
+    row.day.value = '';
+    row.start.value = '';
+    row.end.value = '';
+  }
+  trainingStart.value = '';
+  updateTimeOptions();
+  clearOutlook();
+  updateSummary(readShifts());
+  paintErrors([]);
+  showZoneError(false);
+  showDateError(false);
+  status.hidden = true;
+  rowElements[0].day.focus();
+});
+
+zone.addEventListener('change', () => {
+  const awaitingZone = !zoneError.hidden;
+  showZoneError(false);
+  updateTimeOptions();
+  updateSummary(readShifts());
+  if (awaitingZone && zone.value) {
+    status.hidden = true;
+    trainingStart.focus();
+  } else if (approvedShifts && !zone.value) {
+    clearOutlook();
+    showStatus('edited', 'Select your local time zone and check your schedule again.');
+  } else {
+    renderOutlook();
+  }
+});
+updateTimeOptions();
+updateSummary(readShifts());
+form.hidden = false;
+document.querySelector('#planner-loading').hidden = true;
+
+const approvalDialog = document.getElementById('approval-dialog');
+function scheduleSnapshot() {
+  const start = parseDate(trainingStart.value);
+  const shifts = readShifts();
+  if (!start || !zone.value || !validate(shifts).valid) return null;
+  shifts.sort((a,b) => weekdayOrder.indexOf(a.day)-weekdayOrder.indexOf(b.day));
+  const localShifts = shifts.map(shift => {
+    const first = firstShiftDate(start,shift.day);
+    const range = date => [shift.start,shift.end].map(minute =>
+      timeLabel(localMinutes(date,minute,zone.value))).join(' – ');
+    const times = range(first);
+    let change = '';
+    for (let week=1; week<4; week++) {
+      const date = addDays(first,week*7);
+      if (range(date) !== times) {
+        change = 'From ' + dateLabel.format(date) + ': ' + range(date);
+        break;
       }
-      approvalDialog.showModal();
-    });
-    approvalDialog.addEventListener('close', () => {reviewedSchedule=null;});
+    }
+    return {day:shift.day,times,change};
+  });
+  return {localShifts, zone:zone.value, startDate:trainingStart.value,
+    shifts: shifts.map(({day,start,end}) => ({
+      day, start, end
+    }))};
+}
 
-    document.getElementById('cancel-approval').addEventListener('click', () => approvalDialog.close());
-    approvalDialog.addEventListener('close', () => {document.getElementById('approval-name').value = '';});
+let reviewedSchedule = null;
+const fullName=document.getElementById('approval-name');
+const sendButton=document.getElementById('confirm-approval');
+const cancelButton=document.getElementById('cancel-approval');
+const help=document.getElementById('approval-help');
+const sentSchedules=new Map();
+let sending=false;
+function refreshApproval(){
+  const sent=sentSchedules.has(JSON.stringify(reviewedSchedule));
+  if(sent)fullName.value=sentSchedules.get(JSON.stringify(reviewedSchedule));
+  fullName.readOnly=sent || sending;
+  sendButton.disabled=sent || sending || !fullName.value.trim();
+  cancelButton.disabled=sending;
+  cancelButton.textContent=sent?'Done':'Cancel';
+  sendButton.textContent=sent?'Submitted':sending?'Submitting…':'Submit for approval';
+  help.style.color='#002855';
+  help.textContent=sent?'Schedule submitted for review. Approval is pending.':
+    sending?'Sending your schedule…':'Your name and schedule will be sent to the training team in Mountain Time.';
+}
+approvalDialog.addEventListener('cancel',e=>{if(sending)e.preventDefault()});
+fullName.addEventListener('input',refreshApproval);
+fullName.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && !e.isComposing){e.preventDefault();sendButton.click()}
+});
+sendButton.addEventListener('click',async()=>{
+  if(sending || sendButton.disabled)return;
+  let payload;
+  try {payload=getApprovalPayload()} catch(error) {help.textContent=error.message;return}
+  sending=true;
+  refreshApproval();
+  let error='';
+  try{
+    const response=await fetch('https://intern-training.jennifer-crain.workers.dev/schedule',{
+      method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',
+      body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
+    });
+    if(response.status!==202 || (await response.json()).message!=='Accepted')throw Error();
+    sentSchedules.set(JSON.stringify(reviewedSchedule),payload.name);
+  }catch{
+    error='We couldn’t confirm your submission. Please check with your training supervisor before trying again.';
+  }finally{
+    sending=false;refreshApproval();
+    if(error){help.style.color='#a12420';help.textContent=error}
+    else cancelButton.focus({preventScroll:true});
+    help.scrollIntoView({block:'nearest'});
+  }
+});
+
+function getApprovalPayload() {
+  const name = document.getElementById('approval-name').value.trim();
+  if (!name) throw new Error('Enter your name.');
+  if (!approvalDialog.open || !reviewedSchedule ||
+      JSON.stringify(reviewedSchedule) !== JSON.stringify(scheduleSnapshot()))
+    throw new Error('Review your current schedule before submitting.');
+  const {shifts}=reviewedSchedule;
+  return {shifts,name,confirmed:true};
+}
+document.getElementById('submit-schedule').addEventListener('click', () => {
+  const data = scheduleSnapshot();
+  if (!data) { checkSchedule(); return; }
+  reviewedSchedule = data;
+  const recap = document.getElementById('schedule-recap');
+  const zoneName = zone.selectedOptions[0].textContent.replace(/\s*\(.+\)$/,'');
+  recap.replaceChildren(element('strong','Your schedule in '+zoneName+' Time'));
+  for (const shift of data.localShifts) {
+    const row = element('div','','recap-row');
+    const times = element('div',shift.times);
+    if (shift.change) times.append(element('div',shift.change));
+    row.append(element('strong',shift.day),times);
+    recap.append(row);
+  }
+  refreshApproval();
+  approvalDialog.showModal();
+  approvalDialog.scrollTop=0;
+});
+approvalDialog.addEventListener('close', () => {reviewedSchedule=null;});
+
+document.getElementById('cancel-approval').addEventListener('click', () => approvalDialog.close());
+approvalDialog.addEventListener('close', () => {document.getElementById('approval-name').value = '';});
+
 </script>
 </body></html>
