@@ -65,6 +65,7 @@ label[for=fullname]{font-weight:bold;margin-bottom:6px}
 .uses>div+div{border-top-color:#0070F0}
 .ai blockquote{border-color:#97E152}
 @media(max-width:740px){.pair{grid-template-columns:1fr;gap:16px}}
+#sign[hidden]{display:none!important}
 </style></head><body><main>
 <div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
 <h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">WGU &amp; Peer Navigator Policies</h1>
@@ -145,18 +146,16 @@ label[for=fullname]{font-weight:bold;margin-bottom:6px}
 <label><input type="checkbox" required id="policies"><span>I have read and understand the <strong>Peer Navigator Department Policies</strong>.</span></label>
 <label><input type="checkbox" required id="aiPolicy"><span>I have read and understand the <strong>Peer Navigator AI Policy</strong>.</span></label>
 <label for="fullname">Full name</label>
-<input id="fullname" type="text" autocomplete="name" required pattern=".*\S.*" placeholder="Enter your full name">
+<input id="fullname" maxlength="120" type="text" autocomplete="name" required pattern=".*\S.*" placeholder="Enter your full name">
 <p id="status" role="status"></p>
 <div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" id="submit">Submit Acknowledgment</button></div>
 </form></dialog>
 <script>
-// Paste the Cloudflare Worker URL here. Leave blank for preview mode.
-// Worker should return HTTP 200 with JSON {"success":true} after recording.
-const WORKER_URL = "";
+const WORKER_URL = "https://intern-training.jennifer-crain.workers.dev/policies";
 const get = id => document.getElementById(id);
 const modal = get('acknowledgment');
 get('sign').onclick = () => {
-  get('status').textContent = WORKER_URL ? '' : 'Preview only. Submissions aren’t connected yet.';
+  get('status').textContent = '';
   modal.showModal();
 };
 get('cancel').onclick = () => modal.close();
@@ -167,18 +166,13 @@ get('ackForm').onsubmit = async event => {
   const payload = {
     type:'policy_acknowledgment', name:get('fullname').value.trim(),
     departmentPolicies:get('policies').checked, employeeHandbook:get('handbook').checked,
-    aiPolicy:get('aiPolicy').checked,
-    submittedAt:new Date().toISOString()
+    aiPolicy:get('aiPolicy').checked
   };
-  if(!WORKER_URL){
-    get('status').textContent='Preview complete. No acknowledgment was sent or saved.';
-    return;
-  }
   get('submit').disabled=get('cancel').disabled=true;
   get('status').textContent='Submitting…';
   try {
     const response=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
-    if(!response.ok || (await response.json()).success!==true) throw Error();
+    if(response.status!==202 || (await response.json()).message!=='Accepted') throw Error();
     modal.close();
     get('sign').hidden=true;
     get('receipt').textContent='Thank you. Your acknowledgment has been submitted.';
