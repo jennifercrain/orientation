@@ -1,422 +1,275 @@
 <!doctype html>
-<html lang="en" class="h-full">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coaching, Teaching, Advising, Avoiding</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
-    body { box-sizing: border-box; }
-    .fade-in { opacity: 0; transform: translateY(20px); animation: fadeInUp 0.6s ease forwards; }
-    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-    .section-divider { height: 4px; background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%); border-radius: 2px; }
-    .role-card { transition: transform .25s ease, box-shadow .25s ease; }
-    .role-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,40,85,.12); }
-    .scenario-panel { display: none; }
-    .scenario-panel.active { display: block; }
-    .scenario-tab.active { background: #002855; color: #fff; border-color: #002855; }
-    .quiz-option { transition: all .2s ease; }
-    .quiz-option:hover { border-color: #0070F0; background: rgba(0,112,240,.04); }
-    .quiz-option.correct { border-color: #16a34a; background: #dcfce7; }
-    .quiz-option.incorrect { border-color: #dc2626; background: #fee2e2; }
-  #app-wrapper { --blue: #0070F0; --navy: #002855; color: #000; font-size: 16px; line-height: 1.55; }
-  #app-wrapper :is(p, li, span) { font-size: 16px; }
-  #app-wrapper, #app-wrapper * { box-sizing: border-box; }
-  #app-wrapper, #app-wrapper * { font-family: Arial, "Liberation Sans", sans-serif !important; }
-  #app-wrapper h1 { color: #fff; font-size: 36px; line-height: 1.1; font-weight: 700; }
-  #app-wrapper h2 { color: var(--navy); font-size: 24px; line-height: 1.2; font-weight: 700; }
-  #app-wrapper h3 { color: var(--navy); font-size: 20px; line-height: 1.25; font-weight: 700; }
-  #app-wrapper :is(p, li) :is(span, strong) { font-size: inherit; }
-  #app-wrapper main :is(p, li) { color: #000; }
-  #app-wrapper main :is(p, li) :is(em, span:not(.text-white)) { color: inherit; }
-  #app-wrapper strong { color: var(--blue); font-weight: 700; }
-  @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px; }
-    #app-wrapper h2 { font-size: 30px; }
-  }
-  @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px; }
-  }
-  #app-wrapper :is(button, .quiz-feedback) { font-size: 16px; }
-  #app-wrapper h4 { color: var(--navy); font-size: 16px; line-height: 1.35; font-weight: 700; }
-    #app-wrapper main p.coaching-takeaway { color: #fff; }
-  #app-wrapper main .quiz-card {
-    background: #f4f9ff;
-    border-left: 4px solid var(--blue);
-  }
-  #app-wrapper .quiz-card .quiz-question-number { color: var(--blue); font-weight: 700; }
-  #app-wrapper .quiz-option:not(.correct):not(.incorrect):not(:hover) { background: #fff; }
-</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
-</head>
-<body class="h-full">
-<div id="app-wrapper" class="h-full w-full overflow-auto" style="background-color:#FFFFFF;">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coaching, Teaching, Advising, and Avoiding | Week 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-  <!-- Hero Section: visual treatment retained from current page -->
-  <header class="relative overflow-hidden" style="background:linear-gradient(135deg,#002855 0%,#0070F0 100%);">
-    <div class="absolute inset-0 opacity-10">
-      <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <defs><pattern id="hero-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="2" fill="white"/></pattern></defs>
-        <rect width="100%" height="100%" fill="url(#hero-pattern)"/>
-      </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-16 text-center">
-      <div class="fade-in" style="animation-delay:.1s;">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background:rgba(151,225,82,.2);">
-          <span class="w-2 h-2 rounded-full animate-pulse" style="background:#97E152;"></span>
-          <span class="font-medium" style="color:#97E152;">Week Two Training</span>
-        </div>
-      </div>
-      <h1 id="main-title" class="fade-in font-bold text-white mb-6" style="animation-delay:.2s;">Coaching, Teaching, Advising, Avoiding</h1>
-      <p id="subtitle" class="fade-in max-w-3xl mx-auto mb-8" style="color:rgba(255,255,255,.9);animation-delay:.3s;">Recognize the difference, stay within role boundaries, and keep students moving forward.</p>
-      <div class="fade-in flex flex-wrap justify-center gap-4" style="animation-delay:.4s;">
-        <button onclick="scrollToSection('roles')" class="px-6 py-3 rounded-lg font-semibold transition-all hover:scale-105" style="background:#97E152;color:#002855;">Explore the Four Approaches</button>
-        <button onclick="scrollToSection('scenarios')" class="px-6 py-3 rounded-lg font-semibold border-2 border-white text-white transition-all hover:bg-white hover:text-[#002855]">See Scenarios</button>
-      </div>
-    </div>
-    <svg class="w-full" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;margin-bottom:-1px;">
-      <path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#FFFFFF"/>
-    </svg>
-  </header>
+body *{font-family:Arial,sans-serif!important}
 
-  <main class="max-w-6xl mx-auto px-6">
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
 
-    <!-- Core principle -->
-    <section class="py-12 fade-in" style="animation-delay:.5s;">
-      <div class="text-center mb-8">
-        <h2 class="font-bold mb-4" style="color:#002855;">The Difference Is in the Action</h2>
-        <div class="section-divider w-20 mx-auto mb-6"></div>
-        <p class="font-semibold max-w-4xl mx-auto leading-relaxed" style="color:#002855;">
-          Teaching gives <span style="color:#0070F0;">answers</span>. Advising gives <span style="color:#0070F0;">suggestions</span>. Coaching creates <span style="color:#0070F0;">action</span>.
-        </p>
-      </div>
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
 
-      <div class="rounded-2xl p-8" style="background:linear-gradient(135deg,rgba(0,40,85,.05) 0%,rgba(0,112,240,.05) 100%);">
-        <h3 class="font-bold mb-5" style="color:#002855;">Peer interns...</h3>
-        <div class="grid md:grid-cols-3 gap-5">
-          <div class="flex items-start gap-3 bg-white rounded-xl p-5 shadow-sm">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold" style="background:#97E152;color:#002855;">1</div>
-            <p class="">Help students become resourceful. Teaching actions are only used when sharing an example of applying a <strong>strategy</strong>—not course content.</p>
-          </div>
-          <div class="flex items-start gap-3 bg-white rounded-xl p-5 shadow-sm">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-white" style="background:#0070F0;">2</div>
-            <p class="">Coach students on how they can change their approach to their course or how they will incorporate and apply resources.</p>
-          </div>
-          <div class="flex items-start gap-3 bg-white rounded-xl p-5 shadow-sm">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-white" style="background:#46B1EF;">3</div>
-            <p class="">Use personal experience with academic strategies and resources to relate and build trust when appropriate—not to advise, direct, or solve problems for students.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+.lead{background:linear-gradient(110deg,#001731,#002855);color:white;padding:24px 16px;text-align:center;font:16px/1.55 Arial,sans-serif}
+.lead strong{display:block;color:#97E152;font-size:22px;margin-top:4px}
+.interns{background:#EEF6F9;padding:22px}
+.interns ol,.grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0}
+.interns li{margin:0;background:white;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 18px;text-align:center;text-wrap:pretty}
+.interns svg{width:50px;height:50px;padding:11px;border-radius:50%;background:#97E152;color:#002855;flex:none}
+.interns li:nth-child(2) svg{background:#0070F0;color:white}
+.interns li:nth-child(3) svg{background:#46B1EF}
+.interns li p{max-width:48ch}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px;gap:22px}
+.grid article{--accent:#97E152;--tint:#f2fbe9;padding:22px;border:1px solid #dce6ec;border-left:5px solid var(--accent);border-radius:16px;box-shadow:0 5px 16px #00285510}
+.grid article:nth-child(2){--accent:#0070F0;--tint:#eaf4ff}
+.grid article:nth-child(3){--accent:#46B1EF;--tint:#eef8fc}
+.grid article:nth-child(4){--accent:#002855;--tint:#f1f4f7}
+.grid header{display:flex;gap:14px;align-items:center}
+.grid svg{flex:none;width:48px;height:48px;background:var(--accent);padding:11px;border-radius:12px;color:#002855}
+.grid article:nth-child(even) svg{color:white}
+.grid h3{margin:0}
+.tag{color:#005bbe;font-weight:bold}
+h4{margin:16px 0 4px;color:#002855}
+blockquote{margin:0}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.examples blockquote{padding:10px;background:#f6f8fa;border-radius:6px}
+.use{margin-top:18px;padding:16px;border-radius:12px;background:var(--tint)}
+.use h4{margin-top:0}
+.warning{margin-top:10px}
+.effects{background:#EEF6F9;margin-top:42px;padding-block:32px}
+.effects h3{margin:20px 0 5px;font-size:18px}
 
-    <!-- Four role framework -->
-    <section id="roles" class="py-12">
-      <div class="text-center mb-10 fade-in">
-        <h2 class="font-bold mb-4" style="color:#002855;">Four Approaches at a Glance</h2>
-        <div class="section-divider w-20 mx-auto mb-6"></div>
-        <p class="max-w-3xl mx-auto">Use the goal, actions, common statements, and guidance below to recognize what is happening in an interaction.</p>
-      </div>
 
-      <div class="grid lg:grid-cols-2 gap-6">
-        <!-- Coaching -->
-        <article class="role-card bg-white rounded-2xl p-7 shadow-lg border border-gray-100 border-l-4" style="border-left-color:#97E152;">
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:#97E152;color:#002855;">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a10.87 10.87 0 01-4-.75L3 20l1.27-3.81A7.34 7.34 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
-            </div>
-            <div><h3 class="font-bold" style="color:#002855;">Coaching</h3><p class="font-semibold" style="color:#0070F0;">Creates action</p></div>
-          </div>
-          <div class="space-y-5">
-            <div><h4 class="font-bold mb-1" style="color:#002855;">Goal</h4><p>Guide the student’s thinking to facilitate their independence—be the “guard rails.”</p></div>
-            <div><h4 class="font-bold mb-1" style="color:#002855;">Actions</h4><p>Questioning, Listening, Prompting, Reflecting, Guiding, Facilitating</p></div>
-            <div><h4 class="font-bold mb-2" style="color:#002855;">Example Statements</h4><div class="grid sm:grid-cols-2 gap-2"><p class="bg-gray-50 rounded-lg p-3">“What have you tried?”</p><p class="bg-gray-50 rounded-lg p-3">“What do you already know about this?”</p><p class="bg-gray-50 rounded-lg p-3">“What feels most overwhelming?”</p><p class="bg-gray-50 rounded-lg p-3">“When you read this, what stands out?”</p></div></div>
-            <div class="rounded-xl p-4" style="background:rgba(151,225,82,.12);"><h4 class="font-bold mb-1" style="color:#002855;">When to Use</h4><p><strong>Any time, as often as possible.</strong> Question what students have tried, how they’re processing information, where they feel stuck, and what they will do next.</p></div>
-          </div>
-        </article>
+.switch input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.switch label{position:relative;cursor:pointer;font-weight:bold;color:#002855}
+.switch label:focus-within{outline:3px solid #0070F0;outline-offset:-3px}
+.methods{display:flex;flex-direction:column;gap:8px;padding:22px 0 22px 16px}
+.methods label{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:9px}
+.methods label:nth-child(1){--accent:#97E152}
+.methods label:nth-child(2){--accent:#0070F0}
+.methods label:nth-child(3){--accent:#46B1EF}
+.methods label:nth-child(4){--accent:#002855}
+.methods label:before{content:"";background:var(--accent);width:11px;height:11px;flex:none;border-radius:50%}
+.methods label:hover{background:#f1f6fa}
+.methods label:has(:checked){background:#eef6f9;box-shadow:inset 4px 0 var(--accent)}
 
-        <!-- Teaching -->
-        <article class="role-card bg-white rounded-2xl p-7 shadow-lg border border-gray-100 border-l-4" style="border-left-color:#0070F0;">
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white" style="background:#0070F0;">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-            </div>
-            <div><h3 class="font-bold" style="color:#002855;">Teaching</h3><p class="font-semibold" style="color:#0070F0;">Gives answers</p></div>
-          </div>
-          <div class="space-y-5">
-            <div><h4 class="font-bold mb-1" style="color:#002855;">Goal</h4><p>Give your own knowledge and expertise to another person.</p></div>
-            <div><h4 class="font-bold mb-1" style="color:#002855;">Actions</h4><p>Explaining, Defining, Demonstrating, Showing, Telling, Modeling, Evaluating, Quizzing</p></div>
-            <div><h4 class="font-bold mb-2" style="color:#002855;">Example Statements</h4><div class="grid sm:grid-cols-2 gap-2"><p class="bg-gray-50 rounded-lg p-3">“This means…”</p><p class="bg-gray-50 rounded-lg p-3">“This is when...”</p><p class="bg-gray-50 rounded-lg p-3">“The difference is...”</p><p class="bg-gray-50 rounded-lg p-3">“This is wrong because...”</p></div></div>
-            <div class="rounded-xl p-4" style="background:rgba(0,112,240,.08);"><h4 class="font-bold mb-1" style="color:#002855;">When to Use</h4><p><strong>Briefly</strong> during Focused Instruction (“I do”) when sharing how you use a strategy or locate a resource—not directing students to do exactly what you do.</p><p class="mt-2 font-bold" style="color:#002855;">Never focused on content. Period. No exception.</p></div>
-          </div>
-        </article>
+.scenario-choice{display:flex;gap:24px;border-bottom:1px solid #d4e4eb;margin:16px 0 18px}
+.scenario-choice label{display:flex;align-items:center;gap:8px;padding:8px 0;color:#405570}
+.scenario-choice label:has(:checked){box-shadow:0 3px #0070F0;color:#002855}
+.scenario-choice label:hover{color:#005bbf}
+.viewer .scenario{padding:0 0 0 16px;border-left:4px solid #97E152}
+.scenario blockquote{font-size:19px;color:#002855;font-weight:bold;line-height:1.4;margin-top:4px}
+.compare{display:grid;grid-template-columns:174px minmax(0,1fr);gap:26px;margin-top:20px;align-items:start}
+.methods{padding:0;gap:3px}
+.methods label{padding:8px 12px}
+.methods label.seen:after{content:"✓";margin-left:auto}
+.view-count{margin:6px 0 0 12px;font-size:14px;color:#405570}
+.responses article{padding-top:5px}
+.responses h3{font-size:18px;margin-bottom:6px}
+.responses blockquote+blockquote{margin-top:6px}
+.analysis{border-top:1px solid #d4e4eb;margin-top:12px;padding-top:10px}
+.analysis strong{color:#0070F0}
+@media(max-width:700px){.compare{grid-template-columns:1fr;gap:12px}.methods{display:grid;grid-template-columns:1fr 1fr}.methods label{padding:8px;gap:6px}.view-count{grid-column:1/-1;margin:4px auto}.scenario-choice{gap:16px}.scenario-choice label{overflow-wrap:normal}.scenario blockquote{font-size:17px}}
+@media(max-width:350px){.methods{grid-template-columns:1fr}.scenario-choice{flex-wrap:wrap;gap:4px}}
+@media screen{
+.scenario-choice:has(#case1:checked)~.viewer:has(.scenario.pa),.scenario-choice:has(#case2:checked)~.viewer:has(.scenario.quiz){display:none}
+.scenario h3{display:none}
+.viewer:has(.methods label:nth-child(1) input:checked) .responses article:not(:nth-child(1)){display:none}
+.viewer:has(.methods label:nth-child(2) input:checked) .responses article:not(:nth-child(2)){display:none}
+.viewer:has(.methods label:nth-child(3) input:checked) .responses article:not(:nth-child(3)){display:none}
+.viewer:has(.methods label:nth-child(4) input:checked) .responses article:not(:nth-child(4)){display:none}
+}
+@media(max-width:920px){.interns ol{grid-template-columns:1fr}}
+@media(max-width:790px){.grid{grid-template-columns:1fr}}
+@media(max-width:540px){.examples{grid-template-columns:1fr}.interns,.grid article,.scenario{padding:16px}}
+@media print{.switch{display:none}article{break-inside:avoid}.scenario,.scenario h3,.lead,.lead strong{color:#001731;background:white}}
+.practice{background:#EEF6F9;margin-top:42px;padding-bottom:34px}
+.meter{margin-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#progress{display:block;width:100%;height:12px;border:0;border-radius:12px;overflow:hidden;appearance:none;background:#d4e3eb;margin:8px 0 22px}
+#progress::-webkit-progress-bar{background:#d4e3eb}
+#progress::-webkit-progress-value{background:#97E152}
+#progress::-moz-progress-bar{background:#97E152}
+.student{color:white;background:#002855;border-radius:14px 14px 14px 0;padding:16px 22px}
+.student strong{color:#97E152}
+#prompt{font-size:18px;scroll-margin-top:70px}
+#choices{display:grid;gap:10px;margin-top:18px}
+.practice button{font:inherit;color:#001731;cursor:pointer}
+#choices button{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:white;border:2px solid transparent;text-align:left}
+#choices span{flex:none;background:#EEF6F9;border-radius:50%;width:34px;line-height:34px;text-align:center;font-weight:bold}
+#choices button:hover,#choices [data-pick=no]{border-color:#0070F0}
+#choices [data-pick=yes]{border-color:#68af29}
+#choices [data-pick=yes] span{background:#97E152}
 
-        <!-- Advising -->
-        <article class="role-card bg-white rounded-2xl p-7 shadow-lg border border-gray-100 border-l-4" style="border-left-color:#46B1EF;">
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white" style="background:#46B1EF;">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <div><h3 class="font-bold" style="color:#002855;">Advising</h3><p class="font-semibold" style="color:#0070F0;">Gives suggestions</p></div>
-          </div>
-          <div class="space-y-5">
-            <div><h4 class="font-bold mb-1" style="color:#002855;">Goal</h4><p>Direct the student’s next steps or actions with no practice or demonstration attached.</p></div>
-            <div><h4 class="font-bold mb-1" style="color:#002855;">Actions</h4><p>Recommending, Suggesting, Directing, Instructing, Telling, Dictating</p></div>
-            <div><h4 class="font-bold mb-2" style="color:#002855;">Example Statements</h4><div class="grid sm:grid-cols-2 gap-2"><p class="bg-gray-50 rounded-lg p-3">“What you need to do is...”</p><p class="bg-gray-50 rounded-lg p-3">“Start with…”</p><p class="bg-gray-50 rounded-lg p-3">“I’d say you should...”</p><p class="bg-gray-50 rounded-lg p-3">“You can just...”</p></div></div>
-            <div class="rounded-xl p-4" style="background:rgba(70,177,239,.1);"><h4 class="font-bold mb-1" style="color:#002855;">When to Use</h4><p>Advising should be <strong>extremely limited</strong>. Keep it focused on the student by following up with powerful questions that empower their own decision making.</p></div>
-          </div>
-        </article>
-
-        <!-- Avoiding -->
-        <article class="role-card bg-white rounded-2xl p-7 shadow-lg border border-gray-100 border-l-4" style="border-left-color:#002855;">
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white" style="background:#002855;">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-12.728 12.728m0-12.728l12.728 12.728"/></svg>
-            </div>
-            <div><h3 class="font-bold" style="color:#002855;">Avoiding</h3><p class="font-semibold" style="color:#0070F0;">Stops the process</p></div>
-          </div>
-          <div class="space-y-5">
-            <div><h4 class="font-bold mb-1" style="color:#002855;">Goal</h4><p>Redirect or disengage without supporting the student’s learning process.</p></div>
-            <div><h4 class="font-bold mb-1" style="color:#002855;">Actions</h4><p>Dismissing, Deflecting, Redirecting Prematurely, Passing Off Responsibility</p></div>
-            <div><h4 class="font-bold mb-2" style="color:#002855;">Example Statements</h4><div class="grid sm:grid-cols-2 gap-2"><p class="bg-gray-50 rounded-lg p-3">“That’s for your CI.”</p><p class="bg-gray-50 rounded-lg p-3">“I can’t help with that.”</p><p class="bg-gray-50 rounded-lg p-3 sm:col-span-2">“You should try an Academic Coach.”</p></div></div>
-            <div class="rounded-xl p-4" style="background:rgba(0,40,85,.06);"><h4 class="font-bold mb-1" style="color:#002855;">When to Use</h4><p><strong>Never.</strong> Peer interns follow the redirecting process to stay within support role boundaries before sending students elsewhere.</p></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Why it matters -->
-    <section class="py-12">
-      <div class="text-center mb-10 fade-in">
-        <h2 class="font-bold mb-4" style="color:#002855;">What Happens When Peers Shift Out of Coaching?</h2>
-        <div class="section-divider w-20 mx-auto mb-6"></div>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
-          <h3 class="font-bold mb-3" style="color:#002855;">When Peers Teach</h3>
-          <p class="leading-relaxed">They can end up focusing too much on solving the immediate issue instead of helping the student build skills they can use across courses. This can lead to confusion if something is explained incorrectly or outside of scope, which can make things harder for the student later on during assessments.</p>
-        </div>
-        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
-          <h3 class="font-bold mb-3" style="color:#002855;">When Peers Advise</h3>
-          <p class="leading-relaxed">They may share information that worked for them but is not necessarily best practice or applicable to all situations. Without sourcing information, guidance may be incorrect, outdated, or not apply across courses, situations, or schools at WGU. Advising without coaching and demonstrating also leaves no action attached for the student to practice.</p>
-        </div>
-        <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
-          <h3 class="font-bold mb-3" style="color:#002855;">When Peers Avoid</h3>
-          <p class="leading-relaxed">This can leave students stuck, slowing their progress and wasting valuable time that could have been used to move them forward. It also limits opportunities for meaningful peer-to-peer connection and shared problem-solving.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Scenarios -->
-    <section id="scenarios" class="py-12">
-      <div class="text-center mb-8 fade-in">
-        <h2 class="font-bold mb-4" style="color:#002855;">Scenario Examples</h2>
-        <div class="section-divider w-20 mx-auto mb-6"></div>
-        <p class="max-w-3xl mx-auto">Compare how the same student request changes depending on whether the interaction uses coaching, teaching, advising, or avoiding.</p>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-3 mb-8">
-        <button id="tab-quiz" class="scenario-tab active px-5 py-2.5 rounded-lg border-2 font-semibold" onclick="showScenario('quiz')">Chapter Quiz Scenario</button>
-        <button id="tab-pa" class="scenario-tab px-5 py-2.5 rounded-lg border-2 font-semibold" style="border-color:#002855;color:#002855;" onclick="showScenario('pa')">Performance Assessment Scenario</button>
-      </div>
-
-      <!-- Quiz scenario -->
-      <div id="scenario-quiz" class="scenario-panel active">
-        <div class="rounded-2xl p-6 mb-6" style="background:linear-gradient(135deg,rgba(0,40,85,.05) 0%,rgba(0,112,240,.05) 100%);">
-          <p class="font-semibold mb-2">Your student is looking for guidance on strategies to influence others.</p>
-          <p class="font-bold" style="color:#002855;">“I keep failing the chapter quiz. On question 2, I don’t understand why my answer is wrong.”</p>
-        </div>
-        <div class="grid xl:grid-cols-4 md:grid-cols-2 gap-5">
-          <div class="bg-white rounded-2xl p-5 shadow-md border-t-4" style="border-top-color:#97E152;"><h3 class="font-bold mb-3" style="color:#002855;">Coaching</h3><div class="space-y-3"><p>“Walk me through how you’re breaking down this question and what you think it’s asking.”</p><p>“Let’s try the process of elimination. Based on what you said, which do you think we can get rid of?”</p><p>“How would you check your understanding?”</p></div><p class="mt-4 pt-4 border-t font-semibold" style="color:#002855;">The peer stays curious, asking about the student’s approach and thought process without taking over.</p></div>
-          <div class="bg-white rounded-2xl p-5 shadow-md border-t-4" style="border-top-color:#0070F0;"><h3 class="font-bold mb-3" style="color:#002855;">Teaching</h3><div class="space-y-3"><p>“Okay, so on question 2 it’s asking you which statement is accurate when it comes to making personal appeals with credibility, logic, and emotion.”</p><p>“A, C, and D are all wrong because all three are effective; it just really depends on context and what you’re trying to do. Think about it—when would logic be bad in a presentation? The other answers don’t make sense.”</p></div><p class="mt-4 pt-4 border-t font-semibold" style="color:#002855;">The peer jumps in, explains the question, and explains the answer, limiting the student’s opportunity to process independently.</p></div>
-          <div class="bg-white rounded-2xl p-5 shadow-md border-t-4" style="border-top-color:#46B1EF;"><h3 class="font-bold mb-3" style="color:#002855;">Advising</h3><div class="space-y-3"><p>“You should click through all the answer choices; it will tell you why it’s wrong.”</p><p>“You can also go into WGU Connect and see if there’s any resources there or make a post and ask.”</p></div><p class="mt-4 pt-4 border-t font-semibold" style="color:#002855;">The peer tells the student what to do and where to go, versus demonstrating or practicing.</p></div>
-          <div class="bg-white rounded-2xl p-5 shadow-md border-t-4" style="border-top-color:#002855;"><h3 class="font-bold mb-3" style="color:#002855;">Avoiding</h3><div class="space-y-3"><p>“Sorry, I can’t help you with the quizzes. Content is for your CI because they’re subject matter experts; I’m just a peer.”</p></div><p class="mt-4 pt-4 border-t font-semibold" style="color:#002855;">The peer minimizes what they can offer and sends the student to another person.</p></div>
-        </div>
-      </div>
-
-      <!-- PA scenario -->
-      <div id="scenario-pa" class="scenario-panel">
-        <div class="rounded-2xl p-6 mb-6" style="background:linear-gradient(135deg,rgba(0,40,85,.05) 0%,rgba(0,112,240,.05) 100%);">
-          <p class="font-semibold mb-2">Your student is looking for guidance on their performance assessment.</p>
-          <p class="font-bold" style="color:#002855;">“I was hoping you could look over my task for me and let me know if it’s ready to submit. I’m worried I’m missing something.”</p>
-        </div>
-        <div class="grid xl:grid-cols-4 md:grid-cols-2 gap-5">
-          <div class="bg-white rounded-2xl p-5 shadow-md border-t-4" style="border-top-color:#97E152;"><h3 class="font-bold mb-3" style="color:#002855;">Coaching</h3><div class="space-y-3"><p>“How do you usually check your work?”</p><p>“Let’s look at some PA resources together. This one here talks about organizing your paper using the A, A1, etc. headers. Using this, how might you change the way your task is laid out?”</p><p>“If we put these headers into a checklist, what feels incomplete? How might you expand that idea?”</p></div><p class="mt-4 pt-4 border-t font-semibold" style="color:#002855;">The peer gives the student steps and a repeatable process they can use to check their work.</p></div>
-          <div class="bg-white rounded-2xl p-5 shadow-md border-t-4" style="border-top-color:#0070F0;"><h3 class="font-bold mb-3" style="color:#002855;">Teaching</h3><div class="space-y-3"><p>“Absolutely, let’s look at it together.”</p><p>“So, in this section, it wants you to explain the difference between a learning objective and a learning goal and give some examples. You only explained the objective. Think of the objectives as the immediate next steps and the goal as the overall broad idea that the steps are moving you towards.”</p><p>“This sounds like you’re quoting something. You’ll want to insert a citation.”</p></div><p class="mt-4 pt-4 border-t font-semibold" style="color:#002855;">The peer is <em>evaluating</em> the student’s work and providing instruction on what they did or need to do.</p></div>
-          <div class="bg-white rounded-2xl p-5 shadow-md border-t-4" style="border-top-color:#46B1EF;"><h3 class="font-bold mb-3" style="color:#002855;">Advising</h3><div class="space-y-3"><p>“What I always do is just submit it. The worst case is I got the PA back and submitted it again. We have unlimited attempts. That’s always worked for me; I recommend going ahead and submitting it to get that evaluator’s feedback.”</p></div><p class="mt-4 pt-4 border-t font-semibold" style="color:#002855;">The peer gives misguided guidance based on personal experience that may not reflect best practices or support skill development.</p></div>
-          <div class="bg-white rounded-2xl p-5 shadow-md border-t-4" style="border-top-color:#002855;"><h3 class="font-bold mb-3" style="color:#002855;">Avoiding</h3><div class="space-y-3"><p>“I can’t look at your task with you. That’s more of something that a writing coach in the Academic Coaching Center can help you with.”</p></div><p class="mt-4 pt-4 border-t font-semibold" style="color:#002855;">The peer sends the student to another department without attempting to support them.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Working Practice Quiz -->
-    <section id="practice" class="py-12">
-      <div class="text-center mb-10 fade-in">
-        <h2 class="font-bold mb-4" style="color:#002855;">Practice: What Approach Is This?</h2>
-        <div class="section-divider w-20 mx-auto mb-6"></div>
-        <p class="max-w-3xl mx-auto">Choose the approach that best describes each response. Feedback appears immediately after you select an answer.</p>
-      </div>
-
-      <div class="space-y-6">
-        <div class="quiz-card bg-white rounded-2xl p-6 shadow-md border border-gray-100" data-correct="coaching">
-          <p class="font-semibold mb-5"><span class="quiz-question-number">1.</span> A student says they do not know where to begin. The peer asks, “What feels most manageable right now, and what could your first step be?”</p>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'coaching')">Coaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'teaching')">Teaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'advising')">Advising</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'avoiding')">Avoiding</button>
-          </div>
-          <div class="quiz-feedback hidden mt-4 rounded-lg p-4 font-semibold"></div>
-        </div>
-
-        <div class="quiz-card bg-white rounded-2xl p-6 shadow-md border border-gray-100" data-correct="teaching">
-          <p class="font-semibold mb-5"><span class="quiz-question-number">2.</span> A peer says, “This is wrong because the concept actually means...” and then explains the course content.</p>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'coaching')">Coaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'teaching')">Teaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'advising')">Advising</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'avoiding')">Avoiding</button>
-          </div>
-          <div class="quiz-feedback hidden mt-4 rounded-lg p-4 font-semibold"></div>
-        </div>
-
-        <div class="quiz-card bg-white rounded-2xl p-6 shadow-md border border-gray-100" data-correct="advising">
-          <p class="font-semibold mb-5"><span class="quiz-question-number">3.</span> A peer responds, “What you need to do is start with the template and then submit it once you finish the first section.”</p>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'coaching')">Coaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'teaching')">Teaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'advising')">Advising</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'avoiding')">Avoiding</button>
-          </div>
-          <div class="quiz-feedback hidden mt-4 rounded-lg p-4 font-semibold"></div>
-        </div>
-
-        <div class="quiz-card bg-white rounded-2xl p-6 shadow-md border border-gray-100" data-correct="avoiding">
-          <p class="font-semibold mb-5"><span class="quiz-question-number">4.</span> A student asks for help getting unstuck. The peer immediately says, “That’s for your CI. I can’t help with that.”</p>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'coaching')">Coaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'teaching')">Teaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'advising')">Advising</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'avoiding')">Avoiding</button>
-          </div>
-          <div class="quiz-feedback hidden mt-4 rounded-lg p-4 font-semibold"></div>
-        </div>
-
-        <div class="quiz-card bg-white rounded-2xl p-6 shadow-md border border-gray-100" data-correct="coaching">
-          <p class="font-semibold mb-5"><span class="quiz-question-number">5.</span> A peer briefly demonstrates how they use a planning strategy, then asks the student how they might adapt the process for their own work.</p>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'coaching')">Coaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'teaching')">Teaching</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'advising')">Advising</button>
-            <button type="button" class="quiz-option border-2 border-gray-200 rounded-lg p-3 text-left" onclick="checkAnswer(this,'avoiding')">Avoiding</button>
-          </div>
-          <div class="quiz-feedback hidden mt-4 rounded-lg p-4 font-semibold"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pb-12">
-      <div class="rounded-2xl p-8 text-center" style="background:linear-gradient(135deg,#002855 0%,#0070F0 100%);">
-        <p class="coaching-takeaway text-white font-bold">Keep the student thinking. Keep the student practicing. Keep the student moving.</p>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer retained from current page -->
+.practice button:focus-visible{outline:3px solid #0070F0;outline-offset:3px}
+#result:not(:empty){background:white;border-left:5px solid #0070F0;padding:15px 18px;margin-top:16px}
+#result[data-state=yes]{border-color:#97E152}
+#result strong{display:block;color:#002855}
+#advance{font-weight:bold;background:#97E152;border:0;border-radius:32px;margin-top:18px;padding:11px 24px}
+#advance:hover{background:#002855;color:white}
+.scenario-frame{border:1px solid #b7cddd;border-radius:14px;padding:0 clamp(12px,2.5vw,24px) 20px;margin-top:20px}
+.scenario-frame .scenario-choice{margin-top:6px}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Coaching, Teaching, Advising, and Avoiding</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 2 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 12m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
 </div>
 
+
+
+<section class="objective"><h2>Learning Objective</h2><ul><li>Distinguish coaching from teaching, advising, and avoiding by identifying who does the thinking and decides what to do next.</li></ul></section>
+<section><h2>The Difference Is in the Action</h2>
+<p class="lead">Teaching gives answers. Advising gives suggestions. <strong>Coaching creates action.</strong></p>
+<div class="interns"><h3>Peer interns…</h3><ol><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4M9 15c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7z"/></svg><p>Help students become resourceful. Teaching actions are only used when sharing and demonstrating a strategy or resource with students. <strong>They are not used with course content.</strong></p></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h14m-4-4 4 4-4 4"/></svg><p>Coach students on how they can change their approach to their course or how they will incorporate and apply resources.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13H8l-5 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2zM9 16v1a1 1 0 0 0 1 1h7l4 3V9M7 7h6M7 10h3"/></svg><p>Use personal experience with academic strategies and resources to relate and build trust when appropriate. Avoid using your experience to advise, direct, or solve problems for students.</p></li></ol></div></section>
+<section><h2>Four Approaches at a Glance</h2><p>Use the goal, actions, common statements, and guidance below to recognize what is happening in an interaction.</p><div class="grid"><article><header><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 18l-3 3V6q0-3 3-3h12q3 0 3 3v9q0 3-3 3z M8 10h.1M12 10h.1M16 10h.1"/></svg><div><h3>Coaching</h3><p class="tag">Creates action</p></div></header>
+<h4>Goal</h4><p>Guide the student’s thinking to facilitate their independence. Be the “guard rails.”</p><h4>Actions</h4><p>Questioning, Listening, Prompting, Reflecting, Guiding, Facilitating</p>
+<h4>Example Statements</h4><div class="examples"><blockquote>“What have you tried?”</blockquote><blockquote>“What do you already know about this?”</blockquote><blockquote>“What feels most overwhelming?”</blockquote><blockquote>“When you read this, what stands out?”</blockquote></div><div class="use"><h4>When to Use</h4><p>Any time, as often as possible. Question what students have tried, how they’re processing information, where they feel stuck, and what they will do next.</p></div></article>
+<article><header><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg><div><h3>Teaching</h3><p class="tag">Gives answers</p></div></header>
+<h4>Goal</h4><p>Give your own knowledge and expertise to another person.</p><h4>Actions</h4><p>Explaining, Defining, Demonstrating, Showing, Telling, Modeling, Evaluating, Quizzing</p>
+<h4>Example Statements</h4><div class="examples"><blockquote>“This means…”</blockquote><blockquote>“This is when...”</blockquote><blockquote>“The difference is...”</blockquote><blockquote>“This is wrong because...”</blockquote></div><div class="use"><h4>When to Use</h4><p>Briefly during Focused Instruction (“I do”) when sharing how you use a strategy or locate a resource. Avoid directing students to do exactly what you do.</p><div class="warning"><strong>Never focused on content. Period. No exception.</strong></div></div></article>
+<article><header><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 22 12 12 22 2 12Z M8 15v-4h8m-3-3 3 3-3 3"/></svg><div><h3>Advising</h3><p class="tag">Gives suggestions</p></div></header>
+<h4>Goal</h4><p>Direct the student’s next steps or actions with no practice or demonstration attached.</p><h4>Actions</h4><p>Recommending, Suggesting, Directing, Instructing, Telling, Dictating</p>
+<h4>Example Statements</h4><div class="examples"><blockquote>“What you need to do is...”</blockquote><blockquote>“Start with…”</blockquote><blockquote>“I’d say you should...”</blockquote><blockquote>“You can just...”</blockquote></div><div class="use"><h4>When to Use</h4><p>Advising should be extremely limited. Keep it focused on the student by following up with powerful questions that empower their own decision making.</p></div></article>
+<article><header><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg><div><h3>Avoiding</h3><p class="tag">Stops the process</p></div></header>
+<h4>Goal</h4><p>Redirect or disengage without supporting the student’s learning process.</p><h4>Actions</h4><p>Dismissing, Deflecting, Redirecting Prematurely, Passing Off Responsibility</p>
+<h4>Example Statements</h4><div class="examples"><blockquote>“That’s for your CI.”</blockquote><blockquote>“I can’t help with that.”</blockquote><blockquote>“You should try an Academic Coach.”</blockquote></div><div class="use"><h4>When to Use</h4><p>Never. Interns follow the redirecting process to stay within support role boundaries before sending students elsewhere. They don’t lead with avoidance.</p></div></article>
+</div></section><section class="effects"><h2>What Happens When Peers Shift Out of Coaching?</h2><h3>When Peers Teach</h3><p>They can end up focusing too much on solving the immediate issue instead of helping the student build skills they can use across courses. This can lead to confusion if something is explained incorrectly or outside of scope, which can make things harder for the student later on during assessments.</p><h3>When Peers Advise</h3><p>They may share information that worked for them but is not necessarily best practice or applicable to all situations. Without sourcing information, guidance may be incorrect, outdated, or not apply across courses, situations, or schools at WGU. Advising without coaching and demonstrating also leaves no action attached for the student to practice.</p><h3>When Peers Avoid</h3><p>This can leave students stuck, slowing their progress and wasting valuable time that could have been used to move them forward. It also limits opportunities for meaningful peer-to-peer connection and shared problem-solving.</p></section>
+<section><h2>Scenario Examples</h2><p>Click Coaching, Teaching, Advising, and Avoiding to compare responses. Then select <strong>Performance Assessment</strong> and repeat. A checkmark shows which responses you’ve opened.</p>
+<div class="scenario-frame"><div class="switch scenario-choice" role="radiogroup" aria-label="Choose a scenario"><label><input type="radio" name="example" id="case1" checked>1. Preassessment</label><label><input type="radio" name="example" id="case2">2. Performance Assessment</label></div>
+<div class="viewer"><div class="scenario quiz" id="quiz"><h3>Scenario 1 of 2 &nbsp; / &nbsp; Preassessment Scenario</h3><p>Your student isn’t achieving competency on the preassessment.</p><blockquote>“I keep falling short of competency on the preassessment. On question 2, I don’t understand why my answer is wrong.”</blockquote></div><div class="compare"><div class="switch methods" role="radiogroup" aria-label="Preassessment responses"><label><input type="radio" name="method-quiz" checked>Coaching</label><label><input type="radio" name="method-quiz" >Teaching</label><label><input type="radio" name="method-quiz" >Advising</label><label><input type="radio" name="method-quiz" >Avoiding</label><span class="view-count" role="status"></span></div><div class="responses quiz">
+<article><h3>Coaching</h3><blockquote>“Walk me through how you’re breaking down this question and what you think it’s asking.”</blockquote><blockquote>“Let’s try the process of elimination. Based on what you said, which do you think we can get rid of?”</blockquote><blockquote>“How would you check your understanding?”</blockquote><div class="analysis"><strong>What to notice:</strong> The peer stays curious, asking about the student’s approach and thought process without taking over.</div></article>
+<article><h3>Teaching · What to avoid</h3><blockquote>“Okay, so on question 2 it’s asking you which statement is accurate when it comes to making personal appeals with credibility, logic, and emotion.”</blockquote><blockquote>“A, C, and D are all wrong because all three are effective; it just really depends on context and what you’re trying to do. Think about it. When would logic be bad in a presentation? The other answers don’t make sense.”</blockquote><div class="analysis"><strong>What to notice:</strong> The peer jumps in, explains the question, and explains the answer, limiting the student’s opportunity to process independently.</div></article>
+<article><h3>Advising · What to avoid</h3><blockquote>“You should go back and review the topics you missed on the preassessment.”</blockquote><blockquote>“You can also go into WGU Connect and see if there’s any resources there or make a post and ask.”</blockquote><div class="analysis"><strong>What to notice:</strong> The peer tells the student what to do and where to go, versus demonstrating or practicing.</div></article>
+<article><h3>Avoiding · What to avoid</h3><blockquote>“Sorry, I can’t help you with the preassessment. Content is for your CI because they’re subject matter experts; I’m just a peer.”</blockquote><div class="analysis"><strong>What to notice:</strong> The peer minimizes what they can offer and sends the student to another person.</div></article>
+</div></div></div>
+<div class="viewer"><div class="scenario pa" id="pa"><h3>Scenario 2 of 2 &nbsp; / &nbsp; Performance Assessment Scenario</h3><p>Your student is looking for guidance on their performance assessment.</p><blockquote>“I was hoping you could look over my task for me and let me know if it’s ready to submit. I’m worried I’m missing something.”</blockquote></div><div class="compare"><div class="switch methods" role="radiogroup" aria-label="Performance Assessment responses"><label><input type="radio" name="method-pa" checked>Coaching</label><label><input type="radio" name="method-pa" >Teaching</label><label><input type="radio" name="method-pa" >Advising</label><label><input type="radio" name="method-pa" >Avoiding</label><span class="view-count" role="status"></span></div><div class="responses pa">
+<article><h3>Coaching</h3><blockquote>“How do you usually check your work?”</blockquote><blockquote>“Let’s look at some PA resources together. This one here talks about organizing your paper using the A, A1, etc. headers. Using this, how might you change the way your task is laid out?”</blockquote><blockquote>“If we put these headers into a checklist, what feels incomplete? How might you expand that idea?”</blockquote><div class="analysis"><strong>What to notice:</strong> The peer gives the student steps and a repeatable process they can use to check their work.</div></article>
+<article><h3>Teaching · What to avoid</h3><blockquote>“Absolutely, let’s look at it together.”</blockquote><blockquote>“So, in this section, it wants you to explain the difference between a learning objective and a learning goal and give some examples. You only explained the objective. Think of the objectives as the immediate next steps and the goal as the overall broad idea that the steps are moving you towards.”</blockquote><blockquote>“This sounds like you’re quoting something. You’ll want to insert a citation.”</blockquote><div class="analysis"><strong>What to notice:</strong> The peer is evaluating the student’s work and providing instruction on what they did or need to do.</div></article>
+<article><h3>Advising · What to avoid</h3><blockquote>“What I always do is just submit it. The worst case is I got the PA back and submitted it again. We have unlimited attempts. That’s always worked for me; I recommend going ahead and submitting it to get that evaluator’s feedback.”</blockquote><div class="analysis"><strong>What to notice:</strong> The peer gives misguided guidance based on personal experience that may not reflect best practices or support skill development.</div></article>
+<article><h3>Avoiding · What to avoid</h3><blockquote>“I can’t look at your task with you. That’s more of something that a writing coach in the Academic Coaching Center can help you with.”</blockquote><div class="analysis"><strong>What to notice:</strong> The peer sends the student to another department without attempting to support them.</div></article>
+</div></div></div>
+</div></section><section class="practice" id="practice">
+<h2>What Would You Say?</h2>
+<p>Choose the response that keeps the student actively involved in their learning. This practice is ungraded. Select any response to read its feedback. You can compare all four, even after finding the coaching response.</p>
+<div class="meter"><strong id="step"></strong><span id="score"></span></div>
+<progress id="progress" aria-label="Scenarios completed" max="5" value="0"></progress>
+<div id="question">
+<div class="student"><strong>Student</strong><p id="prompt" tabindex="-1"></p></div>
+<div id="choices" role="group" aria-labelledby="prompt"></div>
+</div>
+<div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
+<button id="advance" type="button" hidden>Next Scenario →</button>
+<noscript>Enable JavaScript to practice choosing a response.</noscript>
+</section>
 <script>
-  function scrollToSection(sectionId) {
-    const section = document.getElementById(sectionId);
-    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function showScenario(which) {
-    document.querySelectorAll('.scenario-panel').forEach(panel => panel.classList.remove('active'));
-    document.querySelectorAll('.scenario-tab').forEach(tab => {
-      tab.classList.remove('active');
-      tab.style.borderColor = '#002855';
-      tab.style.color = '#002855';
-      tab.style.background = 'white';
-    });
-    document.getElementById('scenario-' + which).classList.add('active');
-    const activeTab = document.getElementById('tab-' + which);
-    activeTab.classList.add('active');
-    activeTab.style.background = '#002855';
-    activeTab.style.color = 'white';
-  }
-
-  function checkAnswer(button, selected) {
-    const card = button.closest('.quiz-card');
-    const correct = card.dataset.correct;
-    const feedback = card.querySelector('.quiz-feedback');
-    const options = card.querySelectorAll('.quiz-option');
-
-    options.forEach(option => {
-      option.classList.remove('correct', 'incorrect');
-      option.disabled = false;
-    });
-
-    if (selected === correct) {
-      button.classList.add('correct');
-      feedback.textContent = '✓ Correct. This response matches ' + capitalize(correct) + '.';
-      feedback.style.background = '#dcfce7';
-      feedback.style.color = '#166534';
-    } else {
-      button.classList.add('incorrect');
-      options.forEach(option => {
-        if (option.textContent.trim().toLowerCase() === correct) option.classList.add('correct');
-      });
-      feedback.textContent = '✗ Not quite. This is ' + capitalize(correct) + '.';
-      feedback.style.background = '#fee2e2';
-      feedback.style.color = '#991b1b';
-    }
-
-    feedback.classList.remove('hidden');
-  }
-
-  function capitalize(value) {
-    return value.charAt(0).toUpperCase() + value.slice(1);
-  }
-
-  const defaultConfig = {
-    main_title: 'Coaching, Teaching, Advising, Avoiding',
-    subtitle: 'Recognize the difference, stay within role boundaries, and keep students moving forward.',
-    background_color: '#FFFFFF',
-    primary_color: '#002855',
-    accent_color: '#0070F0',
-    highlight_color: '#97E152',
-    text_color: '#000000'
-  };
-
-  if (window.elementSdk) {
-    window.elementSdk.init({
-      defaultConfig,
-      onConfigChange: async (config) => {
-        const titleEl = document.getElementById('main-title');
-        if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
-        const subtitleEl = document.getElementById('subtitle');
-        if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
-        const wrapper = document.getElementById('app-wrapper');
-        if (wrapper) wrapper.style.backgroundColor = config.background_color || defaultConfig.background_color;
-      },
-      mapToCapabilities: (config) => ({
-        recolorables: [
-          { get: () => config.background_color || defaultConfig.background_color, set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); } },
-          { get: () => config.primary_color || defaultConfig.primary_color, set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); } },
-          { get: () => config.accent_color || defaultConfig.accent_color, set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); } },
-          { get: () => config.highlight_color || defaultConfig.highlight_color, set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); } },
-          { get: () => config.text_color || defaultConfig.text_color, set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); } }
-        ],
-        borderables: []
-      }),
-      mapToEditPanelValues: (config) => new Map([
-        ['main_title', config.main_title || defaultConfig.main_title],
-        ['subtitle', config.subtitle || defaultConfig.subtitle]
-      ])
-    });
-  }
+(()=>{
+const cases=[
+["I’ve taken the preassessment twice and I’m still falling short. Can you just tell me what to study?",[
+["Advising","Start with the lowest-scoring section and work your way up.","You chose the study plan. Invite the student to interpret their results before deciding where to start."],
+["Coaching","Walk me through how you’ve used your results to plan your studying so far.","The student gets to connect their results to what they’ve tried. That gives you both a starting point for exploring a change."],
+["Avoiding","Your course instructor knows the assessment best. I’d ask them.","An instructor can help with content. You can still explore how the student uses feedback to study."],
+["Teaching","Let’s look at the concepts you missed so I can explain how they work.","Explaining course concepts crosses the peer role boundary. Focus on the student’s study process."]]],
+["I’m stuck on this rubric. Can you look over my task and tell me if I’ve done enough?",[
+["Teaching","I’ll compare your draft to the rubric and point out what’s missing.","You’re evaluating the student’s work. Help them develop a way to check their own draft."],
+["Avoiding","I can’t tell you whether it will pass. You’ll need to take this to someone else.","You recognized a boundary but ended the conversation before exploring how the student reviews their work."],
+["Advising","I always make a checklist from the rubric. You should try that before submitting.","A checklist could help, but the student hasn’t had a chance to try the strategy or decide whether it fits."],
+["Coaching","How have you been checking your draft against the rubric? Show me where you start to feel unsure.","You’re inviting the student to demonstrate their review process while keeping responsibility for the task with them."]]],
+["I have an hour after work to study. I spend most of it staring at everything I need to do.",[
+["Coaching","It sounds like choosing where to start takes a lot of that hour. What would feel manageable tonight?","You reflected the challenge and invited the student to choose a realistic next step."],
+["Advising","Set a timer for 25 minutes and start with the first reading on your list.","You supplied a plan before finding out what would make that hour useful for this student."],
+["Teaching","Let me summarize the chapter for you so you can get through it faster.","Summarizing course content for the student takes over the learning and leaves the planning challenge unresolved."],
+["Avoiding","Time management is something your mentor can discuss with you. Bring it up at your next meeting.","You can explore the student’s study routine now, even if their mentor may also be helpful."]]],
+["The two terms look almost identical to me. Could you explain the difference?",[
+["Avoiding","That’s a content question, so I’m going to refer you to your instructor.","Before sending the student away, explore how the student could compare the terms using a strategy."],
+["Teaching","I can give you a definition and an example of each so the difference is clearer.","Defining course terms is teaching content. You can model a comparison strategy without supplying definitions."],
+["Coaching","Let’s pull up the course resource you’ve been using. What differences do you notice when you put the descriptions side by side?","The student uses their own resource and does the comparison. You guide the process without explaining the content."],
+["Advising","You should make flashcards for those terms and review them every morning.","You prescribed a study method without giving the student a chance to practice or evaluate it."]]],
+["I tried flashcards like my friend suggested. I can remember the words, but I freeze when I have to use them.",[
+["Teaching","Show me the questions that tripped you up. I’ll explain which term fits each one.","You’re supplying the answers. Keep the focus on how the student approaches unfamiliar questions."],
+["Coaching","The words are sticking, but applying them feels harder. How could you change one card to practice using a term?","You acknowledged what’s working and helped the student adapt a strategy they already use."],
+["Advising","I’d switch to practice tests. That’s what worked for me when flashcards stopped helping.","Personal experience can build trust, but here it determines the student’s next step for them."],
+["Avoiding","If flashcards aren’t helping, you’ll need to ask your instructor what to try next.","The student has identified a specific challenge. You can help them reflect on how they practice before referring them elsewhere."]]]
+];
+const el=id=>document.getElementById(id);
+let index=0,solved=false;
+function progress(){
+ const count=index+Number(solved);
+ el('progress').max=cases.length;
+ el('progress').value=count;
+ el('score').textContent=count+' of '+cases.length+' complete';
+ el('step').textContent=count===cases.length?'Practice complete':'Scenario '+(index+1);
+}
+function render(focus){
+ solved=false;progress();
+ el('advance').hidden=true;
+ el('result').replaceChildren();
+ el('prompt').textContent='“'+cases[index][0]+'”';
+ const box=el('choices');
+ box.replaceChildren();
+ cases[index][1].forEach(([type,text,why],i)=>{
+ const b=document.createElement('button');
+ b.type='button';b.setAttribute('aria-pressed','false');
+ const letter=document.createElement('span');
+ letter.textContent='ABCD'[i];
+ b.append(letter,document.createTextNode(text));
+ b.onclick=()=>{
+ const correct=type==='Coaching';
+ solved=solved || correct;
+ for(const item of box.children){
+ item.removeAttribute('data-pick');
+ item.setAttribute('aria-pressed','false');
+ }
+ b.setAttribute('aria-pressed','true');
+ b.dataset.pick=correct?'yes':'no';
+ const title=document.createElement('strong');
+ title.textContent=correct?'Coaching. You kept the student involved.':type+(solved?'':'. Try another response.');
+ const result=el('result');
+ result.dataset.state=b.dataset.pick;
+ result.replaceChildren(title,document.createTextNode(why));
+ progress();
+ if(solved){
+ el('advance').textContent=index===cases.length-1?'Practice Again':'Next Scenario →';
+ el('advance').hidden=false;
+ }
+ };
+ box.append(b);
+ });
+ if(focus)el('prompt').focus();
+}
+el('advance').onclick=()=>{if(solved){index=(index+1)%cases.length;render(true)}};
+render(false);
+})();
 </script>
-</body>
-</html>
+<section><h2>Reflection Questions</h2><ul>
+
+<li>When a student feels frustrated, what might make it tempting to step in and solve the problem for them?</li>
+<li>How would you want a peer to respond if they couldn’t answer your question directly?</li>
+</ul></section></main><script>
+const scenarios=Array.from(document.querySelectorAll('.scenario-choice input'));
+const panels=Array.from(document.querySelectorAll('.viewer'));
+const seen=new Set();
+function updateExamples(){
+ const panel=panels[scenarios.findIndex(input=>input.checked)];
+ const response=panel.querySelector('input:checked');
+ seen.add(response);
+ response.parentElement.classList.add('seen');
+ panel.querySelector('.view-count').textContent=seen.size+' of 8 opened';
+}
+scenarios.forEach(input=>input.addEventListener('change',updateExamples));
+panels.forEach(panel=>panel.addEventListener('change',updateExamples));
+updateExamples();
+</script></body></html>
