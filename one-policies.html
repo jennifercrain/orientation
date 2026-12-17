@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WGU &amp; Peer Navigator Policies | Week 1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
+.objective h2:after{display:none}
+ul,ol{padding-left:23px;margin-top:10px}
+li::marker{color:#0070F0;font-weight:bold}
+li+li{margin-top:10px}
+p+p{margin-top:12px}
+
+
+.heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 16px}
+.time{display:inline-flex;align-items:center;gap:8px;font-weight:bold;color:#002855;white-space:nowrap}
+.time:before{content:"";width:17px;height:17px;border:2px solid #002855;border-radius:50%;background:linear-gradient(#002855,#002855) center 3px/2px 6px no-repeat,linear-gradient(#002855,#002855) 8px 7px/5px 2px no-repeat}
+html,body,body *{font-family:Arial,sans-serif!important}
+
+
+a.inline{display:inline;padding:0;background:transparent;color:#002855;text-decoration:underline;border-radius:0}a.inline:hover{color:#0057b9}
+
+a{color:#0070F0;font-weight:bold;text-decoration:none}
+a:not(.inline){font-size:18px}
+a:hover{text-decoration:underline;color:#002855}
+a:not(.inline)::after{content:"";display:inline-block;width:17px;height:17px;margin-left:8px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230070F0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5H4v15h15v-6M14 3h7v7M21 3 10 14'/%3E%3C/svg%3E") center/contain}
+:focus-visible{outline:3px solid #0070F0;outline-offset:4px}
+.ack{margin-top:40px;background:#EEF6F9;padding-bottom:36px}
+.center{text-align:center;margin-top:24px}
+button{cursor:pointer;border:0;background:#97E152;color:#001731;border-radius:40px;padding:14px 28px;font:bold 18px/1.35 Arial}
+button:hover{background:#002855;color:white}
+button:disabled{cursor:wait;opacity:.75}
+dialog{padding:0;width:min(540px,94vw);border:0;border-radius:16px;color:#001731;max-height:90dvh}
+dialog::backdrop{background:#001731ad}
+dialog h3{background:#002855;color:white;padding:20px 6%;font-size:22px}
+form{padding:24px 6%}
+label{display:flex;gap:12px;margin-bottom:16px;line-height:1.5}
+input{font-size:16px}
+input[type=checkbox]{flex:none;width:20px;height:20px;margin:2px 0;accent-color:#002855}
+input[type=text]{width:100%;padding:12px;border:1px solid #52697e;border-radius:7px}
+label[for=fullname]{font-weight:bold;margin-bottom:6px}
+.actions{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.actions button{font-size:16px;padding:12px 20px}
+#cancel{background:white;color:#002855;border:1px solid #002855}
+#cancel:hover{background:#EEF6F9}
+#status:not(:empty){margin-top:18px;padding:12px;background:#EEF6F9;border-left:4px solid #0070F0}
+@media(max-width:700px){.time{margin-bottom:14px}.actions button{width:100%}}
+
+.ai h3{margin:32px 0 10px;font-size:21px;line-height:1.3;color:#002855}
+.ai h4{margin:0 0 12px;font-size:18px;color:#002855}
+.ai .boundary{background:linear-gradient(110deg,#001731,#002855);color:white;border-left:5px solid #97E152;padding:22px 26px;margin-bottom:22px}
+.boundary strong{font-size:19px;line-height:1.45}
+.ai aside,.ai blockquote{margin:22px 0;padding:16px 22px;background:#EEF6F9;border-left:4px solid #0070F0}
+.ai aside strong{color:#002855}
+.ai ul+p{margin-top:16px}
+.ai li+li{margin-top:5px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:20px 0}
+.pair>div{padding:20px 22px;border:1px solid #d6e3ec;border-radius:14px;box-shadow:0 4px 14px #0028550a}
+.uses>div{border-top:4px solid #97E152}
+.uses>div+div{border-top-color:#0070F0}
+.ai blockquote{border-color:#97E152}
+@media(max-width:740px){.pair{grid-template-columns:1fr;gap:16px}}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">WGU &amp; Peer Navigator Policies</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 1 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 1h 43m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+
+<section class="objective">
+<h2>Learning Objective</h2>
+<ul><li>Identify the department and university policies that apply to your work as a Peer Navigator, including when you may use AI and how to respond to student questions about it.</li></ul>
+</section>
+<section>
+<div class="heading"><h2>WGU Employee Handbook</h2><span class="time">1 hr 30 min</span></div>
+<p>First, you’ll read the <strong>WGU Employee Handbook</strong> in full. While the department policies focus on your role as a Peer Navigator, the handbook explains the standards WGU sets for all employees. You’re responsible for understanding these expectations and upholding them in your day-to-day work.</p>
+<p style="margin-top:20px"><a href="https://wgu.service-now.com/esc?id=kb_article&amp;sysparm_article=KB0022442&amp;topic_id=fce74ee3870a2d5818fec805dabb35ac" target="_blank" rel="noopener noreferrer">Open WGU Employee Handbook</a></p>
+</section>
+<section>
+<div class="heading"><h2>Peer Navigator Department Policies</h2><span class="time">10 min</span></div>
+<p>Next, you’ll review the Peer Navigator Department Policies to learn what’s expected of you during training and throughout your internship. The document explains how the probationary period works, what professionalism looks like in your role, and how to request time off. It also outlines the performance indicators your leadership team uses to evaluate your work.</p>
+<p>You can always find the latest version on the <a class="inline" href="https://westerngovernorsuniversity.sharepoint.com/sites/SILeaderTeamSpace" target="_blank" rel="noopener noreferrer">Peer Navigator SharePoint home page</a>. Review it regularly for updates. <strong>Yellow highlights</strong> mark the newest information.</p>
+<p style="margin-top:20px"><a href="https://westerngovernorsuniversity.sharepoint.com/:w:/r/sites/SILeaderTeamSpace/_layouts/15/Doc.aspx?sourcedoc=%7B2306C9AE-DBD2-46EE-8C01-661AFFC3677C%7D&amp;file=Peer%20Coach%20Policies%20-%20Updated%20Aug%202026.docx&amp;action=default&amp;mobileredirect=true&amp;share=cQquyQYj0tvuRowBZhr_w2d8EgUDnxdtV3-qJD8f1K6ZXDWqlQ" target="_blank" rel="noopener noreferrer">Open Policies in SharePoint</a></p>
+</section>
+<section class="ai" aria-labelledby="ai-title">
+<div class="heading"><h2 id="ai-title">Peer Navigator AI Policy</h2><span class="time">3 min</span></div>
+<div class="boundary">
+<p><strong>We do not discuss, recommend, demonstrate, or use AI tools with students.</strong></p>
+<p>This rule applies to every student interaction. If a student asks for help with AI, refer them to an AI Specialist.</p>
+</div>
+<p>Students come to peer support to connect with someone who understands their experience. Your role is to help students develop learning strategies, strengthen their skills, and build confidence while protecting the integrity of their work.</p>
+<p>When you ask a student to explain how they approached a problem, you give them a chance to recognize what they already know and decide what to try next. Bringing AI into that conversation can take that opportunity away. Keeping the focus on the student’s thinking protects the peer connection and the credibility of the Peer Navigator role.</p>
+<aside><strong>University AI updates</strong><p>You may receive emails from WGU about new AI tools or guidance. These messages do not override our department’s policy. Your leaders will let you know if the policy changes.</p></aside>
+<h3>Why this boundary exists</h3>
+<p>As of August 2026, WGU’s academic integrity, privacy, and AI standards emphasize four expectations.</p>
+<ul>
+<li>Keep course materials and assessments confidential.</li>
+<li>Protect student information.</li>
+<li>Use AI responsibly wherever its use is permitted.</li>
+<li>Never let AI replace a student’s own thinking.</li>
+</ul>
+<p>Failure to uphold these standards may result in corrective action or sanctions under university policy and employment expectations.</p>
+<h3>What to keep out of AI tools</h3>
+<p>Never copy, paste, upload, or summarize the following information in a public or unapproved AI tool. Never ask a student to put WGU content into an AI tool.</p>
+<div class="pair">
+<div><h4>WGU course materials</h4>
+<ul><li>Task and assessment prompts</li><li>Rubrics and templates</li><li>Quizzes and pre-assessments</li><li>Course videos or transcripts</li><li>Course pages and instructional resources</li></ul></div>
+<div><h4>Student information</h4>
+<ul><li>Names and student ID numbers</li><li>Email addresses and phone numbers</li><li>Coaching session notes</li><li>Screenshots or recordings that could identify a student</li></ul></div>
+</div>
+<aside><strong>A simple rule to remember</strong><p>If it came from WGU or identifies a student, keep it out of AI tools.</p></aside>
+<h3>AI outside of coaching sessions</h3>
+<p>You may use AI in limited ways to practice coaching skills or support administrative work. You’re responsible for completing the work yourself. The same privacy and confidentiality rules apply when you’re working independently.</p>
+<div class="pair uses">
+<div><h4>Permitted uses</h4>
+<p><strong>Brainstorm questions.</strong> If you’re struggling with a stage of AFFIRM, ask AI to suggest open-ended questions you could adapt for a future session.</p>
+<p><strong>Rehearse a conversation.</strong> Ask AI to play a fictional student so you can practice a different approach after a challenging appointment or live event. Leave out real session details.</p>
+<p><strong>Check spelling and grammar.</strong> Use AI to check spelling and grammar in your own original, nonconfidential wording for student-facing materials.</p></div>
+<div><h4>What you must write yourself</h4>
+<p><strong>WGU Connect Community posts.</strong> Write your own posts to encourage genuine conversation with students.</p>
+<p><strong>Student emails.</strong> Write each message and reply yourself. Tailor it to the student’s situation and use your own voice.</p>
+<p><strong>Session documentation.</strong> Write your own student notes and Discussion Maps. Never use AI to complete or store them.</p></div>
+</div>
+<h3>What this means in practice</h3>
+<p>Don’t start conversations about AI with students. If a student asks, “Can you show me how to use AI for this task?” here’s one way to respond.</p>
+<blockquote>“I can show you some of the resources WGU has regarding AI, then I can help you with strategies for approaching your task.”</blockquote>
+<p><strong>AI may support your growth as a coach, but it must never replace you in the coaching relationship.</strong></p>
+</section>
+<section class="ack">
+<h2>Acknowledge Your Understanding</h2>
+<p>By signing below, you confirm that you’ve read and understand the WGU Employee Handbook, the Peer Navigator Department Policies, and the Peer Navigator AI Policy. You agree to uphold these expectations throughout your internship.</p>
+<div class="center"><button id="sign" type="button" aria-haspopup="dialog">Sign Acknowledgment</button>
+<p id="receipt" role="status"></p></div>
+</section>
+</main>
+<dialog id="acknowledgment" aria-labelledby="dialogTitle">
+<h3 id="dialogTitle">Sign Acknowledgment</h3>
+<form id="ackForm">
+<label><input type="checkbox" required id="handbook"><span>I have read and understand the <strong>WGU Employee Handbook</strong>.</span></label>
+<label><input type="checkbox" required id="policies"><span>I have read and understand the <strong>Peer Navigator Department Policies</strong>.</span></label>
+<label><input type="checkbox" required id="aiPolicy"><span>I have read and understand the <strong>Peer Navigator AI Policy</strong>.</span></label>
+<label for="fullname">Full name</label>
+<input id="fullname" type="text" autocomplete="name" required pattern=".*\S.*" placeholder="Enter your full name">
+<p id="status" role="status"></p>
+<div class="actions"><button type="button" id="cancel">Cancel</button><button type="submit" id="submit">Submit Acknowledgment</button></div>
+</form></dialog>
+<script>
+// Paste the Cloudflare Worker URL here. Leave blank for preview mode.
+// Worker should return HTTP 200 with JSON {"success":true} after recording.
+const WORKER_URL = "";
+const get = id => document.getElementById(id);
+const modal = get('acknowledgment');
+get('sign').onclick = () => {
+  get('status').textContent = WORKER_URL ? '' : 'Preview only. Submissions aren’t connected yet.';
+  modal.showModal();
+};
+get('cancel').onclick = () => modal.close();
+modal.oncancel = event => { if(get('submit').disabled) event.preventDefault(); };
+get('ackForm').onsubmit = async event => {
+  event.preventDefault();
+  if(get('submit').disabled) return;
+  const payload = {
+    type:'policy_acknowledgment', name:get('fullname').value.trim(),
+    departmentPolicies:get('policies').checked, employeeHandbook:get('handbook').checked,
+    aiPolicy:get('aiPolicy').checked,
+    submittedAt:new Date().toISOString()
+  };
+  if(!WORKER_URL){
+    get('status').textContent='Preview complete. No acknowledgment was sent or saved.';
+    return;
+  }
+  get('submit').disabled=get('cancel').disabled=true;
+  get('status').textContent='Submitting…';
+  try {
+    const response=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
+    if(!response.ok || (await response.json()).success!==true) throw Error();
+    modal.close();
+    get('sign').hidden=true;
+    get('receipt').textContent='Thank you. Your acknowledgment has been submitted.';
+    get('ackForm').reset();
+  } catch {
+    get('status').textContent='We couldn’t confirm your submission. Please contact your training supervisor.';
+  } finally {get('submit').disabled=get('cancel').disabled=false;}
+};
+</script></body></html>
