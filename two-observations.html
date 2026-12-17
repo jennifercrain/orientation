@@ -1,242 +1,121 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coaching Observations</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule Your Observations | Week 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .section-divider {
-      height: 3px;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
+body *{font-family:Arial,sans-serif!important}
 
-    .draggable-item {
-      cursor: grab;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.roles article{border:1px solid #d3e3eb;border-radius:15px;box-shadow:0 4px 12px #0028550a;padding:20px;border-left:4px solid #46B1EF}
+.roles article:nth-child(2){border-left-color:#97E152}
+.roles article:last-child{border-left-color:#0070F0}
+.roles h3{font-size:18px;margin-bottom:5px}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.guide ol,ul{margin:0;padding-left:23px}
+li+li{margin-top:10px}
+ol li::marker{font-weight:bold}
+.demo,.guide iframe,.guide video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+.demo{background:linear-gradient(115deg,#001731,#002855);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;padding:18px}
+.demo svg{width:46px;height:46px;margin-bottom:12px}
+.demo strong{font-size:18px}
+.during{margin-top:28px}
+.during ul{margin-top:12px}
+@media(max-width:840px){.guide,.roles{grid-template-columns:1fr;gap:16px}.roles article{padding:14px 18px}.guide{gap:26px}}
 
-    .draggable-item:active {
-      cursor: grabbing;
-      opacity: 0.7;
-      transform: scale(1.05);
-    }
+#resources{scroll-margin-top:12px}
+.resource{color:#005bbf;font-weight:bold;text-underline-offset:3px}
+.resource:hover{color:#002855}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.links a{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#97E152;color:#001731;text-decoration:none;border-radius:32px;font-size:16px;line-height:1.35;padding:13px 22px;text-align:center}
+.links a:hover,.links a:focus-visible{background:#002855;color:white}
+.links a:focus-visible{outline:3px solid #0070F0;outline-offset:4px}
+.links a::after{content:"↗";font-size:21px;line-height:1}
+.links p{margin-top:14px}
+.continue{margin-top:42px;padding:32px 5%;background:linear-gradient(115deg,#001731,#002855);text-align:center;color:white}
+.continue h2{color:white}
+.continue h2:after{background:#97E152;border:0;height:3px;margin:14px auto 18px}
+.continue p{max-width:740px;margin:0 auto;font-size:18px}
+.continue a{display:inline-block;margin-top:18px;color:#97E152;font-weight:bold;text-underline-offset:4px}
+@media(max-width:700px){.links{grid-template-columns:1fr;gap:18px}}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Schedule Your Observations</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 2 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 25m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
 
-    .drop-zone {
-      min-height: 120px;
-      transition: all 0.2s ease;
-      border: 2px dashed transparent;
-      border-radius: 8px;
-    }
 
-    .drop-zone.drag-over {
-      background-color: rgba(151, 225, 82, 0.1);
-      border-color: #97E152;
-    }
 
-    .placed-item {
-      animation: slideIn 0.3s ease;
-    }
-
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  #app-wrapper { --blue: #0070F0; --navy: #002855; color: #000; font-size: 16px; line-height: 1.55; }
-  #app-wrapper :is(p, li, span) { font-size: 16px; }
-  #app-wrapper, #app-wrapper * { box-sizing: border-box; }
-  #app-wrapper, #app-wrapper * { font-family: Arial, "Liberation Sans", sans-serif !important; }
-  #app-wrapper h1 { color: #fff; font-size: 36px; line-height: 1.1; font-weight: 700; }
-  #app-wrapper h2 { color: var(--navy); font-size: 24px; line-height: 1.2; font-weight: 700; }
-  #app-wrapper h3 { color: var(--navy); font-size: 20px; line-height: 1.25; font-weight: 700; }
-  #app-wrapper :is(p, li) :is(span, strong) { font-size: inherit; }
-  #app-wrapper main :is(p, li) { color: #000; }
-  #app-wrapper main :is(p, li) :is(em, span:not(.text-white)) { color: inherit; }
-  #app-wrapper strong { color: var(--blue); font-weight: 700; }
-  @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px; }
-    #app-wrapper h2 { font-size: 30px; }
-  }
-  @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px; }
-  }
-  #app-wrapper main ol { font-size: 16px; color: #000; }
-  #app-wrapper main p.font-bold { color: var(--blue); }
-    #app-wrapper .observation-resources { max-width: 64rem; margin-inline: auto; padding: 0 0 3rem; }
-  #app-wrapper .observation-resources h2 { margin: 0 0 1rem; text-align: center; }
-  #app-wrapper .observation-resources .section-divider { width: 5rem; margin: 0 auto 1.5rem; }
-  #app-wrapper .observation-resources ul { margin: 0; padding-left: 1.25rem; list-style: disc; }
-  #app-wrapper .observation-resources li + li { margin-top: .5rem; }
-  #app-wrapper .observation-resources a { color: var(--blue); font-size: inherit; font-weight: 700; text-decoration: underline; }
-</style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
- </head>
- <body class="h-full">
-  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: #ffffff;">
-   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-    <div class="absolute inset-0 opacity-5">
-     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-       <pattern id="hero-pattern" x="0" y="0" width="80" height="80" patternunits="userSpaceOnUse">
-        <circle cx="40" cy="40" r="1" fill="white" />
-       </pattern>
-      </defs> <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-     </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-20 text-center">
-     <div class="fade-in" style="animation-delay: 0.1s;">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(151, 225, 82, 0.2);">
-       <span class="w-2 h-2 rounded-full animate-pulse" style="background: #97E152;"></span> <span class="font-medium" style="color: #97E152;">Week 2</span>
-      </div>
-     </div>
-     <h1 id="main-title" class="fade-in font-bold text-white mb-6" style="animation-delay: 0.2s;">Coaching Observations</h1>
-     <p id="subtitle" class="fade-in max-w-3xl mx-auto" style="color: rgba(255,255,255,0.95); animation-delay: 0.3s;">Observe appointments and live events to develop your coaching skills!</p>
-    </div>
-    <svg class="w-full" viewbox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display: block; margin-bottom: -1px;">
-     <path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#ffffff" />
-    </svg>
-   </header>
-   <main class="max-w-6xl mx-auto px-6">
-    <section class="py-16 fade-in" style="animation-delay: 0.5s;">
-     <div class="mb-12">
-      <p class="leading-relaxed mb-6"><strong>You’ll sign up to observe a minimum of two appointments and/or live events, depending on your role.</strong> Plan ahead! Each intern on your team was instructed to share their calendar with you when you began training. Live event schedules are available on the <strong>Live Events</strong> page of our team SharePoint. If you cannot access the calendars or schedules, please reach out to your Supervisor.</p>
-      <p class="leading-relaxed mb-6">If you’re observing appointments, reach out to the intern on Teams. They will invite you to a Teams meeting where they share their audio and screen during their appointment. If you’re observing live events, add your name to the observation column on your course schedule. You will join the live event (listed in Mountain Time) using the course’s Webex button on the Live Events page.</p>
-      <p class="leading-relaxed mb-6"><strong>Set up your observations, complete the Observation Form below, then progress through training while you wait for your observation time.</strong></p>
-     </div>
-     <div class="text-center mb-12">
-      <h2 class="font-bold mb-4" style="color: #002855;">Observation Setup</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-      <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 p-8" style="border-top-color: #0070F0;">
-       <h3 class="font-bold mb-4" style="color: #002855;">Appointment Observations</h3>
-       <p class="leading-relaxed mb-4">If your role includes appointment observations, find available appointments on your team’s calendars and message the intern on Teams to ask to observe their call.</p>
-       <div class="space-y-6">
-        <div>
-         <p class="font-bold mb-3">Setup Steps:</p>
-         <ol class="space-y-2">
-          <li>1. Find appointments on team calendars</li>
-          <li>2. Message the intern to ask permission</li>
-          <li>3. Click appointment to see course &amp; focus area</li>
-          <li>4. Listen intently and complete observation form</li>
-          <li>5. Consider what you would do differently</li>
-         </ol>
-        </div>
-        <div>
-         <p class="font-bold mb-3">Calendar Naming:</p>
-         <p class="mb-3">[Your Name] 1:1 Observation [Intern Name]</p>
-         <p class="italic">Example: Jarrad Markel 1:1 Observation Shelby Hulland</p>
-         <p class="mt-3">Toggle "Teams meeting" ON for 1:1 observations</p>
-        </div>
-       </div>
-       <p class="mt-4"><em>Note: Camera and microphone not required. Your honest reflections are strictly between you and your Supervisor.</em></p>
-      </div>
-      <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 p-8" style="border-top-color: #0070F0;">
-       <h3 class="font-bold mb-4" style="color: #002855;">Live Event Observations</h3>
-       <p class="leading-relaxed mb-4">If your role includes live event observations, sign up early for the 60-minute sessions you plan to observe over the next week. Most courses run sessions Sunday through Wednesday.</p>
-       <div class="space-y-6">
-        <div>
-         <p class="font-bold mb-3">Setup Steps:</p>
-         <ol class="space-y-2">
-          <li>1. Review Discussion Map Template</li>
-          <li>2. Check the Live Events page on our team SharePoint for schedules</li>
-          <li>3. Add initials to PC Shadow column</li>
-          <li>4. Copy Webex link to calendar event</li>
-          <li>5. Toggle "Teams meeting" OFF</li>
-         </ol>
-        </div>
-        <div>
-         <p class="font-bold mb-3">Calendar Naming:</p>
-         <p class="mb-3">[Course Code] [Session Title] Observation ([Intern Name])</p>
-         <p class="italic">Example: D082 Making the Most of Your Time Observation (Shelby)</p>
-        </div>
-       </div>
-       <p class="mt-4"><em>Note: Camera and microphone not required. Your honest reflections are strictly between you and your Supervisor.</em></p>
-      </div>
-     </div>
-    </section>
-    <section class="observation-resources" aria-labelledby="helpful-resources">
-     <h2 id="helpful-resources">Helpful Resources</h2>
-     <div class="section-divider"></div>
-     <ul>
-      <li><a href="https://forms.cloud.microsoft/r/E3fhMtHy11">Observation Form</a> (Complete twice!)</li>
-      <li><a href="https://westerngovernorsuniversity.sharepoint.com/:w:/r/sites/SILeaderTeamSpace/Shared%20Documents/Training%20%26%20Development/Facilitating%20Call%20Shadows.docx?d=w05109f4efd964371a791a841937d106a&csf=1&web=1&e=xuh3xf">How to Host a Call Observation</a> Right-click and open in new tab/window (Share with the intern hosting your observation)</li>
-     </ul>
-    </section>
-   </main>
-  </div>
-  <script>
-    const defaultConfig = {
-      main_title: "Peer Observations",
-      subtitle: "Shadow appointments and live events to develop your coaching skills",
-      primary_color: "#002855",
-      accent_color: "#0070F0",
-      highlight_color: "#97E152",
-      text_color: "#000000"
-    };
-
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          const titleEl = document.getElementById('main-title');
-          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
-
-          const subtitleEl = document.getElementById('subtitle');
-          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.primary_color || defaultConfig.primary_color,
-              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
-            },
-            {
-              get: () => config.highlight_color || defaultConfig.highlight_color,
-              set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
-            }
-          ],
-          borderables: []
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["subtitle", config.subtitle || defaultConfig.subtitle]
-        ])
-      });
-    }
-  </script>
- </body>
-</html>
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Schedule at least two observations that match your role and identify coaching strategies you’d like to try.</li></ul></section>
+<section><h2>What to Observe This Week</h2>
+<p>This week, you’ll observe <strong>at least two appointments or live events</strong>. Use your role to decide which combination to aim for.</p>
+<div class="roles">
+<article><h3>Appointment interns</h3><p>Two appointments</p></article>
+<article><h3>Live event interns</h3><p>Two live events</p></article>
+<article><h3>Hybrid interns</h3><p>One appointment and one live event</p></article>
+</div>
+<p><strong>Schedule your observations early in the week.</strong> Students sometimes cancel or miss appointments, and a live event may have no attendees. Starting early gives you time to find another opportunity if plans change.</p>
+</section>
+<section id="resources" tabindex="-1"><h2>Resources</h2>
+<div class="links">
+<div><a class="resource" href="https://forms.cloud.microsoft/r/E3fhMtHy11" target="_blank" rel="noopener noreferrer">Observation Form</a><p>Open this form when your observation begins and complete it as you follow along. <strong>Complete one form for each of your two observations.</strong></p></div>
+<div><a class="resource" href="https://westerngovernorsuniversity.sharepoint.com/:w:/r/sites/SILeaderTeamSpace/Shared%20Documents/Training%20%26%20Development/Facilitating%20Call%20Shadows.docx?d=w05109f4efd964371a791a841937d106a&amp;csf=1&amp;web=1&amp;e=xuh3xf" target="_blank" rel="noopener noreferrer">How to Host a Call Observation</a><p>If the intern hosting your appointment is unsure how to share their screen and audio, send them this guide before the meeting.</p></div>
+</div></section>
+<section><h2>Schedule an Appointment Observation</h2>
+<div class="guide"><ol>
+<li>Open Outlook and select <strong>Calendar</strong>.</li>
+<li>Find your teammates under <strong>People’s calendars</strong>. Your teammates were asked to share their calendars when you started. If you don’t see any names, contact your leader.</li>
+<li>View one teammate’s calendar at a time alongside your own.</li>
+<li>Find an <strong>Open Appointment</strong> block. Look next to it for a booked appointment with the student’s first name, last name, and student ID number in the title.</li>
+<li>On <strong>your own calendar</strong>, create an event for the same date and time as the booked appointment.</li>
+<li>Turn on <strong>Teams meeting</strong>, title the event <strong>Training Observation</strong>, and send the invitation to the intern hosting the appointment.</li>
+</ol>
+<!-- Replace the demo div with the video embed. -->
+<div class="demo"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#97E152" stroke-width="2"><circle cx="24" cy="24" r="21"/><path d="M20 15L34 24 20 33Z" fill="#97E152"/></svg><strong>Scheduling an observation in Outlook</strong><span>Video coming soon</span></div></div>
+<div class="during"><h3>During the appointment</h3>
+<p>When you join the Teams meeting at the scheduled time, the intern leading the appointment will share their screen and audio with you. As you listen, use the following questions to guide your notes on the <a class="resource" href="https://forms.cloud.microsoft/r/E3fhMtHy11" target="_blank" rel="noopener noreferrer">observation form</a>.</p>
+<ul><li>What did the intern say or do that you’d like to try in your own coaching?</li>
+<li>Where might you have taken a different approach?</li>
+</ul>
+<aside><strong>Remember that everyone is learning.</strong> You may hear an appointment that isn’t a model call or that contradicts what you’re learning. Pay attention to how the student responds and what you can learn from both the successes and the challenges.</aside>
+<p style="margin-top:22px"><strong>Missed or canceled appointments?</strong> If you have <strong>less than 3 hours left in your workweek</strong> and haven’t completed any observations because students missed or canceled their appointments, contact the training supervisor to request a recording.</p></div>
+</section>
+<section><h2>Live Event Observation</h2>
+<div class="guide"><ol>
+<li>Go to the <a style="color:#005bbf" href="https://westerngovernorsuniversity.sharepoint.com/sites/SILeaderTeamSpace" target="_blank" rel="noopener noreferrer">Peer Navigator Team SharePoint site</a>.</li>
+<li>Select <strong>Live Events</strong> in the top navigation bar.</li>
+<li>Scroll down to the school sections and select <strong>your school</strong> to expand its section.
+<p style="margin-top:8px"><strong>Note:</strong> It’s helpful to observe a live event in your own school, but you aren’t limited to that school. You can shadow a live event in any school at a time that works for you.</p></li>
+<li>Select the <strong>live event schedule</strong> button for one of the courses. Choose an event from the schedule, which lists days and times in <strong>Mountain Time</strong>.</li>
+<li>Add your initials in the <strong>Peer Shadow</strong> column for the event you’ll observe.</li>
+<li>On your Outlook calendar, select <strong>New Event</strong>. Enter the title <strong>Training Observation</strong>, set the date and time to match the live event, and save it.</li>
+</ol>
+<!-- Replace the demo div with the video embed. -->
+<div class="demo"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#97E152" stroke-width="2"><circle cx="24" cy="24" r="21"/><path d="M20 15L34 24 20 33Z" fill="#97E152"/></svg><strong>Scheduling a live event observation</strong><span>Video coming soon</span></div></div>
+<div class="during"><h3>During the live event</h3>
+<p>When it’s time to join, return to your school’s section on the <strong>Live Events</strong> page. Select the <strong>Webex link</strong> next to the course schedule to join the event.</p>
+<p>You can leave your camera and microphone off. Participation is optional. We strongly encourage you to open the intern’s <strong>Discussion Map</strong> linked on the schedule and follow along throughout the event.</p>
+<p style="margin-top:22px"><strong>No students attended?</strong> If you have <strong>less than 3 hours left in your workweek</strong> and haven’t completed any observations because no students attended, contact the training supervisor. We don’t record live events, but we’ll guide you through the next steps.</p></div>
+</section><section><h2>Calendaring</h2>
+<p>If an appointment or live event falls outside your regular training hours, you may adjust your schedule to observe it. Shorten your other training blocks by the same amount of time so your Outlook calendar shows <strong>exactly 10 hours of activity for the week</strong>, including your observations.</p>
+</section>
+<section class="continue">
+<h2>Keep Going While You Wait</h2>
+<p>While you wait for your scheduled appointment or live event, <strong>you can move on to the next page of this week’s training.</strong> Return to this page when it’s time for your observation to access the form and resources.</p>
+</section></main></body></html>
