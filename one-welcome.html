@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What Is an Internship? | Week 1</title>
+<title>Welcome, Peer Navigator! | Week 1</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
@@ -12,84 +12,141 @@ h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
 h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
 body *{font-family:Arial,sans-serif!important}
+main{padding-bottom:48px}
+.intro p+p{margin-top:14px}
+aside{background:#EEF6F9;border-left:4px solid #0070F0;padding:18px 24px;margin-top:24px}
+h3{font-size:21px;line-height:1.35;color:#002855;margin-bottom:10px}
+h4{margin:0;font-size:19px;line-height:1.35;color:#002855}
 
-main{padding-bottom:44px}
-p+p{margin-top:14px}
-h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
-.objective h2:after{display:none}
-.objective ul{padding-left:22px;margin-top:10px}
-li::marker{color:#0070F0}
-aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
-.examples,.prompts{display:grid;gap:20px;margin:24px 0 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
-article{padding:22px 24px;border:1px solid #d4e4eb;border-radius:16px;box-shadow:0 4px 14px #0028550a}
-.examples article{border-top:4px solid #46B1EF}
-.examples article+article{border-top-color:#97E152}
-.examples h3{display:flex;gap:10px;align-items:center}
-svg{width:26px;height:26px;flex:none;stroke:#002855;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-blockquote{margin:0;font-style:italic}
-.prompts{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
-.prompts article{padding:20px}
-.icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#EEF6F9;margin-bottom:14px}
-.prompts h3{font-size:18px}
-.cycle{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;padding:24px 5%;margin:22px 0;background:#002855;color:white;font-weight:bold}
-.cycle span{display:flex;align-items:center;gap:18px}
-.cycle svg{stroke:#97E152}
-@media(max-width:800px){.prompts{grid-template-columns:1fr}.prompts article{display:grid;grid-template-columns:auto 1fr;column-gap:14px}.icon{grid-row:span 2}.cycle{flex-direction:column}.cycle span{flex-direction:column;gap:10px}.cycle svg{transform:rotate(90deg)}}
-@media(max-width:620px){.examples{grid-template-columns:1fr}section{padding-top:34px}}
-@media print{article,aside,.cycle{break-inside:avoid}}
-.reflection{background:white;padding-top:20px}.reflection ul{padding-left:22px}.reflection li+li{margin-top:14px}
+.group{margin-top:34px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid,.director{margin-top:20px}
+article{border:1px solid #d4e4eb;border-radius:16px;padding:22px 24px;background:white;box-shadow:0 4px 14px #0028550a}
+.identity{display:flex;gap:15px;align-items:flex-start}
+.initials{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;background:#002855;color:white;font-size:18px;font-weight:bold}
+.managers .initials{background:#97E152;color:#002855}
+.supervisors .initials{background:#46B1EF;color:#001731}
+.identity h3,.identity h4{font:bold 19px/1.35 Arial,sans-serif;margin:0;color:#002855}
+.role{font-weight:bold;color:#0070F0;line-height:1.4;margin-top:3px}
+article>p{margin-top:14px}
+.director>p:last-child{padding-top:14px;border-top:1px solid #d4e4eb}
+@supports(grid-template-rows:subgrid){
+.supervisors article{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:14px}
+.supervisors article>p{margin:0}
+}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:16px}article{padding:20px}.identity{gap:12px}.initials{width:44px;height:44px;font-size:16px}}
+@media print{article,.director{break-inside:avoid}*{print-color-adjust:exact}}
+
+
+.week table{width:100%;border-collapse:collapse;text-align:left;line-height:1.45;color:#001731}
+.week th,.week td{padding:12px 16px}
+.week thead,.week tfoot{color:#002855;font-weight:bold}
+.week tbody th{font-weight:400}
+.week .category th{background:#EEF6F9;color:#002855;font-weight:bold;padding-block:10px}
+.week tbody tr+tr+tr{border-top:1px solid #eee}
+.week tr>*:nth-child(2){text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.week thead th:nth-child(2){width:22%}
+.week thead th:last-child{width:25%}
+.week tfoot{background:#EEF6F9;font-size:18px}
+.week tfoot th{box-shadow:inset 5px 0 #97E152;text-align:center;text-wrap:balance}
+.week .pace{margin-top:22px}
+.week tfoot>* >*{padding-block:17px}
+@media(max-width:680px){
+.week thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.week table,.week tbody,.week tfoot{display:block}
+.week tr{display:grid;grid-template-columns:auto 1fr}
+.week tbody th{grid-column:1/-1;padding:12px 4px 0;font-weight:bold}
+.week tbody td{padding:3px 4px 12px}
+.week tbody td:last-child{text-align:right}
+.week .category th{padding:10px}
+.week tfoot tr{grid-template-columns:1fr}
+.week tfoot tr>*{padding:15px 12px}
+}
+
+.navigation .guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.guide>div{border:1px solid #d4e4eb;border-radius:16px;padding:22px 24px;box-shadow:0 4px 14px #0028550a}
+.guide h3{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:20px}
+.guide svg{flex:none;background:#EEF6F9;border-radius:50%;padding:10px;width:44px;height:44px;stroke:#002855;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.guide ul{margin:0;padding-left:20px}
+.guide li+li{margin-top:8px}
+.guide li::marker{color:#0070F0}
+.navigation .early{margin:24px 0 30px;border-left:4px solid #97E152;padding:4px 0 4px 16px}
+.navigation .quiz{background:#EEF6F9;padding:22px 24px}
+.quiz h3{margin:0 0 16px}
+.quiz ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:0;margin:0}
+.quiz li{display:flex;align-items:flex-start;gap:12px}
+.quiz span{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#002855;color:white;font-weight:bold}
+.quiz strong{display:block;color:#002855;margin-bottom:4px}
+main section.week{padding-top:68px}
+@media(max-width:740px){.navigation .guide,.quiz ol{grid-template-columns:1fr;gap:16px}.guide>div,.navigation .quiz{padding:18px}main section.week{padding-top:52px}}
 </style></head><body><main>
 <div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
-<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">What Is an Internship?</h1>
-<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 1 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 4m</span></div>
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Welcome, Peer Navigator!</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 1 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 3m</span></div>
 <div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
 </div>
 
 
-
-<section class="objective"><h2>Learning Objective</h2>
-<ul><li>Identify what to expect during your internship and how to use feedback, practice, and reflection to grow as a Peer Navigator.</li></ul></section>
-<section><h2>Learning Through Real Work</h2>
-<p>An internship is a hands-on learning experience where you contribute to a team while building professional skills. As a Peer Navigator intern, you’ll practice helping students work through challenges using coaching, asking questions that move a conversation forward, and adapting your approach to what each student needs.</p>
-<p>An internship is meant to be <strong>meaningfully challenging</strong>. You’ll take on tasks that stretch your current skills and work through situations that feel unfamiliar at first. With practice, feedback, and support from your leaders, those experiences help you build skills and confidence you can carry into future roles.</p></section>
-<section><h2>What to Expect During Your Growth</h2>
-<p>Internships are designed for development. They are an opportunity to build new skills, strengthen your practice, and grow both personally and professionally. Feedback is a key part of that process and will be provided regularly to support your continued development.</p>
-<p>Feedback is intended to be <strong>constructive and respectful</strong>. It is centered on helping you refine your approach, build confidence, and develop into the strongest version of yourself as an intern.</p>
-<p>While training is designed to prepare you with essential skills to get started, it cannot cover every situation you may encounter. You may come across student interactions that feel unfamiliar or more challenging than what was covered in training. This is expected.</p>
-<p>When this happens, your leaders will provide feedback and coaching to help you adjust and prepare for similar situations in the future. The goal is not perfection coming out of training, but steady growth as you gain experience in the role.</p>
-<aside><strong>Growth comes from trying, learning, and applying what you discover to improve your coaching skills over time.</strong></aside></section>
-<section><h2>Having a Growth Mindset</h2>
-<h3>Understanding the Difference</h3>
-<p>A <strong>fixed mindset</strong> tends to view feedback as criticism or a reflection of ability. In contrast, a <strong>growth mindset</strong> sees feedback as information that helps you improve over time.</p>
-<p>In this role, development is expected and ongoing, and feedback is a normal and valuable part of that process.</p>
-<div class="examples" role="group" aria-label="Example responses">
-<article><h3><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 9 6 6m0-6-6 6"/></svg>Fixed Mindset</h3>
-<blockquote>“I’m just not good at handling that type of student interaction.”</blockquote></article>
-<article><h3><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Growth Mindset</h3>
-<blockquote>“I haven’t fully developed that skill yet, but I can improve it with practice and feedback.”</blockquote></article></div>
-<h3>Taking Feedback Seriously</h3>
-<p>There is an expectation that feedback is taken seriously and reasonably implemented. This does not mean perfection, but it does mean making a genuine effort to apply what is shared, adjust your approach, and show progress over time.</p></section>
-<section><h2>Reflection and Reflective Practice</h2>
-<p>An important part of developing in this role is taking time to reflect on your experiences. Reflection helps you connect feedback, training, and real student interactions so you can continue to grow with intention.</p>
-<p>Reflective practice means thinking through what went well, what was challenging, and what you might adjust moving forward. It is not about being overly critical of yourself, but about building awareness and improving your approach over time.</p>
-<div class="prompts">
-<article><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v9q0 2-2 2H9l-6 4V6q0-2 2-2 M8 10l3 3 5-5"/></svg></div><h3>What Went Well?</h3><p>Identify moments in a student interaction where you applied a strategy successfully or handled a situation with confidence.</p></article>
-<article><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6"/></svg></div><h3>What Was Challenging?</h3><p>Notice areas where you felt uncertain or where you handled a situation differently than you might have hoped.</p></article>
-<article><div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1z M14 6l4 4 M13 21h8"/></svg></div><h3>What Would You Adjust?</h3><p>Consider small changes or approaches that could improve similar situations in the future.</p></article>
-</div></section>
-<section><h2>The Feedback &amp; Reflection Cycle</h2>
-<p>Reflection is also closely tied to feedback. When feedback is provided, taking time to reflect on it helps ensure it is understood and applied in a practical way. Over time, this cycle of feedback and reflection supports steady growth and stronger performance in the role.</p>
-<div class="cycle"><span>Receive feedback<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span>
-<span>Reflect<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span>
-<span>Practice<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span>
-<span>Seek feedback</span>
-</div>
+<section class="intro">
+<h2>Welcome</h2>
+<p>Welcome to this exciting journey of becoming an intern offering peer support at WGU! We’re thrilled to have you join us. Over the next few weeks, you’ll gain the knowledge and skills to empower others, foster growth, and make a positive impact.</p>
+<p>Through this program, you will develop the skills to cultivate meaningful peer relationships, utilize powerful coaching strategies, and play a vital role in your peers’ academic achievements.</p>
 </section>
-<section class="reflection">
-<h2>Reflection Questions</h2>
-<ul>
-<li>What part of being a Peer Navigator do you expect to stretch your skills the most? What support would help you practice?</li>
-<li>Think of a time when someone gave you feedback that helped you improve. What did you try differently, and how did you know it worked?</li>
-<li>Imagine you’ve just finished a student conversation that didn’t go as planned. What would you ask your supervisor, and what might you try next time?</li>
-</ul>
+<section>
+<h2>Meet Your Leaders</h2>
+<p>You have an entire support system during your time as an intern. Leadership works across different levels and areas to support your development, your team, and the overall Peer Navigator program.</p>
+<article class="director">
+<div class="identity"><span class="initials" aria-hidden="true">LK</span><div><h3>Lynn Kelly</h3><p class="role">Senior Manager</p></div></div>
+<p>Lynn focuses on long-term goals, strategy, and big decisions that move our entire department forward. She guides the managers with team priorities, policies, and projects to make sure we are aligned with the vision of the University and fulfilling the commitments to our department. She supports the Director of Academic Services.</p>
+<p><strong>Academic Services</strong> includes the Peer Navigator program, Academic Coaching, Orientation, Student Communities, and Social Emotional Learning.</p>
+</article>
+<div class="group"><h3>Managers</h3>
+<p>Managers are your day-to-day leaders. They support your professional growth, provide guidance on performance and expectations, and help you perform at your highest level. They translate team priorities, initiatives, and quality standards into your day-to-day work.</p>
+<div class="grid managers">
+<article><div class="identity"><span class="initials" aria-hidden="true">KP</span><div><h4>Kandice Pace</h4><p class="role">School of Technology</p></div></div></article>
+<article><div class="identity"><span class="initials" aria-hidden="true">BR</span><div><h4>Brittany Ross</h4><p class="role">School of Business &amp; School of Education</p></div></div></article>
+<article><div class="identity"><span class="initials" aria-hidden="true">JB</span><div><h4>Jen Bush</h4><p class="role">General Education &amp; School of Health</p></div></div></article>
+<article><div class="identity"><span class="initials" aria-hidden="true">JC</span><div><h4>Justin Canul</h4><p class="role">Career Accelerator</p></div></div></article>
+</div></div>
+<div class="group"><h3>Supervisors</h3>
+<p>Supervisors lead specialized areas of the Peer Navigator program. Each supervisor oversees a distinct aspect of the intern or student experience while collaborating with fellow leaders to align training, professional development, student engagement, events, and program operations.</p>
+<p style="margin-top:12px">Jen Crain and Bre Evenson each lead a small team of <strong>Senior Peer Navigators</strong>. These experienced interns model strong coaching skills and professional habits while helping their peers practice and develop those skills during onboarding and throughout their internship.</p>
+<div class="grid supervisors">
+<article><div class="identity"><span class="initials" aria-hidden="true">JC</span><div><h4>Jen Crain</h4><p class="role">Training Supervisor</p></div></div><p>Jen leads new hire training for all interns. She helps you build foundational coaching skills and oversees training specific to the services you’ll support so you’re ready to join your ongoing team.</p></article>
+<article><div class="identity"><span class="initials" aria-hidden="true">BE</span><div><h4>Bre Evenson</h4><p class="role">Development Supervisor</p></div></div><p>Bre leads continuing education initiatives that support intern growth beyond onboarding. She partners with leaders to strengthen coaching quality, deepen proficiency in the AFFIRM framework, and provide targeted professional development opportunities throughout the internship.</p></article>
+<article><div class="identity"><span class="initials" aria-hidden="true">RS</span><div><h4>Randy Smith</h4><p class="role">Operations &amp; Events Supervisor</p></div></div><p>Randy leads live event operations and process improvement initiatives to ensure consistent, high-quality student experiences. He oversees event coordination, operational efficiency, and cross-functional collaboration to strengthen service delivery and intern support.</p></article>
+<article><div class="identity"><span class="initials" aria-hidden="true">JT</span><div><h4>Jack Townsend</h4><p class="role">Engagement &amp; Resource Supervisor</p></div></div><p>Jack leads student engagement and communication initiatives that help students discover and access our services. He oversees resource development, community engagement, branding, and student feedback initiatives to strengthen awareness, accessibility, and engagement.</p></article>
+</div></div></section><section class="navigation">
+<h2>How to Navigate This Course</h2>
+<p>Complete <strong>one module per week</strong>. Start with Module 1 in Week 1, then Module 2 in Week 2, and continue in order. To unlock the following week’s module, select <strong>Mark as done</strong> at the bottom of each training page and <strong>submit and pass every quiz</strong> in the current module.</p>
+<div class="guide">
+<div><h3><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5"/></svg>Plan your week</h3>
+<ul><li>Find the <strong>pacing guide</strong> on the first page of each module.</li><li>Use the estimates to pace yourself during your scheduled training blocks. Reading times assume an average reading speed.</li><li>Read every page in order and complete each practice activity without rushing.</li></ul></div>
+<div><h3><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20M9 10l2 2 4-4"/></svg>Stay engaged</h3>
+<ul><li>Complete all training on your <strong>WGU employee laptop</strong>.</li><li>Limit distractions and take time to reflect on what you’re learning.</li><li>Bring questions to live sessions and join discussions and hands-on activities. We review your progress regularly.</li></ul></div>
+</div>
+<p class="early"><strong>Finished early?</strong> <strong>Do not start the next module</strong>, even if it’s unlocked. Contact your training supervisor for additional activities.</p>
+<div class="quiz"><h3>Quiz attempts are limited</h3>
+<ol><li><span aria-hidden="true">1</span><div><strong>After one unsuccessful attempt</strong>Review the relevant material and quiz requirements during the cooldown period. Wait until it ends to try again.</div></li>
+<li><span aria-hidden="true">2</span><div><strong>After two unsuccessful attempts</strong>Contact your training supervisor to request another attempt. You may need to meet with them before trying again.</div></li></ol></div>
+</section>
+<section class="week"><h2 id="week-title">What to Expect This Week</h2>
+<table aria-labelledby="week-title"><thead><tr><th scope="col">Activity</th><th scope="col">Estimated time</th><th scope="col">Timing</th></tr></thead><tbody><tr class="category"><th colspan="3" scope="rowgroup">LIVE TRAINING &amp; MEETINGS</th></tr>
+<tr><th scope="row">Orientation New Hire Meeting</th><td>60 min</td><td>As scheduled</td></tr>
+<tr><th scope="row">Meet Your Manager</th><td>30 min</td><td>As scheduled</td></tr>
+</tbody><tbody><tr class="category"><th colspan="3" scope="rowgroup">Administrative time</th></tr>
+<tr><th scope="row">Equipment setup or additional admin tasks</th><td>51 min</td><td>Week 1</td></tr>
+</tbody><tbody><tr class="category"><th colspan="3" scope="rowgroup">Training pages</th></tr>
+<tr><th scope="row">Welcome!</th><td>3 min</td><td>By the end of Week 1</td></tr>
+<tr><th scope="row">Training Expectations</th><td>4 min</td><td>By the end of Week 1</td></tr>
+<tr><th scope="row">Sharing Your Calendar</th><td>25 min</td><td>By the end of Week 1</td></tr>
+<tr><th scope="row">Training Schedule Planner</th><td>25 min</td><td>By the end of Week 1</td></tr>
+<tr><th scope="row">Entering Your Time in Workday</th><td>10 min</td><td>By the end of Week 1</td></tr>
+<tr><th scope="row">Setting Up Your Signature &amp; Teams Picture</th><td>15 min</td><td>By the end of Week 1</td></tr>
+<tr><th scope="row">WGU &amp; Peer Navigator Policies</th><td>1 hr 43 min</td><td>By the end of Week 1</td></tr>
+<tr><th scope="row">Essential Learnings for New Hires</th><td>3 hr</td><td>By the end of Week 1</td></tr>
+<tr><th scope="row">Flight Path for New Employees</th><td>1 hr 30 min</td><td>By the end of Week 1</td></tr>
+<tr><th scope="row">What Is an Internship?</th><td>4 min</td><td>By the end of Week 1</td></tr>
+</tbody><tfoot><tr><th colspan="3">Total estimated time for completion: 10&nbsp;hours</th></tr></tfoot></table>
+
 </section></main></body></html>
