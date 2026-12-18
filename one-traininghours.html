@@ -81,6 +81,9 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
 }
 #training-date-help{text-align:center;margin-top:12px}
 #submit-schedule{font:bold 20px/1.3 Arial,sans-serif;padding:17px 36px;max-width:100%;border-radius:48px}
+.timezone-guide{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:28px;align-items:center}
+.timezone-guide iframe{display:block;width:100%;aspect-ratio:16/9;border:0;min-width:0}
+@media(max-width:850px){.timezone-guide{grid-template-columns:minmax(0,1fr);gap:20px}}
 .demo{margin:32px auto;width:100%}
 .demo h3{justify-content:center;text-align:center}
 .demo-frame{aspect-ratio:16/9;background:#002855;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:16px}
@@ -107,7 +110,16 @@ input::-webkit-datetime-edit{font:16px Arial,sans-serif}
         </section>
 <section class="section" aria-labelledby="zone-heading">
 <h2 id="zone-heading">Set up your Outlook time zones</h2>
-<div class="card"><ol><li>Open Outlook with your WGU account. On the left, select <strong>Calendar</strong>, usually the second icon down.</li><li>In the upper-right corner, select the <strong>three dots (…)</strong> and choose <strong>Settings</strong>. If you see a Settings gear, you can open Settings directly.</li><li>In the Settings window, choose <strong>Calendar</strong> on the left, then <strong>View</strong>. Under <strong>Time zones</strong>, use <strong>Display my calendar in my time zone</strong> to confirm or select your local time zone. Give it a label such as <strong>PST</strong>, <strong>CST</strong>, <strong>MST</strong>, or <strong>EST</strong>.</li><li>Select <strong>Add time zone</strong>. Add <strong>Mountain Time (US &amp; Canada)</strong> or search for <strong>Denver</strong>. Label it <strong>MST</strong>, select <strong>Show in calendar</strong>, and save. If Mountain Time is already your primary zone, you only need it once.</li></ol></div></section>
+<div class="timezone-guide">
+  <div class="card"><ol><li>Open Outlook with your WGU account. On the left, select <strong>Calendar</strong>, usually the second icon down.</li><li>In the upper-right corner, select the <strong>three dots (…)</strong> and choose <strong>Settings</strong>. If you see a Settings gear, you can open Settings directly.</li><li>In the Settings window, choose <strong>Calendar</strong> on the left, then <strong>View</strong>. Under <strong>Time zones</strong>, use <strong>Display my calendar in my time zone</strong> to confirm or select your local time zone. Give it a label such as <strong>PST</strong>, <strong>CST</strong>, <strong>MST</strong>, or <strong>EST</strong>.</li><li>Select <strong>Add time zone</strong>. Add <strong>Mountain Time (US &amp; Canada)</strong> or search for <strong>Denver</strong>. Label it <strong>MST</strong>, select <strong>Show in calendar</strong>, and save. If Mountain Time is already your primary zone, you only need it once.</li></ol></div>
+  <iframe
+    loading="lazy"
+    src="https://www.canva.com/design/DAHeGlmCWu4/XJ4axlaxJiHtuG-kMFO2mg/watch?embed"
+    title="Setting up Outlook time zones"
+    allowfullscreen="allowfullscreen"
+    allow="fullscreen">
+  </iframe>
+</div></section>
 
 <section class="band" aria-labelledby="schedule-heading">
 <h2 id="schedule-heading">Build your training schedule</h2>
