@@ -1,506 +1,161 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>I Do Think Alouds</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
-    
-    .scenarios-container {
-      display: flex;
-      gap: 16px;
-      margin: 16px 0;
-      min-height: 300px;
-    }
-    
-    .scenario-buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex-shrink: 0;
-      width: 200px;
-    }
-    
-    .scenario-btn {
-      border: none;
-      border-radius: 8px;
-      padding: 12px 16px;
-      background: #f9fafb;
-      color: #002855;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-align: left;
-      line-height: 1.4;
-    }
-    
-    .scenario-btn:hover {
-      background: #f3f4f6;
-      border-color: #0070F0;
-    }
-    
-    .scenario-btn.active {
-      background: #0070F0;
-      color: white;
-      border: none;
-    }
-    
-    .scenario-content-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
-    }
-    
-    .scenario-content {
-      display: none;
-      opacity: 0;
-      animation: fadeIn 0.3s ease forwards;
-    }
-    
-    .scenario-content.active {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-    
-    .example-stem {
-      padding: 12px;
-      background: white;
-      border-left: 4px solid #97E152;
-      margin: 8px 0;
-      border-radius: 4px;
-      font-style: italic;
-      color: #000;
-      line-height: 1.6;
-    }
-    
-    .section-divider {
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #0070F0, transparent);
-      margin: 32px 0;
-    }
-    
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  #app-wrapper { --blue: #0070F0; --navy: #002855; color: #000; font-size: 16px; line-height: 1.55; }
-  #app-wrapper :is(p, li, span) { font-size: 16px; }
-  #app-wrapper, #app-wrapper * { box-sizing: border-box; }
-  #app-wrapper, #app-wrapper * { font-family: Arial, "Liberation Sans", sans-serif !important; }
-  #app-wrapper h1 { color: #fff; font-size: 36px; line-height: 1.1; font-weight: 700; }
-  #app-wrapper h2 { color: var(--navy); font-size: 24px; line-height: 1.2; font-weight: 700; }
-  #app-wrapper h3 { color: var(--navy); font-size: 20px; line-height: 1.25; font-weight: 700; }
-  #app-wrapper :is(p, li) :is(span, strong) { font-size: inherit; }
-  #app-wrapper main :is(p, li) { color: #000; }
-  #app-wrapper main :is(p, li) :is(em, span:not(.text-white)) { color: inherit; }
-  #app-wrapper strong { color: var(--blue); font-weight: 700; }
-  @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px; }
-    #app-wrapper h2 { font-size: 30px; }
-  }
-  @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px; }
-  }
-  #app-wrapper button { font-size: 16px; }
-  #app-wrapper .scenario-content-area { min-width: 0; }
-  @media (max-width: 639px) {
-    #app-wrapper .scenarios-container { flex-direction: column; }
-    #app-wrapper .scenario-buttons { width: 100%; }
-  }
-    #app-wrapper .framework-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  #app-wrapper .framework-stage {
-    min-width: 0;
-    padding: 1.25rem;
-    border: 1px solid #dbeafe;
-    border-top: 4px solid #97E152;
-    border-radius: .85rem;
-    background: #fff;
-    box-shadow: 0 4px 12px rgba(0, 40, 85, .07);
-  }
-  #app-wrapper .framework-stage h3 { margin: 0 0 .65rem; color: var(--blue); }
-  #app-wrapper .framework-stage p { margin: 0; }
-  #app-wrapper .framework-stage p + p { margin-top: .65rem; }
-  @media (min-width: 768px) {
-    #app-wrapper .framework-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
-  <style>body { box-sizing: border-box; }</style>
- </head>
- <body class="h-full">
-  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: #ffffff;">
-   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-    <div class="absolute inset-0 opacity-5">
-     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs>
-       <pattern id="hero-pattern" x="0" y="0" width="80" height="80" patternunits="userSpaceOnUse">
-        <circle cx="40" cy="40" r="1" fill="white" />
-       </pattern>
-      </defs> <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-     </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-20 text-center">
-     <div class="fade-in" style="animation-delay: 0.1s;">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(151, 225, 82, 0.2);"><span class="w-2 h-2 rounded-full animate-pulse" style="background: #97E152;"></span> <span class="font-medium" style="color: #97E152;">Week Two</span>
-      </div>
-     </div>
-     <h1 id="main-title" class="fade-in font-bold text-white mb-6" style="animation-delay: 0.2s;">I Do &amp; Think Alouds</h1>
-     <p id="subtitle" class="fade-in text-white opacity-90" style="animation-delay: 0.3s;">Modeling how to use a study strategy.</p>
-    </div>
-    <svg class="w-full" viewbox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display: block; margin-bottom: -1px;"><path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#ffffff" />
-    </svg>
-   </header>
-   <main class="max-w-3xl mx-auto px-6">
-    <section class="py-8 fade-in" style="animation-delay: 0.5s;">
-     <p class="leading-relaxed mb-6">While coaching, we model effective learning processes so students can see what it looks like to approach material strategically and independently.</p>
-     <p class="leading-relaxed">One of the most effective ways to do this is through the "I Do" stage—the first part of a gradual release of responsibility that helps students internalize not just <em>what</em> to do, but <em>how</em> to think while they're doing it.</p>
-    </section>
-    <div class="section-divider"></div>
-    <section class="py-8 fade-in" style="animation-delay: 0.6s;">
-     <h2 class="font-bold mb-6" style="color: #002855;">The I Do, We Do, You Do Framework</h2>
-     <p class="leading-relaxed mb-6">When introducing a study strategy, peer coaches use a gradual release of responsibility:</p>
-     <div class="framework-grid">
-      <article class="framework-stage">
-       <h3>I Do</h3>
-       <p>The peer intern <strong>models the strategy in real time</strong>.</p>
-       <p>You show what's going on in a learner's head when they use a strategy, how they decide what matters, and how they organize their thinking.</p>
-      </article>
-      <article class="framework-stage">
-       <h3>We Do</h3>
-       <p>The peer intern and student <strong>try the strategy together</strong>.</p>
-       <p>You work side-by-side with guided support as the student begins applying what they observed.</p>
-      </article>
-      <article class="framework-stage">
-       <h3>You Do</h3>
-       <p>The student <strong>applies the strategy independently</strong>.</p>
-       <p>The student practices the strategy on their own, building confidence and mastery.</p>
-      </article>
-     </div>
-     <p class="leading-relaxed mt-6">The goal of the "I Do" stage isn't to teach the course material. It's to show the process instead of just the final result.</p>
-    </section>
-    <div class="section-divider"></div>
-    <section class="py-8 fade-in" style="animation-delay: 0.7s;">
-     <h2 class="font-bold mb-6" style="color: #002855;">What Is a Think Aloud?</h2>
-     <p class="leading-relaxed mb-6">A think aloud is the practice of verbalizing your internal thinking while you work through a problem. Instead of silently reading, summarizing, or organizing, you speak the process out loud:</p>
-     <ul class="space-y-3 mb-6">
-      <li class="flex gap-3"><span style="color: #0070F0; font-weight: bold;">•</span> <span class="">What you notice</span></li>
-      <li class="flex gap-3"><span style="color: #0070F0; font-weight: bold;">•</span> <span class="">What feels important</span></li>
-      <li class="flex gap-3"><span style="color: #0070F0; font-weight: bold;">•</span> <span class="">What seems confusing</span></li>
-      <li class="flex gap-3"><span style="color: #0070F0; font-weight: bold;">•</span> <span class="">How you decide what to keep or condense</span></li>
-      <li class="flex gap-3"><span style="color: #0070F0; font-weight: bold;">•</span> <span class="">How you organize information</span></li>
-      <li class="flex gap-3"><span style="color: #0070F0; font-weight: bold;">•</span> <span class="">How you check your own understanding</span></li>
-     </ul>
-     <p class="leading-relaxed mb-8">Think alouds externalize internal thinking. They allow students to observe how someone approaches material, not just what the final product looks like.</p>
-    </section>
-    <section class="py-8 fade-in" style="animation-delay: 0.8s;">
-     <h2 class="font-bold mb-6" style="color: #002855;">How to Set Up an "I Do" with a Think Aloud</h2>
-     <ol class="space-y-4 mb-8">
-      <li class="flex gap-4"><span class="font-bold" style="color: #0070F0; min-width: 24px;">1.</span>
-       <div><strong>Open the course material.</strong>
-        <p class="mt-1">This might be a short reading, a slide, a practice problem, a rubric, or a small section of a textbook.</p>
-       </div></li>
-      <li class="flex gap-4"><span class="font-bold" style="color: #0070F0; min-width: 24px;">2.</span>
-       <div><strong>Have the strategy template available.</strong>
-        <p class="mt-1">For example: a task table, Cornell notes, a flashcard template, a concept map, or a study matrix.</p>
-       </div></li>
-      <li class="flex gap-4"><span class="font-bold" style="color: #0070F0; min-width: 24px;">3.</span>
-       <div><strong>Select a small, relevant portion.</strong>
-        <p class="mt-1">Choose material directly connected to the student's challenge. Keep it brief so the focus stays on the process, not the volume of content.</p>
-       </div></li>
-      <li class="flex gap-4"><span class="font-bold" style="color: #0070F0; min-width: 24px;">4.</span>
-       <div><strong>Model using the strategy while thinking out loud.</strong>
-        <p class="mt-1">Narrate your thinking: what you notice, what you decide is important, how you interpret information, and how you organize it.</p>
-       </div></li>
-      <li class="flex gap-4"><span class="font-bold" style="color: #0070F0; min-width: 24px;">5.</span>
-       <div><strong>Translate the material into the strategy format.</strong>
-        <p class="mt-1">Reword, condense, chunk, and reorganize while explaining why you're making each move.</p>
-       </div></li>
-     </ol>
-     <p class="italic">Think alouds generally account for only a few minutes of the coaching session.</p>
-    </section>
-    <div class="section-divider"></div>
-    <section class="py-8 fade-in" style="animation-delay: 0.9s;">
-     <h2 class="font-bold mb-6" style="color: #002855;">What a Think Aloud Might Sound Like</h2>
-     <p class="leading-relaxed mb-6">Below are example stems that illustrate how a peer intern might verbalize their internal process while modeling a strategy:</p>
-     <div class="scenarios-container">
-      <div class="scenario-buttons"><button class="scenario-btn active" onclick="selectScenario(0)">✓ Noticing and Initial Reactions</button> <button class="scenario-btn" onclick="selectScenario(1)">✓ Deciding What to Keep</button> <button class="scenario-btn" onclick="selectScenario(2)">✓ Rewording and Condensing</button> <button class="scenario-btn" onclick="selectScenario(3)">✓ Organizing into the Strategy</button> <button class="scenario-btn" onclick="selectScenario(4)">✓ Monitoring Understanding</button>
-      </div>
-      <div class="scenario-content-area">
-       <div class="scenario-content active" id="scenario-0">
-        <div class="example-stem">
-         "As I look at this section, the first thing I notice is how many key terms are introduced close together."
-        </div>
-        <div class="example-stem">
-         "This paragraph is pretty dense, so I'm going to slow down and look for the main idea in each sentence."
-        </div>
-        <div class="example-stem">
-         "I'm noticing that this definition is long, which tells me I'll probably need to condense it for my notes."
-        </div>
-       </div>
-       <div class="scenario-content" id="scenario-1">
-        <div class="example-stem">
-         "I'm asking myself what I would actually need to remember from this later."
-        </div>
-        <div class="example-stem">
-         "This example helps, but the core idea seems to be this sentence here."
-        </div>
-        <div class="example-stem">
-         "I'm separating the big idea from the supporting details."
-        </div>
-       </div>
-       <div class="scenario-content" id="scenario-2">
-        <div class="example-stem">
-         "I wouldn't copy this word-for-word. I'm going to put it in my own words so it's easier to recall."
-        </div>
-        <div class="example-stem">
-         "I'm shortening this into a one-line summary that still keeps the meaning."
-        </div>
-        <div class="example-stem">
-         "I'm breaking this long explanation into two smaller pieces so it's easier to study."
-        </div>
-       </div>
-       <div class="scenario-content" id="scenario-3">
-        <div class="example-stem">
-         "Since I'm using flashcards, I'm putting the key term on one side and a short, clear cue on the other."
-        </div>
-        <div class="example-stem">
-         "In a table, I'm deciding which column this belongs in based on what kind of information it is."
-        </div>
-        <div class="example-stem">
-         "In an outline, this feels like a main point, and these would be supporting details underneath."
-        </div>
-       </div>
-       <div class="scenario-content" id="scenario-4">
-        <div class="example-stem">
-         "As I write this, I'm checking whether this would make sense to me if I came back to it later."
-        </div>
-        <div class="example-stem">
-         "I'm noticing I'm still a little unsure about this part, so I'd probably flag it to review or ask about."
-        </div>
-        <div class="example-stem">
-         "I'm asking myself if this summary really captures the idea, or if I need to refine it."
-        </div>
-       </div>
-      </div>
-     </div>
-    </section>
-    <div class="section-divider"></div>
-    <section class="py-8 fade-in" style="animation-delay: 1s;">
-     <h2 class="font-bold mb-6" style="color: #002855;">Why Think Alouds Matter in Coaching</h2>
-     <p class="leading-relaxed mb-6">Think alouds:</p>
-     <ul class="space-y-3 mb-8">
-      <li class="flex gap-3"><span style="color: #97E152; font-weight: bold;">✓</span> <span class="">Make invisible thinking visible for students</span></li>
-      <li class="flex gap-3"><span style="color: #97E152; font-weight: bold;">✓</span> <span class="">Model how to engage with material strategically</span></li>
-      <li class="flex gap-3"><span style="color: #97E152; font-weight: bold;">✓</span> <span class="">Show how to move from raw information to usable study tools</span></li>
-      <li class="flex gap-3"><span style="color: #97E152; font-weight: bold;">✓</span> <span class="">Help students see how to monitor their own understanding</span></li>
-      <li class="flex gap-3"><span style="color: #97E152; font-weight: bold;">✓</span> <span class="">Reinforce that effective studying involves active decision-making, not passive reading</span></li>
-     </ul>
-     <p class="leading-relaxed mb-6">During the "I Do" stage, the intern is not demonstrating subject-matter expertise. The intern is modeling the <strong>process of learning</strong>: noticing, selecting, organizing, rewording, and checking understanding.</p>
-     <div class="framework-box">
-      <p class="font-bold" style="color: #002855; margin-bottom: 12px;">This prepares students for the next stages:</p>
-      <div class="framework-item"><strong>We Do:</strong> They begin applying the same processes with support.
-      </div>
-      <div class="framework-item" style="margin-top: 12px;"><strong>You Do:</strong> They apply the strategy independently, using the thinking moves they observed and practiced.
-      </div>
-     </div>
-    </section>
-   </main>
-   <div class="max-w-3xl mx-auto px-6 py-8">
-    <div class="section-divider"></div>
-    <section class="py-8 fade-in" style="animation-delay: 1.1s;">
-     <h2 class="font-bold mb-6" style="color: #002855;">Try It Out: Interactive Examples</h2>
-     <p class="leading-relaxed mb-8">Below are scenarios where you can see what a coach's think aloud sounds like in real situations. Click "Show Think Aloud" to reveal how a peer coach might verbalize their thinking process.</p>
-     <div class="interactive-example" style="margin-bottom: 24px; border: 2px solid #e5e7eb; border-radius: 8px; padding: 16px; background: #fafbfc;">
-      <div class="example-header" style="margin-bottom: 12px;">
-       <h3 style="color: #002855; font-weight: bold; margin: 0 0 8px 0;">Scenario 1: Reading a Dense Textbook Section</h3>
-       <p style="color: #000; margin: 0;"><strong>Material:</strong> A 2-paragraph explanation of photosynthesis from a biology textbook</p>
-      </div><button onclick="toggleExample(0)" style="background: #0070F0; color: white; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; font-weight: 500; margin-bottom: 12px; transition: background 0.2s;">Show Think Aloud →</button>
-      <div id="example-0" style="display: none; background: white; border-left: 4px solid #97E152; padding: 12px; border-radius: 4px; margin-top: 12px;">
-       <div style="color: #000; line-height: 1.6; font-style: italic;">
-        "Okay, I'm looking at these two paragraphs about photosynthesis. The first thing I notice is there are a lot of scientific terms introduced quickly—chlorophyll, glucose, ATP. That tells me I need to go slowly and not try to memorize everything at once. Let me focus on the main process first: sunlight, water, and carbon dioxide go in, and glucose comes out. That's the big picture. Now I'm going to read the first sentence again to see what the key steps are. I'm noticing that this sentence talks about the light-dependent reactions, and then the next sentence talks about the light-independent reactions. So there are clearly two main stages. I'm going to write those down as my main points, and I'll add details under each one. This way, when I study later, I have the structure already set up."
-       </div>
-      </div>
-     </div>
-     <div class="interactive-example" style="margin-bottom: 24px; border: 2px solid #e5e7eb; border-radius: 8px; padding: 16px; background: #fafbfc;">
-      <div class="example-header" style="margin-bottom: 12px;">
-       <h3 style="color: #002855; font-weight: bold; margin: 0 0 8px 0;">Scenario 2: Working Through a Math Problem</h3>
-       <p style="color: #000; margin: 0;"><strong>Material:</strong> A step-by-step solution to a quadratic equation</p>
-      </div><button onclick="toggleExample(1)" style="background: #0070F0; color: white; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; font-weight: 500; margin-bottom: 12px; transition: background 0.2s;">Show Think Aloud →</button>
-      <div id="example-1" style="display: none; background: white; border-left: 4px solid #97E152; padding: 12px; border-radius: 4px; margin-top: 12px;">
-       <div style="color: #000; line-height: 1.6; font-style: italic;">
-        "Looking at this problem, I see a quadratic equation. Before I dive into solving it, I'm asking myself: do I need to understand every step or just the process? I think the process is what matters here. So I'm looking at step one—they factored this expression. I'm going to write down 'factor if possible' as my first checkpoint. In step two, they set each factor equal to zero. I'm noticing that's the rule for the zero product property. That's not something I should memorize word-for-word; I need to understand why we do that. So I'm writing down: 'if ab=0, then a=0 or b=0.' That's the core idea. Then they solve each equation. These are simple one-step equations, so I don't need to spend time there. My key takeaway from this problem is the overall structure, not every detail."
-       </div>
-      </div>
-     </div>
-     <div class="interactive-example" style="border: 2px solid #e5e7eb; border-radius: 8px; padding: 16px; background: #fafbfc;">
-      <div class="example-header" style="margin-bottom: 12px;">
-       <h3 style="color: #002855; font-weight: bold; margin: 0 0 8px 0;">Scenario 3: Creating a Study Tool from a Lecture Slide</h3>
-       <p style="color: #000; margin: 0;"><strong>Material:</strong> A slide covering types of government systems with bullet points and definitions</p>
-      </div><button onclick="toggleExample(2)" style="background: #0070F0; color: white; border: none; border-radius: 6px; padding: 10px 16px; cursor: pointer; font-weight: 500; margin-bottom: 12px; transition: background 0.2s;">Show Think Aloud →</button>
-      <div id="example-2" style="display: none; background: white; border-left: 4px solid #97E152; padding: 12px; border-radius: 4px; margin-top: 12px;">
-       <div style="color: #000; line-height: 1.6; font-style: italic;">
-        "This slide lists five types of government. I could copy these definitions word-for-word, but that won't help me when I'm taking the test. Instead, I'm going to ask myself: what's the one key difference between each type? For democracy, the key is that power is held by the people. For monarchy, it's that one person inherits power. For dictatorship, it's that one person takes power by force. See how I'm condensing that? I'm not copying the full definitions; I'm pulling out the distinguishing feature. Now I'm going to make a comparison chart so I can see all five side-by-side. I'll put the government type in one column and the key feature in another. This way, I can quickly compare them and study from the chart instead of from long paragraphs."
-       </div>
-      </div>
-     </div>
-    </section>
-   </div>
-   <div class="max-w-3xl mx-auto px-6 py-8">
-    <div class="section-divider"></div>
-    <section class="py-8 fade-in" style="animation-delay: 1.2s;">
-     <h2 class="font-bold mb-6" style="color: #002855;">Learning Check: Does This Think Aloud Focus on Strategy?</h2>
-     <p class="leading-relaxed mb-8">Read each scenario below. Decide whether the speaker is focusing on the learning strategy (process, thinking moves, decision-making) or just presenting content.</p>
-     <div class="learning-checks">
-      <div class="check-item" style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 32px;">
-       <div style="margin-bottom: 16px;">
-        <h3 style="color: #002855; font-weight: bold; margin: 0 0 12px 0;">Question 1</h3>
-        <div style="background: #f0f9ff; padding: 12px; border-radius: 6px; border-left: 4px solid #0070F0; margin-bottom: 16px;">
-         <p style="color: #000; margin: 0; font-style: italic;">"The mitochondria is the powerhouse of the cell. It has an outer membrane and an inner membrane. The cristae are folds in the inner membrane that increase surface area for energy production."</p>
-        </div>
-        <div style="display: flex; gap: 12px; flex-direction: column;"><button onclick="checkAnswer(0, true)" class="check-btn" style="background: #0070F0; color: white; border: none; padding: 12px 16px; border-radius: 6px; text-align: left; cursor: pointer; font-weight: 500; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"> <span style="display: inline-block; margin-right: 8px;">→</span> Yes, this think aloud focuses on strategy. </button> <button onclick="checkAnswer(0, false)" class="check-btn" style="background: #0070F0; color: white; border: none; padding: 12px 16px; border-radius: 6px; text-align: left; cursor: pointer; font-weight: 500; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"> <span style="display: inline-block; margin-right: 8px;">→</span> No, this focuses on content. </button>
-        </div>
-        <div id="feedback-0" style="display: none; margin-top: 12px; padding: 12px; border-radius: 6px;"></div>
-       </div>
-      </div>
-      <div class="check-item" style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 32px;">
-       <div style="margin-bottom: 16px;">
-        <h3 style="color: #002855; font-weight: bold; margin: 0 0 12px 0;">Question 2</h3>
-        <div style="background: #f0f9ff; padding: 12px; border-radius: 6px; border-left: 4px solid #0070F0; margin-bottom: 16px;">
-         <p style="color: #000; margin: 0; font-style: italic;">"I'm going to break this history chapter into smaller chunks because I notice there are three distinct time periods. For each one, I'm asking: What was happening? Why did it happen? What came after? That structure helps me see how events connect. I'm going to make a timeline with these three periods as my main divisions, and then I'll add details under each one."</p>
-        </div>
-        <div style="display: flex; gap: 12px; flex-direction: column;"><button onclick="checkAnswer(1, true)" class="check-btn" style="background: #0070F0; color: white; border: none; padding: 12px 16px; border-radius: 6px; text-align: left; cursor: pointer; font-weight: 500; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"> <span style="display: inline-block; margin-right: 8px;">→</span> Yes, this think aloud focuses on strategy. </button> <button onclick="checkAnswer(1, false)" class="check-btn" style="background: #0070F0; color: white; border: none; padding: 12px 16px; border-radius: 6px; text-align: left; cursor: pointer; font-weight: 500; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"> <span style="display: inline-block; margin-right: 8px;">→</span> No, this focuses on content. </button>
-        </div>
-        <div id="feedback-1" style="display: none; margin-top: 12px; padding: 12px; border-radius: 6px;"></div>
-       </div>
-      </div>
-      <div class="check-item" style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 32px;">
-       <div style="margin-bottom: 16px;">
-        <h3 style="color: #002855; font-weight: bold; margin: 0 0 12px 0;">Question 3</h3>
-        <div style="background: #f0f9ff; padding: 12px; border-radius: 6px; border-left: 4px solid #0070F0; margin-bottom: 16px;">
-         <p style="color: #000; margin: 0; font-style: italic;">"Here's a list of five government types. I'm reading each definition and I'm wondering: what's the one key feature that makes each different from the others? Instead of memorizing whole definitions, I'm pulling out just that distinguishing feature. So for democracy it's 'power held by people,' for monarchy it's 'inherited power.' I'm going to make a quick comparison chart that shows just these features so I can see them all at once."</p>
-        </div>
-        <div style="display: flex; gap: 12px; flex-direction: column;"><button onclick="checkAnswer(2, true)" class="check-btn" style="background: #0070F0; color: white; border: none; padding: 12px 16px; border-radius: 6px; text-align: left; cursor: pointer; font-weight: 500; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"> <span style="display: inline-block; margin-right: 8px;">→</span> Yes, this think aloud focuses on strategy. </button> <button onclick="checkAnswer(2, false)" class="check-btn" style="background: #0070F0; color: white; border: none; padding: 12px 16px; border-radius: 6px; text-align: left; cursor: pointer; font-weight: 500; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);"> <span style="display: inline-block; margin-right: 8px;">→</span> No, this focuses on content. </button>
-        </div>
-        <div id="feedback-2" style="display: none; margin-top: 12px; padding: 12px; border-radius: 6px;"></div>
-       </div>
-      </div>
-     </div>
-    </section>
-   </div>
-  </div>
-  <script>
-    const expandedExamples = [false, false, false];
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“I Do” and Think Alouds | Week 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    function selectScenario(index) {
-      // Hide all scenario content
-      for (let i = 0; i < 5; i++) {
-        document.getElementById(`scenario-${i}`).classList.remove('active');
-        document.querySelectorAll('.scenario-btn')[i].classList.remove('active');
-      }
-      
-      // Show selected scenario
-      document.getElementById(`scenario-${index}`).classList.add('active');
-      document.querySelectorAll('.scenario-btn')[index].classList.add('active');
-    }
+body *{font-family:Arial,sans-serif!important}
 
-    function toggleExample(index) {
-      expandedExamples[index] = !expandedExamples[index];
-      const content = document.getElementById(`example-${index}`);
-      
-      if (expandedExamples[index]) {
-        content.style.display = 'block';
-      } else {
-        content.style.display = 'none';
-      }
-    }
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
 
-    const answers = [false, true, true]; // Q1: No, Q2: Yes, Q3: Yes
-    const feedbackMessages = [
-      { correct: "Correct! This is just stating facts about cell structure—no strategic thinking process is shown.", incorrect: "Not quite. This speaker is only reciting information, not showing how they think or approach learning material strategically." },
-      { correct: "Correct! This speaker shows strategic thinking—breaking material into chunks, asking organizing questions, and creating a structure to study from.", incorrect: "Not quite. This speaker IS showing strategy—they explain HOW they'll organize the material, what questions guide their thinking, and why they're building a timeline." },
-      { correct: "Correct! This speaker shows strategic thinking—they're making decisions about how to distill information and organize it for better understanding.", incorrect: "Not quite. This speaker IS showing strategy—they explain why they're condensing definitions and how they'll organize a comparison chart to study more effectively." }
-    ];
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
 
-    function checkAnswer(questionIndex, selectedAnswer) {
-      const isCorrect = selectedAnswer === answers[questionIndex];
-      const feedbackEl = document.getElementById(`feedback-${questionIndex}`);
-      
-      const feedback = isCorrect ? feedbackMessages[questionIndex].correct : feedbackMessages[questionIndex].incorrect;
-      const feedbackColor = isCorrect ? '#d1fae5' : '#fecaca';
-      const feedbackBorder = isCorrect ? '#10b981' : '#ef4444';
-      const textColor = isCorrect ? '#065f46' : '#7f1d1d';
-      
-      feedbackEl.innerHTML = `<div style="background: ${feedbackColor}; border-left: 4px solid ${feedbackBorder}; padding: 12px; border-radius: 4px; color: ${textColor}; font-weight: 500;">${feedback}</div>`;
-      feedbackEl.style.display = 'block';
-    }
 
-    const defaultConfig = {
-      main_title: "I Do & Think Alouds",
-      subtitle: "Modeling How to Use a Study Strategy",
-      primary_color: "#002855",
-      accent_color: "#0070F0",
-      highlight_color: "#97E152",
-      text_color: "#000000"
-    };
+.band{margin-top:40px;background:#EEF6F9;padding-block:32px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.grid article,details,.quiz{background:white;border:1px solid #00285519;box-shadow:0 5px 16px #00285510;border-radius:16px;padding:22px}
+.grid h3{display:flex;align-items:center;gap:12px;font-size:22px}
+svg{width:46px;height:46px;flex:none}
+.grid strong{display:block;color:#002855;margin-bottom:8px}
 
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          const titleEl = document.getElementById('main-title');
-          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
+.walk{margin-top:24px}
+.guide,.walk li{display:grid;grid-template-columns:44% 1fr;gap:28px;align-items:center}
+.guide{color:#002855;font-size:18px;padding-bottom:10px}
+.guide strong:first-child{padding-left:52px}
+.guide strong:last-child{padding-left:20px}
+.guide{align-items:baseline;line-height:1.35}
+.walk ol{padding:0;list-style:none;counter-reset:row}
+.walk li{counter-increment:row;margin:0;padding:12px 0}
+.instruction{position:relative;padding-left:52px}
+.instruction:before{content:counter(row);position:absolute;left:0;top:0;width:36px;line-height:36px;text-align:center;font-weight:bold;border-radius:50%;background:#002855;color:white}
+.instruction strong{display:block;color:#0070F0;font-size:17px;margin-bottom:3px}
+.walk blockquote{font-size:16px;position:relative;margin:0;background:#EEF6F9;color:#002855;border-radius:14px;padding:16px 20px}
+.walk blockquote:before{content:"";position:absolute;left:-9px;top:calc(50% - 9px);width:18px;height:18px;background:#EEF6F9;transform:rotate(45deg)}
+@media(max-width:760px){.guide{display:none}.walk li{grid-template-columns:1fr;gap:16px}.walk blockquote{margin-left:32px}.walk blockquote:before{top:-7px;left:26px}}
+details{margin-top:16px;padding:0}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary strong{display:block;font-size:18px;color:#002855}
+summary .action,button{font:inherit;font-weight:bold;background:#97E152;color:#001731;border-radius:30px;padding:10px 20px;border:none;cursor:pointer}
+.action{white-space:nowrap}
+.action:after{content:' ＋'}
+details[open] .action:after{content:' −'}
+details[open] .show,details:not([open]) .hide{display:none}
+summary:hover .action,button:hover{background:#002855;color:white}
+:focus-visible{outline:3px solid #0070F0;outline-offset:3px}
+.demo{margin:0 20px 20px;padding:4px 0 4px 18px;border-left:4px solid #97E152}
+.quiz{margin-top:20px;padding:0;overflow:hidden}
+.quiz-head{background:linear-gradient(115deg,#001731,#002855);color:white;padding:22px 4%}
+#progress{color:#97E152;font-size:14px;letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+#quote{font-size:clamp(18px,2vw,21px);line-height:1.45;margin:8px 0 0}
+.quiz-body{padding:22px 4%;background:white}
+.actions{display:grid;gap:0}
+.actions button{display:flex;align-items:center;gap:14px;text-align:left;padding:13px 0;font-weight:normal;color:#002855;background:white;border-radius:0;border-bottom:1px solid #00285522}
+.actions button[hidden]{display:none}
+.actions button:before{content:attr(data-letter);border:1px solid #0070F0;border-radius:50%;width:32px;line-height:32px;flex:none;text-align:center;font-weight:bold}
+.actions button:hover:before,.actions button[aria-pressed=true]:before{background:#0070F0;color:white}
+.actions button.good:before{content:"✓";background:#97E152;color:#001731;border-color:#97E152}
+#feedback:not(:empty){padding-left:14px;border-left:4px solid #46B1EF;margin-top:18px}
+#feedback strong{display:block}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+nav button{margin-top:16px}
+#back{background:white;color:#002855;padding-left:0}
+#back:hover{text-decoration:underline}
+#next{margin-left:auto}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.grid{gap:14px}summary{align-items:start;flex-direction:column;gap:12px}.actions button{width:100%}.action{white-space:normal}}
+.grid .stage{display:block;font-weight:bold;color:#002855;border-bottom:2px solid #46B1EF;padding-bottom:7px;margin:0 0 12px}
+.grid article:last-child .stage{border-color:#97E152}
+.setup-card{background:#fff;border:1px solid #00285526;border-radius:16px;box-shadow:0 5px 18px #00285510;padding:clamp(16px,3vw,30px)}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">“I Do” and Think Alouds</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 2 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 7m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
 
-          const subtitleEl = document.getElementById('subtitle');
-          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.primary_color || defaultConfig.primary_color,
-              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
-            },
-            {
-              get: () => config.highlight_color || defaultConfig.highlight_color,
-              set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
-            }
-          ],
-          borderables: []
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["subtitle", config.subtitle || defaultConfig.subtitle]
-        ])
-      });
-    }
-  </script>
- </body>
-</html>
+
+
+
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Describe how to apply coaching skills within AFFIRM, WGU’s coaching framework, to support the gradual release of responsibility from the Peer Navigator to the student.</li></ul></section>
+
+<section><h2>I Do, We Do, You Do</h2>
+<p>Imagine showing a student a page of neatly organized notes. They can see what you wrote, but how did you decide what to leave out? During <strong>“I Do,”</strong> you let the student hear those decisions as you make them.</p>
+<p>In AFFIRM, <strong>Focused Instruction</strong> is where you model the strategy. During <strong>Intentional Practice</strong>, you and the student try it together. As the student takes the lead, gradually step back so they can use the strategy on their own after the session.</p>
+<p>Here’s how that shift might look with a comparison chart.</p>
+<div class="grid"><article><h3><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#46B1EF"/><g fill="none" stroke="#002855" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15h24v17H12zM19 38l5-6 5 6M17 21h14m-14 5h7"/></g></svg>I Do</h3><span class="stage">Focused Instruction</span><strong>You model the strategy.</strong>“Both definitions are long. I’m looking for one feature I can compare across both terms. I’ll use that feature as my first column heading.”</article><article><h3><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#97E152"/><g fill="none" stroke="#002855" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="17" cy="19" r="5"/><circle cx="32" cy="19" r="5"/><path d="M8 35a9 9 0 0 1 18 0H8Zm18-7a9 9 0 0 1 14 7H30"/></g></svg>We Do</h3><span class="stage">Intentional Practice</span><strong>You gradually step back.</strong>“Let’s fill in this row together. Which detail would you put here?” When the student is ready, let them lead the next row with fewer prompts.</article><article><h3><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#EEF6F9"/><g fill="none" stroke="#002855" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="m12 30 18-18 6 6-18 18-8 2Zm14-14 6 6M24 37h14"/></g></svg>You Do</h3><span class="stage">After the Session</span><strong>The student uses the strategy independently.</strong>While studying a new set of terms, the student creates a comparison chart, chooses the headings, and decides which details to include.</article></div><aside><strong>Keep the demonstration focused on the learning process.</strong> Show how you choose and organize details. Leave the work of interpreting course content to the student.</aside></section>
+<section><h2>What Is a Think Aloud?</h2>
+<p>A think aloud is a way to share your thinking as you use a strategy. Say what catches your attention, what feels confusing, and how you decide what to keep, condense, or reorganize. Let the student hear how you check your understanding, too.</p>
+<p>For example, “I’m writing this down” describes an action. <strong>“I’m writing this in my own words so I can tell whether I understand it”</strong> gives the student a reason to try that action themselves.</p></section>
+<section><div class="setup-card"><h2>How to Set Up an “I Do”</h2>
+<p>Follow along as a Peer Navigator shows a student how to turn two similar definitions into a comparison chart.</p>
+<div class="walk"><div class="guide"><strong>What you do</strong><strong>What a think aloud might sound like</strong></div><ol><li><div class="instruction"><strong>Open the course material.</strong>Choose a reading, slide, worked example, rubric, or textbook section that relates to the student’s challenge.</div><blockquote>“I’m noticing several new terms close together in this reading. I’ll slow down and look at one sentence at a time.”</blockquote></li>
+<li><div class="instruction"><strong>Have your strategy template ready.</strong>You might use a task table, Cornell notes, flashcards, a concept map, or a study matrix.</div><blockquote>“These two terms sound similar. I’ll put them side by side in a comparison chart so I can spot the differences.”</blockquote></li>
+<li><div class="instruction"><strong>Choose a small portion.</strong>A paragraph or one row of a rubric may be enough. Leave a similar section for the student to practice with.</div><blockquote>“I’ll start with just the first definition. I’ll save the next one for us to try together.”</blockquote></li>
+<li><div class="instruction"><strong>Model your decisions aloud.</strong>Explain what stands out and why. If you pause to reread something, share what prompted you to slow down.</div><blockquote>“This definition is long. I’ll cover it and try saying it in my own words. I only need one example, so I’ll leave the second one out.”</blockquote></li>
+<li><div class="instruction"><strong>Put the material into the template.</strong>Show how you shorten, group, or reword information. Explain how you’ll check that your notes still make sense.</div><blockquote>“I’ll write the shorter version in the first row. Now I’ll check it against the original. Did I leave out anything important?”</blockquote></li>
+</ol></div><p style="margin-top:22px"><strong>A think aloud usually takes only a few minutes.</strong> Once the student has seen one example, invite them to try the next one with you.</p></div></section>
+<section><h2>Why Think Alouds Matter in Coaching</h2>
+<p>Students often see a finished study tool without seeing the decisions that shaped it. Hearing those decisions helps them recognize when to slow down, choose a strategy, and check whether it’s working.</p>
+<p>During <strong>Intentional Practice</strong>, notice when the student starts making decisions without a prompt. Give them time to do that before offering more help.</p>
+<p>As you <strong>Move Forward</strong>, ask, “Where could you use this chart the next time you study?” The student’s plan connects what you practiced together with what they’ll do independently after the session.</p></section>
+<section class="band"><h2>Try It Out</h2>
+<p>Select <strong>Show think aloud</strong> for each scenario. Notice which decision the Peer Navigator explains and how the student gets a chance to practice.</p>
+<details><summary><span><strong>Reading a Dense Textbook Section</strong>Two paragraphs on photosynthesis in a biology textbook</span><span class="action"><span class="show">Show think aloud</span><span class="hide">Hide think aloud</span></span></summary><div class="demo"><p>“I notice the first paragraph introduces several terms. Before I start highlighting, I’m going to read it once to see how the ideas fit together. Now I’ll write one sentence in the summary section of my Cornell notes. I’ll compare it with the paragraph to see if I missed the main idea.”</p><p><strong>Move into We Do</strong><br>“Let’s look at the second paragraph together. What stands out to you?”</p></div></details><details><summary><span><strong>Working Through a Math Problem</strong>A worked example of a quadratic equation</span><span class="action"><span class="show">Show think aloud</span><span class="hide">Hide think aloud</span></span></summary><div class="demo"><p>“I can follow the first few lines, but I’m losing track of what changed here. I’m covering the rest of the solution so I can compare just these two lines. I’ll mark what changed and write a note in the margin about the step I need to revisit.”</p><p><strong>Move into We Do</strong><br>“Let’s compare the next two lines. What do you notice first?”</p></div></details><details><summary><span><strong>Creating a Study Tool From a Lecture Slide</strong>A slide listing types of government and their definitions</span><span class="action"><span class="show">Show think aloud</span><span class="hide">Hide think aloud</span></span></summary><div class="demo"><p>“I could copy every bullet, but I want a quick way to compare these systems. I’ll put the names down the left side of a chart. I see that several definitions mention who makes decisions, so I’ll use ‘Who makes decisions?’ as a column heading.”</p><p><strong>Move into We Do</strong><br>“What else would be useful to compare across these definitions?”</p></div></details>
+</section>
+<section><h2>Learning Check</h2>
+<p>Does the speaker explain how they’re using a learning strategy, or are they presenting course content? Choose a response to see feedback. You can try again or compare both explanations.</p>
+<div class="quiz"><div class="quiz-head"><div id="progress"></div><blockquote id="quote" tabindex="-1"></blockquote></div>
+<div class="quiz-body"><div class="actions"><button id="yes" data-letter="A">Yes, this focuses on strategy.</button><button id="no" data-letter="B">No, this focuses on content.</button></div>
+<div id="feedback" role="status"></div><nav><button id="back">Back</button><button id="next" hidden>Next question</button></nav></div></div></section>
+<section><h2>Reflection Questions</h2>
+<ul><li>Think of a study habit you use without much thought. Which decision might someone miss if they only saw your finished work?</li><li>When you’re learning something new, what helps you feel ready to try it on your own?</li></ul></section></main><script>const questions=[
+['“A mitochondrion is often called the powerhouse of the cell. It has an outer membrane and an inner membrane. Folds in the inner membrane, called cristae, increase the surface area available for energy production.”',false,'The speaker explains biology. A strategy-focused think aloud might describe how to organize unfamiliar terms in a diagram.','Listen for a decision about learning. What does the speaker tell you about how they selected, organized, or checked the information?'],
+['“I’m going to break this history chapter into smaller chunks because I notice three distinct time periods. For each one, I’m asking myself what happened, why it happened, and what came after. I’ll make a timeline with those three periods as my main divisions, then add details under each one so I can see how the events connect.”',true,'The speaker notices a pattern, chooses a timeline, and explains how that structure helps them connect events.','The speaker mentions history, but what are they showing you how to do with the chapter? Look for the reason they chose a timeline.'],
+['“Here’s a list of five types of government. As I read each definition, I’m asking myself which feature sets it apart. I’ll pull out just that feature and put it in a comparison chart. Then I’ll cover the names and see if the features help me remember which is which.”',true,'The speaker explains how they select a distinguishing feature, organize it in a chart, and check their recall. Those are decisions the student can apply in another course.','The topic is government, but listen for what the speaker does with the definitions. What purpose does the chart serve?']
+];
+const el=id=>document.getElementById(id),answers=[];
+let i=0;
+function select(answer){
+ const q=questions[i],right=answer===q[1];
+ answers[i]=answer;
+ for(const id of ['yes','no']){
+ const chosen=(id==='yes')===answer;
+ el(id).setAttribute('aria-pressed',String(chosen));
+ el(id).className=chosen&&right?'good':'';
+ }
+ const label=document.createElement('strong');
+ label.textContent=right?'Correct!':'Try again';
+ el('feedback').replaceChildren(label,right?q[2]:q[3]);
+ el('next').hidden=!right;
+}
+function render(){
+ const done=i===questions.length;
+ el('progress').textContent=done?'Learning check complete':'Question '+(i+1)+' of 3';
+ el('quote').textContent=done?'You identified all three examples. When you model a strategy, let the student hear what you noticed, what you decided, and why.':questions[i][0];
+ el('back').hidden=i===0;
+ el('feedback').replaceChildren();
+ el('next').hidden=!done;
+ el('next').textContent=done?'Try again':i===2?'Finish':'Next question';
+ for(const id of ['yes','no']){el(id).hidden=done;el(id).className='';el(id).setAttribute('aria-pressed','false')}
+ if(!done&&answers[i]!==undefined)select(answers[i]);
+}
+el('yes').onclick=()=>select(true);
+el('no').onclick=()=>select(false);
+el('next').onclick=()=>{if(i===3){i=0;answers.length=0}else i++;render();el('quote').focus()};
+el('back').onclick=()=>{if(i>0){i--;render();el('quote').focus()}};
+render();</script></body></html>
