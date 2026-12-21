@@ -1,382 +1,174 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Active Listening in Peer Coaching</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
-    
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .section-divider {
-      height: 4px;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
-    
-    .scenario-card {
-      transition: all 0.3s ease;
-    }
-    
-    .scenario-card:hover {
-      transform: translateY(-2px);
-    }
-  #app-wrapper { --blue: #0070F0; --navy: #002855; color: #000; font-size: 16px; line-height: 1.55; }
-  #app-wrapper :is(p, li, span) { font-size: 16px; }
-  #app-wrapper, #app-wrapper * { box-sizing: border-box; }
-  #app-wrapper, #app-wrapper * { font-family: Arial, "Liberation Sans", sans-serif !important; }
-  #app-wrapper h1 { color: #fff; font-size: 36px; line-height: 1.1; font-weight: 700; }
-  #app-wrapper h2 { color: var(--navy); font-size: 24px; line-height: 1.2; font-weight: 700; }
-  #app-wrapper h3 { color: var(--navy); font-size: 20px; line-height: 1.25; font-weight: 700; }
-  #app-wrapper :is(p, li) :is(span, strong) { font-size: inherit; }
-  #app-wrapper main :is(p, li) { color: #000; }
-  #app-wrapper main :is(p, li) :is(em, span:not(.text-white)) { color: inherit; }
-  #app-wrapper strong { color: var(--blue); font-weight: 700; }
-  @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px; }
-    #app-wrapper h2 { font-size: 30px; }
-  }
-  @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px; }
-  }
-  #app-wrapper :is(button, label, [id^="feedback-"]) { font-size: 16px; }
-  #app-wrapper main label span { color: #000; }
-  #app-wrapper main :is(h3, p).text-white,
-  #app-wrapper main p.text-white strong { color: #fff; }
-  </style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
- </head>
- <body class="h-full">
-  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background-color: #FFFFFF;"><!-- Hero Section -->
-   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-    <div class="absolute inset-0 opacity-10">
-     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs>
-       <pattern id="hero-pattern" x="0" y="0" width="60" height="60" patternunits="userSpaceOnUse">
-        <circle cx="30" cy="30" r="2" fill="white" />
-       </pattern>
-      </defs> <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-     </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-16 text-center">
-     <div class="fade-in" style="animation-delay: 0.1s;">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(151, 225, 82, 0.2);"><span class="w-2 h-2 rounded-full animate-pulse" style="background: #97E152;"></span> <span class="font-medium" style="color: #97E152;">Week Two</span>
-      </div>
-     </div>
-     <h1 id="main-title" class="fade-in font-bold text-white mb-6" style="animation-delay: 0.2s;">Active Listening in Coaching</h1>
-     <p id="subtitle" class="fade-in max-w-3xl mx-auto mb-8" style="color: rgba(255,255,255,0.9); animation-delay: 0.3s;">Master the skill of listening, reflecting, and validating.</p>
-     <div class="fade-in flex flex-wrap justify-center gap-4" style="animation-delay: 0.4s;"><button onclick="scrollToSection('why-matters')" class="px-6 py-3 rounded-lg font-semibold transition-all hover:scale-105" style="background: #97E152; color: #002855;">Why It Matters</button> <button onclick="scrollToSection('core-elements')" class="px-6 py-3 rounded-lg font-semibold border-2 border-white text-white transition-all hover:bg-white hover:text-[#002855]">Core Elements</button>
-     </div>
-    </div><!-- Wave Divider -->
-    <svg class="w-full" viewbox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display: block; margin-bottom: -1px;"><path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#FFFFFF" />
-    </svg>
-   </header><!-- Main Content -->
-   <main class="max-w-6xl mx-auto px-6"><!-- Overview Section -->
-    <section class="py-12 fade-in" style="animation-delay: 0.5s;">
-     <div class="text-center mb-8">
-      <h2 class="font-bold mb-4" style="color: #002855;">What Is Active Listening?</h2>
-      <div class="section-divider w-20 mx-auto mb-6"></div>
-      <p class="max-w-2xl mx-auto">Active listening means resisting the urge to immediately explain, fix, reassure, or redirect. Instead, you focus on accurately reflecting what the student is saying, validating their experience, and confirming understanding before the conversation moves forward.</p>
-     </div>
-     <div class="rounded-2xl p-8" style="background: linear-gradient(135deg, rgba(0,40,85,0.05) 0%, rgba(0,112,240,0.05) 100%);">
-      <p class="text-center font-semibold">In many sessions, students are not only looking for information on one challenge — they are trying to make sense of confusion, frustration, or anxiety for multiple struggles. <strong>How you listen often matters more than what you say next.</strong></p>
-     </div>
-    </section><!-- Why It Matters Section -->
-    <section id="why-matters" class="py-12">
-     <div class="text-center mb-12 fade-in">
-      <h2 class="font-bold mb-4" style="color: #002855;">Why Active Listening Matters</h2>
-      <div class="section-divider w-20 mx-auto mb-6"></div>
-     </div>
-     <div class="grid md:grid-cols-2 gap-8 mb-8"><!-- Problem Card -->
-      <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 fade-in" style="animation-delay: 0.1s;">
-       <div class="flex items-center gap-4 mb-6">
-        <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background: #fee2e2;">
-         <svg class="w-7 h-7" style="color: #7f1d1d;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-         </svg>
-        </div>
-        <h3 class="font-bold" style="color: #002855;">Without Active Listening</h3>
-       </div>
-       <p class="mb-6">When peer interns immediately respond with explanations or reassurance:</p>
-       <div class="space-y-3">
-        <div class="flex items-start gap-3">
-         <span class="" style="color: #7f1d1d;">•</span>
-         <p class="">The intern may solve the wrong problem because the real issue hasn't been defined</p>
-        </div>
-        <div class="flex items-start gap-3">
-         <span class="" style="color: #7f1d1d;">•</span>
-         <p class="">The student stays passive instead of learning to examine their own thinking</p>
-        </div>
-        <div class="flex items-start gap-3">
-         <span class="" style="color: #7f1d1d;">•</span>
-         <p class="">The real underlying issue remains unaddressed</p>
-        </div>
-       </div>
-      </div><!-- Solution Card -->
-      <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 fade-in" style="animation-delay: 0.2s;">
-       <div class="flex items-center gap-4 mb-6">
-        <div class="w-14 h-14 rounded-xl flex items-center justify-center" style="background: #d1fae5;">
-         <svg class="w-7 h-7" style="color: #065f46;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-         </svg>
-        </div>
-        <h3 class="font-bold" style="color: #002855;">With Active Listening</h3>
-       </div>
-       <p class="mb-6">By listening first, you help students:</p>
-       <div class="space-y-3">
-        <div class="flex items-start gap-3">
-         <span class="" style="color: #065f46;">•</span>
-         <p class="">Feel understood rather than judged</p>
-        </div>
-        <div class="flex items-start gap-3">
-         <span class="" style="color: #065f46;">•</span>
-         <p class="">Slow down and organize their thoughts</p>
-        </div>
-        <div class="flex items-start gap-3">
-         <span class="" style="color: #065f46;">•</span>
-         <p class="">Clarify what the real issues actually are</p>
-        </div>
-        <div class="flex items-start gap-3">
-         <span class="" style="color: #065f46;">•</span>
-         <p class="">Build trust in the coaching partnership</p>
-        </div>
-       </div>
-      </div>
-     </div>
-    </section><!-- Core Elements Section -->
-    <section id="core-elements" class="py-12">
-     <div class="text-center mb-12 fade-in">
-      <h2 class="font-bold mb-4" style="color: #002855;">Core Elements of Active Listening</h2>
-      <div class="section-divider w-20 mx-auto mb-6"></div>
-      <p class="max-w-2xl mx-auto">Active listening typically involves four key moves that help students clarify and organize their thinking.</p>
-     </div>
-     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-      <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 fade-in" style="border-left-color: #0070F0; animation-delay: 0.1s;">
-       <h3 class="font-bold mb-3" style="color: #002855;">1. Reflecting Statements</h3>
-       <p class="">Restating, in your own words, what the student has shared. This shows you're paying attention and helps them hear their own thinking reflected back.</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 fade-in" style="border-left-color: #97E152; animation-delay: 0.2s;">
-       <h3 class="font-bold mb-3" style="color: #002855;">2. Validating Experience</h3>
-       <p class="">Acknowledging that the student's confusion, frustration, or anxiety makes sense in context. Validation builds trust and shows empathy.</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 fade-in" style="border-left-color: #46B1EF; animation-delay: 0.3s;">
-       <h3 class="font-bold mb-3" style="color: #002855;">3. Checking for Accuracy</h3>
-       <p class="">Giving the student a chance to confirm, clarify, or correct your understanding. This ensures you've truly understood before moving forward.</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-md border-l-4 fade-in" style="border-left-color: #002855; animation-delay: 0.4s;">
-       <h3 class="font-bold mb-3" style="color: #002855;">4. Inviting Elaboration</h3>
-       <p class="">Gently encouraging the student to add more detail in a supportive, non-interrogative way. Open-ended questions help them go deeper.</p>
-      </div>
-     </div>
-    </section><!-- Student Language Examples Section -->
-    <section class="py-12">
-     <div class="text-center mb-12 fade-in">
-      <h2 class="font-bold mb-4" style="color: #002855;">How Students Communicate Their Struggles</h2>
-      <div class="section-divider w-20 mx-auto mb-6"></div>
-      <p class="max-w-2xl mx-auto">Students often speak in general, emotional, or incomplete statements. Active listening helps you understand what's really going on beneath the surface.</p>
-     </div>
-     <div class="grid md:grid-cols-2 gap-6 mb-8">
-      <div class="bg-white rounded-2xl p-6 shadow-md fade-in" style="animation-delay: 0.1s;">
-       <p class="italic mb-3" style="color: #0070F0;">❝ I just don't get linear equations. ❞</p>
-       <p class="mb-2"><strong>What this might mean:</strong> Content confusion, frustration, or math anxiety</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-md fade-in" style="animation-delay: 0.15s;">
-       <p class="italic mb-3" style="color: #0070F0;">❝ Accounting doesn't make sense at all. ❞</p>
-       <p class="mb-2"><strong>What this might mean:</strong> Feeling overwhelmed by a subject area, not just one topic</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-md fade-in" style="animation-delay: 0.2s;">
-       <p class="italic mb-3" style="color: #0070F0;">❝ I always mix up IEPs and 504s. ❞</p>
-       <p class="mb-2"><strong>What this might mean:</strong> Difficulty distinguishing between similar concepts</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-md fade-in" style="animation-delay: 0.25s;">
-       <p class="italic mb-3" style="color: #0070F0;">❝ I get so nervous on OAs that my mind goes blank. ❞</p>
-       <p class="mb-2"><strong>What this might mean:</strong> Test anxiety, not necessarily content mastery issues</p>
-      </div>
-     </div>
-    </section><!-- Scenarios Section -->
-    <section class="py-12">
-     <div class="text-center mb-12 fade-in">
-      <h2 class="font-bold mb-4" style="color: #002855;">Practice Recognizing Active Listening</h2>
-      <div class="section-divider w-20 mx-auto mb-6"></div>
-      <p class="max-w-2xl mx-auto">Try these scenarios. Which response demonstrates active listening? Select an option to see the explanation.</p>
-     </div>
-     <div class="space-y-8" id="scenario-container"><!-- Scenarios will be generated by JavaScript -->
-     </div>
-    </section><!-- Key Takeaway Section -->
-    <section class="py-12">
-     <div class="rounded-2xl p-8 fade-in" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-      <h3 class="font-bold text-white mb-4 text-center">Why This Step Comes First</h3>
-      <p class="text-white text-center mb-6">Validation and reflection help students feel understood, slow down and organize their thoughts, clarify what the real issues are, and build trust in the coaching partnership.</p>
-      <p class="text-white text-center font-semibold">Only after the student confirms that your understanding is accurate does it make sense to move into strategy, redirection, or skill-building. <strong>Active listening creates the foundation that all other coaching skills build on.</strong></p>
-     </div>
-    </section>
-   </main>
-  </div>
-  <script>
-    const scenarios = [
-      {
-        id: 1,
-        student: "I've been studying for hours but when I sit down for the OA, I just freeze. The questions feel totally different from what I studied.",
-        options: [
-          { text: "Don't worry, you're probably more prepared than you think. Just relax during the test.", active: false },
-          { text: "It sounds like you're experiencing anxiety during the exam that's different from when you're studying. The test format feels unfamiliar to you. Is that accurate?", active: true },
-          { text: "You should try a different study method. Maybe watch more videos.", active: false }
-        ]
-      },
-      {
-        id: 2,
-        student: "I don't understand linear equations at all. They really frustrate me and they're holding me back from passing my OA. I keep studying and it's just pointless.",
-        options: [
-          { text: "It sounds like it's not just one problem—the whole concept feels confusing and overwhelming. You're feeling frustrated because your effort doesn't seem to be paying off. Does that capture it?", active: true },
-          { text: "Linear equations are actually pretty simple once you get the basics. Let me explain them to you.", active: false },
-          { text: "You should contact your instructor for help. That's their job.", active: false }
-        ]
-      },
-      {
-        id: 3,
-        student: "I study every single day. I have notes, I've been practicing, I've been active in the community and I'm getting nowhere. Accounting just doesn't make sense to me.",
-        options: [
-          { text: "What I'm hearing is that you're putting in real effort, but the pieces aren't coming together into a full picture. It feels more like overall confusion than one small topic. Am I understanding that right?", active: true },
-          { text: "You need to study smarter, not harder. You're probably wasting time.", active: false },
-          { text: "Accounting is hard. Most people struggle with it.", active: false }
-        ]
-      },
-      {
-        id: 4,
-        student: "The stages of design thinking are all blending together. I can't keep them straight in my mind.",
-        options: [
-          { text: "Let me break down each stage for you step by step.", active: false },
-          { text: "You're having trouble distinguishing between the different stages—they all feel similar right now. Is there a specific pair of stages that's confusing you the most?", active: true },
-          { text: "Just make flashcards. That will help you remember.", active: false }
-        ]
-      }
-    ];
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active Listening | Week 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    function renderScenarios() {
-      const container = document.getElementById('scenario-container');
-      container.innerHTML = scenarios.map((scenario, index) => `
-        <div class="bg-white rounded-2xl p-8 shadow-md border border-gray-100 fade-in scenario-card" style="animation-delay: ${0.1 * index}s;">
-          <div class="mb-6">
-            <span class="inline-block px-3 py-1 rounded-full font-bold" style="background: #97E152; color: #002855;">Scenario ${scenario.id}</span>
-          </div>
-          <div class="bg-gray-50 rounded-lg p-4 mb-6 border-l-4" style="border-left-color: #0070F0;">
-            <p class="italic"><strong>Student says:</strong> "${scenario.student}"</p>
-          </div>
-          <div class="space-y-3 mb-6">
-            ${scenario.options.map((opt, optIdx) => `
-              <label class="flex items-start p-4 rounded-lg border-2 border-gray-200 cursor-pointer transition-all hover:border-gray-300 hover:bg-gray-50" data-scenario-id="${scenario.id}" data-option="${optIdx}">
-                <input type="radio" name="scenario-${scenario.id}" value="${optIdx}" class="mt-1 mr-3">
-                <span class="">${opt.text}</span>
-              </label>
-            `).join('')}
-          </div>
-          <div id="feedback-${scenario.id}" class="font-medium hidden mt-4 p-4 rounded-lg"></div>
-        </div>
-      `).join('');
+body *{font-family:Arial,sans-serif!important}
 
-      // Attach event listeners
-      document.querySelectorAll('input[type="radio"]').forEach(radio => {
-        radio.addEventListener('change', (e) => {
-          const scenarioId = parseInt(e.target.name.split('-')[1]);
-          const optIdx = parseInt(e.target.value);
-          const scenario = scenarios.find(s => s.id === scenarioId);
-          const isActive = scenario.options[optIdx].active;
-          const feedbackEl = document.getElementById(`feedback-${scenarioId}`);
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
 
-          if (isActive) {
-            feedbackEl.textContent = '✓ Excellent! This response demonstrates active listening—reflecting content, validating the experience, and checking for accuracy.';
-            feedbackEl.style.background = '#d1fae5';
-            feedbackEl.style.color = '#065f46';
-          } else {
-            feedbackEl.textContent = '✗ Not quite. The best response here is the one that reflects what you heard, validates their feelings, and checks your understanding before moving forward.';
-            feedbackEl.style.background = '#fee2e2';
-            feedbackEl.style.color = '#7f1d1d';
-          }
-          feedbackEl.classList.remove('hidden');
-        });
-      });
-    }
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
 
-    function scrollToSection(sectionId) {
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
 
-    // Default configuration
-    const defaultConfig = {
-      main_title: "Active Listening in Peer Coaching",
-      subtitle: "Master the skill of listening, reflecting, and validating",
-      background_color: "#FFFFFF",
-      primary_color: "#002855",
-      accent_color: "#0070F0",
-      highlight_color: "#97E152",
-      text_color: "#000000"
-    };
+.pair,.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pair article{border:1px solid #d4e4ec;border-left:5px solid #46B1EF;border-radius:15px;padding:22px;box-shadow:0 4px 14px #0028550a}
+.pair article+article{border-left-color:#97E152}
+.pair ul{margin-top:12px}
+.moves{margin-top:24px;gap:26px 36px}
+.moves article{display:grid;grid-template-columns:42px 1fr;gap:14px}
+.moves span{display:grid;place-items:center;height:42px;border-radius:50%;background:#002855;color:white;font-weight:bold}
+.moves h3{margin:7px 0 8px;font-size:19px}
+.moves article:nth-child(2) span{background:#0070F0;font-size:19px}
+.moves article:nth-child(3) span{background:#46B1EF;color:#001731}
+.moves article:last-child span{background:#97E152;color:#001731}
+.signals{margin-top:42px;padding-block:32px;background:#EEF6F9}
+.signals dl{margin:22px 0 0}
+.signals dl div{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:14px 0;border-top:1px solid #cbdfe7}
+dt{font-weight:bold;color:#002855}
+dd{margin:0}
 
-    // Render scenarios on load
-    renderScenarios();
 
-    // Initialize Element SDK
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          // Update main title
-          const titleEl = document.getElementById('main-title');
-          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
+.practice{display:grid;grid-template-columns:36% 1fr;margin:26px 0 36px;border:1px solid #cddde6;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px #0028550d}
+.voice{background:linear-gradient(140deg,#001731,#002855);color:white;padding:30px;display:flex;flex-direction:column;gap:20px}
+#stage{font-weight:bold;letter-spacing:1px;color:#97e152;font-size:14px}
+#statement{font-size:21px;line-height:1.45;margin:auto 0}
+#statement:before{content:'“';display:block;color:#46b1ef;font:bold 60px/0.65 Arial}
+#prior{border-top:1px solid #46b1ef;padding-top:14px}
+#prior strong{display:block;color:#97e152}
+#prior:empty{display:none}
+.respond{padding:26px}
+.practice button{cursor:pointer;font:inherit;color:#002855;background:white;border:none}
+.practice button:focus-visible{outline:3px solid #0070f0;outline-offset:2px}
+#choices button{width:100%;display:flex;align-items:center;gap:14px;padding:14px 0;text-align:left;border-bottom:1px solid #d4e4ec;line-height:1.45}
+#choices button:before{content:attr(data-letter);flex:none;width:32px;line-height:32px;border-radius:50%;border:1px solid #0070f0;text-align:center;font-weight:bold}
+#choices button:hover:before,#choices button[aria-pressed=true]:before{background:#0070f0;color:white}
+#choices button.correct:before,#feedback strong:before{content:'✓';background:#97e152;color:#001731;border-color:#97e152}
+#feedback strong:before{display:inline-block;text-align:center;width:26px;line-height:26px;border-radius:50%;margin-right:8px}
+#feedback:not(:empty){margin-top:16px}
+#feedback strong{display:block;color:#002855;margin-bottom:5px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.controls button{margin-top:16px;font-weight:bold}
+#next{background:#97e152;border-radius:28px;padding:10px 22px;margin-left:auto}
+#next:hover{background:#0070f0;color:white}
+#back:hover{text-decoration:underline}
+.try{background:white;border:0;padding:0}
+@media(max-width:760px){.practice{grid-template-columns:1fr}.voice,.respond{padding:20px}#statement{font-size:18px}#statement:before{display:inline;content:'“';font:inherit;color:white}}
+details{margin-top:14px}
+summary{cursor:pointer;color:#002855;font-weight:bold}
+summary:focus-visible{outline:3px solid #0070F0;outline-offset:3px}
+details p{margin-top:10px}
+@media(max-width:760px){.pair,.moves,.signals dl div{grid-template-columns:1fr}.signals dl div{gap:5px}.moves{gap:18px}}
+@media print{article,tr,aside{break-inside:avoid}}
+.try .sample-response{background:#EEF6F9;color:#002855;border-left:4px solid #0070F0;border-radius:0 10px 10px 0;padding:16px 20px;margin:16px 0}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Active Listening</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 2 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 4m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
 
-          // Update subtitle
-          const subtitleEl = document.getElementById('subtitle');
-          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
 
-          // Update background color
-          const wrapper = document.getElementById('app-wrapper');
-          if (wrapper) wrapper.style.backgroundColor = config.background_color || defaultConfig.background_color;
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.background_color || defaultConfig.background_color,
-              set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
-            },
-            {
-              get: () => config.primary_color || defaultConfig.primary_color,
-              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
-            },
-            {
-              get: () => config.highlight_color || defaultConfig.highlight_color,
-              set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
-            }
-          ],
-          borderables: []
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["subtitle", config.subtitle || defaultConfig.subtitle]
-        ])
-      });
-    }
-  </script>
- </body>
-</html>
+
+
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Develop foundational coaching skills to listen actively, ask powerful questions, and guide students toward independent thinking and problem-solving.</li></ul></section>
+<section><h2>What Is Active Listening?</h2>
+<p>Active listening means resisting the urge to immediately explain, fix, reassure, or redirect. Instead, you focus on accurately reflecting what the student is saying, validating their experience, and confirming understanding before the conversation moves forward.</p>
+<p>Students may come to a session with one question while trying to make sense of several challenges at once. They may be feeling confused, frustrated, or anxious. <strong>How you listen often matters more than what you say next.</strong></p></section>
+<section><h2>Why Active Listening Matters</h2>
+<div class="pair"><article><h3>Without Active Listening</h3>
+<p>When peer interns immediately respond with explanations or reassurance, they can miss what the student needs.</p>
+<ul><li>The intern may try to solve the wrong problem.</li><li>The student stays passive and misses a chance to examine their own thinking.</li><li>The underlying issue may remain unaddressed.</li></ul></article>
+<article><h3>With Active Listening</h3>
+<p>By listening first, you help students build trust in the coaching partnership.</p>
+<ul><li>They feel understood rather than judged.</li><li>They can slow down and organize their thoughts.</li><li>They can identify what’s getting in the way and explain it in their own words.</li></ul></article></div></section>
+<section><h2>Core Elements of Active Listening</h2>
+<p>Active listening typically involves four key moves that help students clarify and organize their thinking.</p>
+<div class="moves">
+<article><span>1</span><div><h3>Reflecting Statements</h3><p>Restate what the student has shared in your own words. This shows you’re paying attention and helps them hear their own thinking reflected back.</p></div></article>
+<article><span>2</span><div><h3>Validating Experience</h3><p>Acknowledge that the student’s confusion, frustration, or anxiety makes sense in context. Validation builds trust and shows empathy.</p></div></article>
+<article><span>3</span><div><h3>Checking for Accuracy</h3><p>Give the student a chance to confirm, clarify, or correct your understanding before you move forward.</p></div></article>
+<article><span>4</span><div><h3>Inviting Elaboration</h3><p>Gently encourage the student to share more detail. Ask one open-ended question at a time and give them room to respond.</p></div></article>
+</div></section>
+<section class="signals"><h2>How Students Communicate Their Struggles</h2>
+<p>Sometimes students may speak in general, emotional, or incomplete statements, especially when they’re feeling challenged or uncomfortable. Consider what each statement might mean, then check your understanding with the student.</p>
+<dl>
+<div><dt>“I just don’t get linear equations.”</dt><dd>The student may be confused by the content, frustrated, or anxious about math.</dd></div>
+<div><dt>“Accounting doesn’t make sense at all.”</dt><dd>The whole subject may feel overwhelming, or one difficult topic may be affecting their confidence.</dd></div>
+<div><dt>“I always mix up IEPs and 504s.”</dt><dd>The student may have trouble distinguishing between similar concepts.</dd></div>
+<div><dt>“I get so nervous on OAs that my mind goes blank.”</dt><dd>Test anxiety may be making it difficult to recall what they know. You don’t yet know how well they understand the content.</dd></div>
+</dl></section>
+<section><h2>How to Practice Active Listening</h2>
+<p>Let the student finish speaking. Pause and notice both the challenge they describe and the feeling behind it. Start with a short reflection, then listen for what the student confirms or corrects. You can use the four moves in any order.</p>
+<p>Choose the response that best shows active listening. You can try another answer, compare the feedback, or go back to review an earlier exchange.</p>
+<div class="practice" role="group" aria-label="Active listening practice">
+<div class="voice"><div id="stage"></div><div id="prior"></div><div id="statement" tabindex="-1"></div></div>
+<div class="respond"><h3 id="question"></h3><div id="choices"></div><div id="feedback" role="status"></div>
+<div class="controls"><button id="back">← Back</button><button id="next"></button></div></div></div>
+<script>
+(()=>{
+const lines=["Accounting doesn\u2019t make sense at all. I spent all weekend studying and I\u2019m still stuck.", "It’s really hard when you feel stuck after spending so much time on it.", "Yeah. I can follow the examples in the videos just fine, though.", "So the examples make sense, but things get harder when you try a problem on your own. Am I hearing that right?", "Sort of. Once I get started, I\u2019m usually okay. It\u2019s figuring out where to start.", "What goes through your mind when you first read a problem?"];
+const skills=['Reflect and validate','Check for accuracy','Invite elaboration'];
+const rounds=[
+[['Accounting takes time. I’m sure you’ll feel better after another week of practice.','Reassurance can come too soon. Acknowledge how much effort the student put in and how they feel.'],[lines[1]],['Which chapter did you spend the most time studying this weekend?','That could help later. First, show the student you heard their frustration.']],
+[['It sounds like you learn best from videos. Have you looked for more examples?','Following an example is one clue. Check what happens when the student works independently.'],['I had trouble with accounting too. Let me show you how I took notes.','Sharing your experience shifts the focus to you. Check whether you understand where the student gets stuck.'],[lines[3]]],
+[[lines[5]],['Would it help if I showed you how I usually start a problem?','Before offering a strategy, give the student room to describe what they already do.'],['So you know how to do the problems once you get started, right?','You heard the correction. Now try an open question that helps the student explore that first step.']]
+];
+const $=id=>document.getElementById(id);
+const why=['You acknowledge the time the student invested and how it feels to still be stuck.','You give the student a chance to correct your understanding of where the difficulty begins.','Your open question invites the student to describe their thinking in their own words.'];
+const history=[];
+function show(i,focus=true){
+ const done=i===3, choices=$('choices'), feedback=$('feedback'), next=$('next');
+ choices.replaceChildren();feedback.replaceChildren();$('prior').replaceChildren();
+ $('stage').textContent=done?'STUDENT  /  FINAL THOUGHT':'STUDENT  /  '+(i+1)+' OF 3';
+ if(i){const label=document.createElement('strong');label.textContent='You said';$('prior').append(label,lines[i*2-1])}
+ $('statement').textContent=(done?'I start looking at all the numbers, and I lose track of what the problem is asking me to find.':lines[i*2])+'”';
+ $('question').textContent=done?'What you uncovered':'How would you respond?';
+ $('back').hidden=i===0;$('back').onclick=()=>show(i-1);
+ next.hidden=!done;next.textContent=done?'Practice again':i===2?'See the outcome →':'Continue →';
+ next.onclick=()=>{if(done)history.length=0;show(done?0:i+1)};
+ if(done){
+ feedback.textContent='The student went from “Accounting doesn’t make sense” to naming a specific challenge. Checking your understanding gave them room to correct you and explain what happens when they start a problem.';
+ }else{
+ rounds[i].forEach(([reply,hint],j)=>{
+ const b=document.createElement('button');b.dataset.letter='ABC'[j];b.textContent=reply;b.setAttribute('aria-pressed','false');choices.append(b);
+ b.onclick=()=>{
+ history[i]=j;
+ for(const item of choices.children){item.setAttribute('aria-pressed',String(item===b));item.className=''}
+ feedback.replaceChildren();next.hidden=!!hint;
+ if(hint){feedback.textContent=hint+' Try another response.';return}
+ b.className='correct';const label=document.createElement('strong');label.textContent=skills[i];feedback.append(label,why[i]);
+ };
+ });
+ if(history[i]!==undefined)choices.children[history[i]].click();
+ }
+ if(focus){$('statement').focus({preventScroll:true});$('stage').scrollIntoView({block:'nearest'})}
+}
+show(0,false);
+})();
+</script>
+<aside class="try"><h3>Your Turn</h3>
+<p>A student says, “I get so nervous on OAs that my mind goes blank.” Pause and say your response out loud. How could you acknowledge what they’re feeling and invite them to share more?</p>
+<details><summary>Compare your response with an example</summary>
+<p class="sample-response">“It sounds unsettling to have your mind go blank during an assessment. Can you walk me through what happened the last time you noticed that?”</p>
+<p>This response acknowledges the student’s experience and invites a specific example without assuming why it happened.</p></details></aside>
+</section>
+<section><h2>Reflection Questions</h2>
+<ul><li>Think about a time someone gave you advice before you finished explaining a problem. What did you wish they had heard?</li>
+<li>When you hear someone struggling, what’s your first instinct? What might help you pause long enough to hear more?</li></ul></section>
+</main></body></html>
