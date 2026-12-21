@@ -1,420 +1,185 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Redirecting Questions</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecting Questions | Week 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .section-divider {
-      height: 3px;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
+body *{font-family:Arial,sans-serif!important}
 
-    .draggable-item {
-      cursor: grab;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
 
-    .draggable-item:active {
-      cursor: grabbing;
-      opacity: 0.7;
-      transform: scale(1.05);
-    }
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
 
-    .drop-zone {
-      min-height: 120px;
-      transition: all 0.2s ease;
-      border: 2px dashed transparent;
-      border-radius: 8px;
-    }
 
-    .drop-zone.drag-over {
-      background-color: rgba(151, 225, 82, 0.1);
-      border-color: #97E152;
-    }
+.pair,.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pair article{border:1px solid #d4e4ec;border-left:5px solid #46B1EF;border-radius:15px;padding:22px;box-shadow:0 4px 14px #0028550a}
+.pair article+article{border-left-color:#97E152}
+.pair ul{margin-top:12px}
+.moves{margin-top:24px;gap:26px 36px}
+.moves article{display:grid;grid-template-columns:42px 1fr;gap:14px}
+.moves h3{margin:7px 0 8px;font-size:19px}
 
-    .placed-item {
-      animation: slideIn 0.3s ease;
-    }
+.band{background:#EEF6F9;margin-top:40px;padding-block:32px}
 
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  #app-wrapper { --blue: #0070F0; --navy: #002855; color: #000; font-size: 16px; line-height: 1.55; }
-  #app-wrapper :is(p, li, span) { font-size: 16px; }
-  #app-wrapper, #app-wrapper * { box-sizing: border-box; }
-  #app-wrapper, #app-wrapper * { font-family: Arial, "Liberation Sans", sans-serif !important; }
-  #app-wrapper h1 { color: #fff; font-size: 36px; line-height: 1.1; font-weight: 700; }
-  #app-wrapper h2 { color: var(--navy); font-size: 24px; line-height: 1.2; font-weight: 700; }
-  #app-wrapper h3 { color: var(--navy); font-size: 20px; line-height: 1.25; font-weight: 700; }
-  #app-wrapper :is(p, li) :is(span, strong) { font-size: inherit; }
-  #app-wrapper main :is(p, li) { color: #000; }
-  #app-wrapper main :is(p, li) :is(em, span:not(.text-white)) { color: inherit; }
-  #app-wrapper strong { color: var(--blue); font-weight: 700; }
-  @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px; }
-    #app-wrapper h2 { font-size: 30px; }
-  }
-  @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px; }
-  }
-    #app-wrapper .ai-redirection-callout {
-    margin-top: 2rem;
-    padding: 1.5rem;
-    border-left: 4px solid var(--blue);
-    border-radius: .75rem;
-    background: #eff6ff;
-  }
-  #app-wrapper .ai-redirection-callout h3 { margin: 0 0 .75rem; }
-  #app-wrapper .ai-redirection-callout p { margin: 0; }
-  #app-wrapper .ai-redirection-callout p + p { margin-top: .75rem; }
-  #app-wrapper .redirect-practice { padding: 0 0 4rem; }
-  #app-wrapper .redirect-practice-title { margin: 0 0 1rem; text-align: center; }
-  #app-wrapper .redirect-practice .section-divider { width: 5rem; margin: 0 auto 1.5rem; }
-  #app-wrapper .redirect-practice-intro { margin: 0 0 1.5rem; text-align: center; }
-  #app-wrapper .redirect-practice-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  #app-wrapper .redirect-question {
-    min-width: 0;
-    padding: 1.25rem;
-    border: 1px solid #dbeafe;
-    border-left: 4px solid var(--blue);
-    border-radius: .85rem;
-    background: #f4f9ff;
-  }
-  #app-wrapper .redirect-question h3 { margin: 0 0 .9rem; }
-  #app-wrapper .redirect-options { display: grid; gap: .5rem; }
-  #app-wrapper .redirect-option {
-    display: block;
-    width: 100%;
-    min-height: 44px;
-    padding: .55rem .75rem;
-    border: 1px solid #b8c9da;
-    border-radius: .5rem;
-    color: #000;
-    background: #fff;
-    font-size: 16px;
-    line-height: 1.45;
-    text-align: left;
-  }
-  #app-wrapper .redirect-option:hover { border-color: var(--blue); }
-  #app-wrapper .redirect-option:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-  #app-wrapper .redirect-option[data-result="correct"] { border-color: #166534; background: #dcfce7; }
-  #app-wrapper .redirect-option[data-result="incorrect"] { border-color: #991b1b; background: #fee2e2; }
-  #app-wrapper .redirect-feedback { margin: 0; }
-  #app-wrapper .redirect-feedback:not(:empty) { margin-top: .75rem; padding: .65rem .75rem; border-radius: .5rem; }
-  #app-wrapper .redirect-feedback[data-result="correct"] { color: #166534; background: #dcfce7; }
-  #app-wrapper .redirect-feedback[data-result="incorrect"] { color: #991b1b; background: #fee2e2; }
-</style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
- </head>
- <body class="h-full">
-  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: #ffffff;">
-   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-    <div class="absolute inset-0 opacity-5">
-     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs>
-       <pattern id="hero-pattern" x="0" y="0" width="80" height="80" patternunits="userSpaceOnUse">
-        <circle cx="40" cy="40" r="1" fill="white" />
-       </pattern>
-      </defs> <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-     </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-20 text-center">
-     <div class="fade-in" style="animation-delay: 0.1s;">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(151, 225, 82, 0.2);"><span class="w-2 h-2 rounded-full animate-pulse" style="background: #97E152;"></span> <span class="font-medium" style="color: #97E152;">Week Two</span>
-      </div>
-     </div>
-     <h1 id="main-title" class="fade-in font-bold text-white mb-6" style="animation-delay: 0.2s;">Redirecting Questions</h1>
-     <p id="subtitle" class="fade-in max-w-3xl mx-auto" style="color: rgba(255,255,255,0.95); animation-delay: 0.3s;">Staying engaged while honoring role boundaries.</p>
-    </div>
-    <svg class="w-full" viewbox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display: block; margin-bottom: -1px;"><path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#ffffff" />
-    </svg>
-   </header>
-   <main class="max-w-6xl mx-auto px-6">
-    <section class="py-16 fade-in" style="animation-delay: 0.5s;">
-     <div class="text-center mb-12">
-      <h2 class="font-bold mb-4" style="color: #002855;">What Redirecting Is (and Is Not)</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="grid md:grid-cols-2 gap-8">
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #065f46;">
-       <h3 class="font-bold mb-4" style="color: #065f46;">Redirecting IS:</h3>
-       <ul class="space-y-3">
-        <li class="flex items-start gap-3"><span style="color: #065f46; font-weight: bold;">✓</span> <span>Remaining fully engaged with the student</span></li>
-        <li class="flex items-start gap-3"><span style="color: #065f46; font-weight: bold;">✓</span> <span>Helping them make sense of their confusion</span></li>
-        <li class="flex items-start gap-3"><span style="color: #065f46; font-weight: bold;">✓</span> <span>Coaching them on locating, interpreting, and using resources</span></li>
-        <li class="flex items-start gap-3"><span style="color: #065f46; font-weight: bold;">✓</span> <span>Supporting them in forming clear questions</span></li>
-       </ul>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #7f1d1d;">
-       <h3 class="font-bold mb-4" style="color: #7f1d1d;">Redirecting IS NOT:</h3>
-       <ul class="space-y-3">
-        <li class="flex items-start gap-3"><span style="color: #7f1d1d; font-weight: bold;">→</span> <span>Dismissing the question</span></li>
-        <li class="flex items-start gap-3"><span style="color: #7f1d1d; font-weight: bold;">→</span> <span>Avoiding the conversation</span></li>
-        <li class="flex items-start gap-3"><span style="color: #7f1d1d; font-weight: bold;">→</span> <span>Withdrawing support</span></li>
-        <li class="flex items-start gap-3"><span style="color: #7f1d1d; font-weight: bold;">→</span> <span>Treating the student as if they're in the wrong place</span></li>
-       </ul>
-      </div>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.6s;">
-     <div class="text-center mb-12">
-      <h2 class="font-bold mb-4" style="color: #002855;">Deep Dive: Each Step</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="space-y-8">
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #0070F0;">
-       <div class="flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0" style="background: #0070F0;">
-         1
-        </div>
-        <div>
-         <h3 class="font-bold mb-4" style="color: #002855;">Step 1: Redirect to the Group (Live Events)</h3>
-         <p class="mb-4">In live events, the first move is not to remove the question from the space, but to open it to shared thinking. This keeps the student supported and reduces isolation.</p>
-         <p><strong>The intern stays present, facilitating — not disappearing.</strong></p>
-        </div>
-       </div>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #46B1EF;">
-       <div class="flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0" style="background: #46B1EF;">
-         2
-        </div>
-        <div>
-         <h3 class="font-bold mb-4" style="color: #002855;">Step 2: Redirect to Course Materials and Resources</h3>
-         <p class="mb-4">If the answer lives in the course, the intern does not say, "That's in the material," and stop. Instead, you help the student locate the relevant section, identify what connects to their question, and decide how to re-engage more effectively.</p>
-         <p><strong>You are still actively working with the student — just not supplying the content directly.</strong></p>
-        </div>
-       </div>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #97E152;">
-       <div class="flex items-start gap-4">
-        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0" style="background: #97E152; color: #002855;">
-         3
-        </div>
-        <div>
-         <h3 class="font-bold mb-4" style="color: #002855;">Step 3: Redirect to the Course Instructor (With Support)</h3>
-         <p class="mb-4">When the question truly requires academic interpretation or confirmation, you help the student clarify their confusion, narrow the question, put it into clear language, and identify how they will reach out.</p>
-         <p><strong>The student leaves with a plan, not a brush-off.</strong></p>
-        </div>
-       </div>
-      </div>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.7s;">
-     <div class="text-center mb-12">
-      <h2 class="font-bold mb-4" style="color: #002855;">Redirecting Flow by Context</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="grid md:grid-cols-2 gap-8"><!-- Live Events -->
-      <div class="bg-white rounded-2xl p-6 shadow-md">
-       <h3 class="font-bold mb-4" style="color: #002855;">Live Events</h3>
-       <div class="space-y-2">
-        <div class="flex items-center gap-3 py-3 px-4 bg-blue-50 rounded-lg border-l-4" style="border-left-color: #0070F0;"><span class="font-bold" style="color: #002855;">1</span> <span class="font-semibold" style="color: #002855;">Redirect to the Group</span>
-        </div>
-        <div class="text-center">
-         ↓
-        </div>
-        <div class="flex items-center gap-3 py-3 px-4 bg-indigo-50 rounded-lg border-l-4" style="border-left-color: #46B1EF;"><span class="font-bold" style="color: #002855;">2</span> <span class="font-semibold" style="color: #002855;">Course Materials or Resources</span>
-        </div>
-        <div class="text-center">
-         ↓
-        </div>
-        <div class="flex items-center gap-3 py-3 px-4 bg-green-50 rounded-lg border-l-4" style="border-left-color: #065f46;"><span class="font-bold" style="color: #002855;">3</span> <span class="font-semibold" style="color: #002855;">Course Instructor</span>
-        </div>
-       </div>
-      </div><!-- Appointments -->
-      <div class="bg-white rounded-2xl p-6 shadow-md">
-       <h3 class="font-bold mb-4" style="color: #002855;">Appointments</h3>
-       <div class="space-y-2">
-        <div class="flex items-center gap-3 py-3 px-4 bg-indigo-50 rounded-lg border-l-4" style="border-left-color: #46B1EF;"><span class="font-bold" style="color: #002855;">1</span> <span class="font-semibold" style="color: #002855;">Course Materials or Resources</span>
-        </div>
-        <div class="text-center">
-         ↓
-        </div>
-        <div class="flex items-center gap-3 py-3 px-4 bg-green-50 rounded-lg border-l-4" style="border-left-color: #065f46;"><span class="font-bold" style="color: #002855;">2</span> <span class="font-semibold" style="color: #002855;">Course Instructor</span>
-        </div>
-       </div>
-      </div>
-     </div>
-     <aside class="ai-redirection-callout" aria-labelledby="ai-related-questions">
-      <h3 id="ai-related-questions">Redirecting AI-Related Questions</h3>
-      <p><strong>Follow the redirection process when a student brings up an AI-related question in an appointment or live event.</strong> This applies to questions about using AI tools as well as questions about course content generated by AI.</p>
-      <p>Acknowledge the student’s question and connect them with the appropriate support. If they need help using AI tools, refer them to an <strong>AI Specialist</strong>.</p>
-     </aside>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.8s;">
-     <div class="text-center mb-12">
-      <h2 class="font-bold mb-4" style="color: #002855;">The Core Principle</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="max-w-3xl mx-auto bg-gradient-to-r from-indigo-50 to-blue-50 rounded-2xl p-8 border border-indigo-200">
-      <p class="text-center mb-4"><strong>Peer interns do not answer content questions.</strong></p>
-      <p class="text-center mb-6"><strong>Peer interns also do not abandon content questions.</strong></p>
-      <p class="text-center">They stay engaged by validating the confusion, supporting the thinking process, guiding effective resource use, and using coaching questions. <strong>Redirecting is active, not passive.</strong></p>
-     </div>
-    </section>
-    <section id="redirect-practice" class="redirect-practice" aria-labelledby="redirect-practice-heading">
-     <h2 id="redirect-practice-heading" class="redirect-practice-title">Practice: Redirecting Questions</h2>
-     <div class="section-divider"></div>
-     <p class="redirect-practice-intro">Choose the best response for each question to see feedback.</p>
-     <div class="redirect-practice-grid">
-      <article class="redirect-question" aria-labelledby="redirect-question-1" data-explanation="Start with the group. Invite peers to share how they approached the question and stay present to facilitate." data-hint="Think about who is already in the live event and can contribute to shared thinking.">
-       <h3 id="redirect-question-1">1. In a live event, a student asks a course-content question. Where do you redirect first?</h3>
-       <div class="redirect-options" role="group" aria-labelledby="redirect-question-1">
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">The Course Instructor</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="true">The group</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">The course materials</button>
-       </div>
-       <p class="redirect-feedback" role="status" aria-atomic="true"></p>
-      </article>
-      <article class="redirect-question" aria-labelledby="redirect-question-2" data-explanation="Start with course materials or resources. Help the student locate the relevant section and connect it to their question." data-hint="The answer is covered in the course. Think about how you can help the student find it during the appointment.">
-       <h3 id="redirect-question-2">2. In a one-on-one appointment, a student asks about a concept covered in the assigned reading. Where do you redirect first?</h3>
-       <div class="redirect-options" role="group" aria-labelledby="redirect-question-2">
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="true">The course materials or relevant resources</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">The Course Instructor</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">Another student</button>
-       </div>
-       <p class="redirect-feedback" role="status" aria-atomic="true"></p>
-      </article>
-      <article class="redirect-question" aria-labelledby="redirect-question-3" data-explanation="Move from the group to the course materials. Guide the student toward the section that addresses their question." data-hint="The group step is complete, and a relevant course resource is available.">
-       <h3 id="redirect-question-3">3. The group has shared its thinking, but the student still has questions. You know the course covers the topic. What do you do next?</h3>
-       <div class="redirect-options" role="group" aria-labelledby="redirect-question-3">
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">Explain the concept yourself</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">Ask the student to contact the Course Instructor immediately</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="true">Help the student find and use the relevant course resource</button>
-       </div>
-       <p class="redirect-feedback" role="status" aria-atomic="true"></p>
-      </article>
-      <article class="redirect-question" aria-labelledby="redirect-question-4" data-explanation="Help the student narrow the question and plan how to contact the Course Instructor for clarification." data-hint="The student has already checked the materials and needs someone who can clarify the assessment requirement.">
-       <h3 id="redirect-question-4">4. A student has reviewed the task instructions and still needs clarification about what the assessment requires. How do you support them?</h3>
-       <div class="redirect-options" role="group" aria-labelledby="redirect-question-4">
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">Interpret the requirement and tell them what to submit</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="true">Help them draft a specific question for the Course Instructor</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">Tell them to reread the same instructions on their own</button>
-       </div>
-       <p class="redirect-feedback" role="status" aria-atomic="true"></p>
-      </article>
-      <article class="redirect-question" aria-labelledby="redirect-question-5" data-explanation="Follow the redirection process for AI-related questions. An AI Specialist can help the student use the tool." data-hint="Think about who can help the student use AI tools.">
-       <h3 id="redirect-question-5">5. During an appointment, a student asks you to show them how to write a prompt for an AI tool. What do you do?</h3>
-       <div class="redirect-options" role="group" aria-labelledby="redirect-question-5">
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="true">Acknowledge the request and refer them to an AI Specialist</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">Demonstrate how to write one sample prompt</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">Send them a prompt you wrote after the session</button>
-       </div>
-       <p class="redirect-feedback" role="status" aria-atomic="true"></p>
-      </article>
-      <article class="redirect-question" aria-labelledby="redirect-question-6" data-explanation="You stay engaged while the student makes the connection and identifies where they still need support." data-hint="Look for a response that stays with the student and invites them to do the thinking.">
-       <h3 id="redirect-question-6">6. You’ve opened the relevant course reading with the student. Which response keeps them thinking?</h3>
-       <div class="redirect-options" role="group" aria-labelledby="redirect-question-6">
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">“Here’s the answer. Write this down.”</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="false">“It’s in the reading. Let me know when you figure it out.”</button>
-        <button class="redirect-option" type="button" aria-pressed="false" data-correct="true">“Which part of this section connects to your question? What’s still unclear?”</button>
-       </div>
-       <p class="redirect-feedback" role="status" aria-atomic="true"></p>
-      </article>
-     </div>
-    </section>
-   </main>
-  </div>
-  <script>
-    const defaultConfig = {
-      main_title: "Redirecting Questions",
-      subtitle: "Staying engaged while honoring role boundaries",
-      primary_color: "#002855",
-      accent_color: "#0070F0",
-      highlight_color: "#97E152",
-      text_color: "#000000"
-    };
+.pair{margin:20px 0 0}
+.pair article{background:white;border-left-color:#97e152}
+.pair article+article{border-left-color:#46b1ef}
+.pair ul{list-style:'✓  '}
+.pair article+article ul{list-style:'→  '}
+.pair li{margin-top:5px}
+.flow{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center;margin-top:18px}
+.flow h3{margin:0}
+.flow ol{display:flex;align-items:center;padding:0;list-style:none;gap:10px}
+.flow li{margin:0;flex:1;text-align:center;background:white;border-radius:10px;padding:12px 4px;font-weight:bold;color:#002855;box-shadow:0 3px 8px #0028550e;position:relative}
+.flow li+li{margin-left:24px}
+.flow li+li:before{content:'→';position:absolute;left:-34px;top:50%;transform:translateY(-50%);font-size:22px;color:#0070F0}
+.flow:last-child ol{margin-left:calc((100% + 44px)/3)}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;margin-top:25px}
+.num{height:44px;border-radius:50%;display:grid;place-items:center;background:#002855;color:white;font-size:20px;font-weight:bold}
+.step:nth-of-type(2) .num{background:#46B1EF;color:#001731}
+.step:nth-of-type(3) .num{background:#97E152;color:#001731}
+.step h3{margin:7px 0}
+blockquote{margin:13px 0 0;padding-left:15px;border-left:4px solid #97e152;color:#002855}
 
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          const titleEl = document.getElementById('main-title');
-          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
+.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.examples article{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:14px;padding:20px;border:1px solid #dae6ee;border-radius:16px;box-shadow:0 5px 18px #00285510}
+.examples h3{display:flex;align-items:center;gap:10px;font-size:18px;margin:0}
+.examples svg{width:46px;flex:none}
+.examples p{margin:0;line-height:1.5}
+.examples .response{border-top:1px solid #d4e4ec;padding-top:14px}
+.response strong{display:block;color:#002855;margin-bottom:6px}
 
-          const subtitleEl = document.getElementById('subtitle');
-          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.primary_color || defaultConfig.primary_color,
-              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
-            },
-            {
-              get: () => config.highlight_color || defaultConfig.highlight_color,
-              set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
-            }
-          ],
-          borderables: []
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["subtitle", config.subtitle || defaultConfig.subtitle]
-        ])
-      });
-    }
-  </script>
- <script>
-  {
-    const practice = document.getElementById('redirect-practice');
-    practice.addEventListener('click', event => {
-      const choice = event.target.closest('.redirect-option');
-      if (!choice || !practice.contains(choice)) return;
+@media(max-width:900px){.examples{grid-template-columns:1fr}.examples article{display:block}.examples p{margin-top:12px}}
+.practice{margin-top:20px;border:1px solid #d2e2ed;box-shadow:0 5px 18px #00285512;border-radius:16px;overflow:hidden}
+.scene{background:linear-gradient(115deg,#001731,#002855);padding:22px 4%;color:white}
+#context{color:#97e152;font-weight:bold;letter-spacing:1px;font-size:14px}
+#student{font-size:21px;margin-top:8px;line-height:1.4}
+.answers{padding:22px 4%}
+button{font:inherit;cursor:pointer;color:#002855}
+button:focus-visible{outline:3px solid #46b1ef;outline-offset:3px}
+#options button{display:flex;gap:13px;align-items:center;text-align:left;padding:12px 0;border:0;border-bottom:1px solid #dae5ec;background:white;width:100%}
+#options button:before{content:attr(data-letter);flex:none;border:1px solid #0070f0;width:32px;line-height:32px;text-align:center;font-weight:bold;border-radius:50%}
+#options button:hover:before,#options button[aria-pressed=true]:before{color:white;background:#0070f0}
+#options button.good:before{content:'✓';color:#001731;background:#97e152;border-color:#97e152}
+#feedback:not(:empty){margin-top:18px;border-left:4px solid #46b1ef;padding-left:14px}
+#feedback strong{display:block;color:#002855}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav button{font-weight:bold;background:white;border:0;padding:10px 12px;margin-top:18px}
+#next{margin-left:auto;border-radius:32px;background:#97e152;padding:10px 22px}
+#next:hover{background:#0070f0;color:white}
+#back:hover{text-decoration:underline}
+@media(max-width:760px){.pair,.flow{grid-template-columns:1fr}.flow ol{flex-direction:column;align-items:stretch}.flow:last-child ol{margin:0}.flow li+li{margin:18px 0 0}.flow li+li:before{content:'↓';left:50%;top:-14px;transform:translate(-50%,-50%)}.step{grid-template-columns:34px 1fr;gap:10px}.num{height:34px}.step h3{margin-top:3px}}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Redirecting Questions</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 2 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 7m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
 
-      const question = choice.closest('.redirect-question');
-      for (const option of question.querySelectorAll('.redirect-option')) {
-        option.setAttribute('aria-pressed', 'false');
-        delete option.dataset.result;
-      }
 
-      const correct = choice.dataset.correct === 'true';
-      const result = correct ? 'correct' : 'incorrect';
-      choice.setAttribute('aria-pressed', 'true');
-      choice.dataset.result = result;
 
-      const feedback = question.querySelector('.redirect-feedback');
-      feedback.dataset.result = result;
-      const prefix = correct ? 'Correct. ' : 'Try another option. ';
-      feedback.textContent = prefix + (correct ? question.dataset.explanation : question.dataset.hint);
-    });
-  }
-</script>
-</body>
-</html>
+
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Develop foundational coaching skills to listen actively, ask powerful questions, and guide students toward independent thinking and problem-solving.</li></ul></section>
+
+<section><h2>What Is Redirecting?</h2>
+<p>Imagine a student asks, “Can you tell me if I picked the right answer?” You know you can’t confirm the answer. What can you still help them do?</p>
+<p><strong>Redirecting means staying with the student while shifting the conversation toward how they can find the support they need.</strong> Start by acknowledging what feels confusing. Then help them identify a resource, a strategy, or a question they can take to their instructor.</p>
+<div class="pair"><article><h3>Redirecting Is</h3><ul><li>Staying engaged with the student</li><li>Helping them put their confusion into words</li><li>Coaching them on how to find, interpret, and use resources</li><li>Helping them form a clear question</li></ul></article>
+<article><h3>Redirecting Is Not</h3><ul><li>Dismissing the question</li><li>Avoiding the conversation</li><li>Withdrawing support</li><li>Making the student feel they came to the wrong place</li></ul></article></div></section>
+<section class="band"><h2>Where Do You Start?</h2>
+<p>For course content questions, start with the first option in your setting. Move to the next step if the student still needs support.</p>
+<div class="flow"><h3>Live events</h3><ol><li>Group</li><li>Course resources</li><li>Course instructor</li></ol></div>
+<div class="flow"><h3>Appointments</h3><ol><li>Course resources</li><li>Course instructor</li></ol></div></section>
+<section><h2>Redirecting Step by Step</h2>
+<div class="step"><div class="num">1</div><div><h3>Invite the Group In</h3>
+<p><strong>In live events only,</strong> invite students to share how they approach a challenge. Keep facilitating as they respond. If someone offers a strategy, ask the original student how they might use it. Avoid asking the group to supply an answer.</p>
+<blockquote>“It sounds like those terms are easy to mix up. What strategies have others used to keep similar terms straight?”</blockquote></div></div>
+<div class="step"><div class="num">2</div><div><h3>Explore Course Materials and Resources</h3>
+<p>Find out where the student has already looked. Help them locate a relevant section and identify what connects to their question. If they’ve already read it twice, give them a reason to look again.</p>
+<blockquote>“You mentioned that the examples made sense on their own. What do you notice when you put them side by side?”</blockquote></div></div>
+<div class="step"><div class="num">3</div><div><h3>Connect With the Course Instructor</h3>
+<p>When a student needs academic interpretation or confirmation, help them pinpoint what remains unclear. Give them a chance to practice putting it into words, then ask how they’ll contact their instructor.</p>
+<blockquote>“You’ve narrowed it down to one part of the directions. How would you describe that part to your instructor?”</blockquote></div></div>
+<aside><strong>Help the student leave with a plan.</strong> A student who started with “I don’t understand the task” might leave ready to write, “I reviewed the rubric and the task directions. I’m still unsure whether the comparison in part B should cover both examples. Could you clarify that requirement?”</aside></section>
+<section><h2>Redirecting AI-Related Questions</h2>
+<p>Acknowledge the question and listen for what the student needs. Peer Navigators do not discuss, recommend, demonstrate, or use AI tools with students during coaching sessions.</p>
+<aside><strong>Start with the student’s learning goal.</strong> If they still need help using an AI tool, connect them with a <strong>Peer Navigator who specializes in AI</strong>. Students can find these peers in the <strong>General Support</strong> area of the Peer Navigator section in the <strong>Academic Coaching Center</strong>.</aside>
+<p style="margin-top:20px"><strong>If an AI response raised a course question,</strong> ask the student to describe the confusion in their own words. Follow the redirection steps above using WGU course resources. Leave the AI output out of the session.</p>
+<div class="examples"><article><h3><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#97E152"/><g stroke="#001731" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M9 13h26v17H21l-8 7v-7H9Z"/><path d="M16 20h12m-12 5h7"/></g></svg>Appointment</h3><p>“Can you show me how to get AI to help me start my task?”</p><p class="response"><strong>You could say</strong>“I can show you some resources regarding WGU’s AI policies. Which part of your task feels hardest to start?”</p></article>
+<article><h3><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#46B1EF"/><g stroke="#001731" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"><circle cx="22" cy="15" r="5"/><circle cx="10" cy="21" r="3"/><circle cx="34" cy="21" r="3"/><path d="M13 34v-3a9 9 0 0 1 18 0v3H13Zm0-7Q4 26 4 34h8m19-7q9-1 9 7h-8"/></g></svg>Live event</h3><p><em>As the group fills in a comparison chart, a student says,</em> “I usually have AI quiz me on these two terms, but I still mix them up.”</p><p class="response"><strong>You could say</strong>“They can be easy to mix up. Looking at your chart, what stands out when you see the two terms side by side?”</p></article>
+<article><h3><svg aria-hidden="true" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#002855"/><g stroke="white" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M22 15Q15 10 7 13v21q8-3 15 2 7-5 15-2V13q-8-3-15 2v21M12 19l5 1m-5 5 5 1m10-6 5-1m-5 7 5-1"/></g></svg>Appointment</h3><p>“AI gave me a different explanation. Can I show you so you can tell me which one is right?”</p><p class="response"><strong>You could say</strong>“I can see how that would be confusing. Let’s set the AI response aside. What part of the course explanation are you unsure about?”</p></article>
+</div></section>
+<section class="band"><h2>Practice Redirecting</h2>
+<p>Choose what you would say next. Read the feedback and try another response to compare approaches. The first two scenarios follow the same student from a live event to a follow-up appointment.</p>
+<div class="practice"><div class="scene" tabindex="-1" id="scene"><div id="context"></div><p id="student"></p></div>
+<div class="answers"><h3 id="ask">How would you respond?</h3><div id="options"></div><div role="status" id="feedback"></div><nav aria-label="Practice scenarios"><button id="back">← Back</button><button id="next" hidden>Continue →</button></nav></div></div></section>
+<section><h2>The Core Principle</h2><p><strong>Peer Navigators do not answer course content questions. They also stay engaged when those questions come up.</strong> You can acknowledge confusion, explore how the student is thinking, and help them take a concrete next step. Focus on what you <em>can</em> do before sending the student elsewhere.</p></section>
+<section><h2>Reflection Questions</h2><ul><li>Think of a time someone referred you to another person for help. What made you feel supported or left on your own?</li><li>When you know the answer to a student’s question, what might make it hard to pause and let them work through it?</li></ul></section></main>
+<script>const cases=[
+['Live event','I keep mixing up IEPs and 504 plans. Can you tell me the difference?',1,
+['“Who can explain the difference to the group?”','This invites the group to give a content answer. Ask how they keep similar ideas straight.'],
+['“Those can be easy to mix up. What helps everyone here compare two similar concepts?”','You acknowledged the confusion and invited strategies. A student suggests a comparison chart. Ask the original student what they might put in the first column.'],
+['“Let’s skip this one and save it for your instructor.”','The group can still help the student find a strategy. Give them that opportunity first.']],
+['Follow-up appointment','I made the chart we talked about, but I still don’t know if I put the details in the right columns.',2,
+['“Show me your chart and I’ll check each row.”','Checking the chart for accuracy would put you in the role of evaluating course content.'],
+['“You’ve already tried the chart. You’ll have to ask your instructor.”','The student still has a resource to explore. Help them use it to check their own work.'],
+['“You’ve got a starting point. Where in the course could you check the row you’re least sure about?”','You’re helping the student use the course to review their chart. If they still need confirmation, help them prepare a specific question for their instructor.']],
+['Appointment','I’ve compared the task directions with the rubric. I still can’t tell whether I need to include both examples.',0,
+['“What would you like your instructor to clarify about those examples?”','The student has reviewed both resources and needs academic interpretation. Help them put their question into words and decide how to send it.'],
+['“I included both when I took the course. That should cover it.”','Your experience may differ from the current requirements. The instructor can clarify what the task requires.'],
+['“Read the rubric again and see if that helps.”','The student already checked the rubric. Another reading without a new purpose leaves them in the same place.']],
+['Live event • Organizing notes','I usually have AI summarize the chapter for me. I’m having a hard time deciding what to put in this outline.',1,
+['“What do you usually ask AI to include in the summary?”','That draws the group into a discussion about AI. Listen for the part of the activity the student finds difficult.'],
+['“Let’s look at the first heading in your outline. How are you deciding which details belong under it?”','You picked up on the student’s difficulty choosing details and brought them back to the outline the group is working on. A passing mention of AI doesn’t require a referral.'],
+['“I can connect you with a peer who specializes in AI after the event.”','The student is asking for help with the outline. Explore how they’re choosing details while the group practices the strategy.']],
+['Appointment • Course content','I asked AI to explain this concept. Can I paste its response here so you can check it?',2,
+['“Sure, let’s compare the response with your textbook.”','Reviewing AI output together is outside your role. Ask the student to describe their confusion in their own words.'],
+['“You mentioned AI, so a peer who specializes in AI will need to take this one.”','The student is asking about course content. You can help them locate a course resource and prepare a question for their instructor.'],
+['“Let’s leave the AI response out of the chat. What part of the course reading would you like to make sense of?”','You kept the AI output out of the conversation and invited the student to identify their learning need. Next, help them locate the relevant section.']]
+];
+const el=id=>document.getElementById(id),choices=[];
+let i=0;
+function show(focus=true){
+ const c=cases[i],done=!c;
+ el('options').replaceChildren();el('feedback').replaceChildren();
+ el('back').hidden=i===0;el('next').hidden=!done;
+ el('next').textContent=done?'Practice again':i===4?'Finish practice':'Continue →';
+ el('context').textContent=done?'PRACTICE COMPLETE':(i+1)+' OF 5 / '+c[0].toUpperCase();
+ el('student').textContent=done?'You worked through all five scenarios.':'“'+c[1]+'”';
+ el('ask').textContent=done?'Before you wrap up':'How would you respond?';
+ if(done)el('feedback').textContent='Think about the last two students. One mentioned AI in passing. The other asked you to review AI output. How did that change what you needed to say?';
+ else {
+ c.slice(3).forEach(([reply,why],j)=>{
+ const b=document.createElement('button'); b.dataset.letter='ABC'[j];b.textContent=reply;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{
+ choices[i]=j;
+ for(const item of el('options').children){item.setAttribute('aria-pressed',String(item===b));item.className=''}
+ const ok=j===c[2];b.className=ok?'good':'';
+ const h=document.createElement('strong');h.textContent=ok?'Why this works':'Try another response';
+ el('feedback').replaceChildren(h,why);el('next').hidden=!ok;
+ };
+ el('options').append(b);
+ });
+ if(choices[i]!==undefined)el('options').children[choices[i]].click();
+ }
+ if(focus)el('scene').focus();
+}
+el('next').onclick=()=>{if(i===5){i=0;choices.length=0}else i++;show()};
+el('back').onclick=()=>{if(i>0){i--;show()}};
+show(false);
+</script></body></html>
