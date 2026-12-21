@@ -1,516 +1,155 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Staged Questioning &amp; Wait Time</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
-    * { 
-      font-family: Arial, sans-serif;
-    }
-    
-    h1, h2, h3, h4, h5, h6 {
-      font-family: Arial, sans-serif;
-    }
-    
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    @keyframes pulse-ring {
-      0% {
-        box-shadow: 0 0 0 0 rgba(0, 112, 240, 0.7);
-      }
-      70% {
-        box-shadow: 0 0 0 40px rgba(0, 112, 240, 0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(0, 112, 240, 0);
-      }
-    }
-    
-    .timer-circle {
-      width: 300px;
-      height: 300px;
-      animation: pulse-ring 2s infinite;
-    }
-    
-    .section-divider {
-      height: 3px;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
-  #app-wrapper { --blue: #0070F0; --navy: #002855; color: #000; font-size: 16px; line-height: 1.55; }
-  #app-wrapper :is(p, li, span) { font-size: 16px; }
-  #app-wrapper, #app-wrapper * { box-sizing: border-box; }
-  #app-wrapper, #app-wrapper * { font-family: Arial, "Liberation Sans", sans-serif !important; }
-  #app-wrapper h1 { color: #fff; font-size: 36px; line-height: 1.1; font-weight: 700; }
-  #app-wrapper h2 { color: var(--navy); font-size: 24px; line-height: 1.2; font-weight: 700; }
-  #app-wrapper h3 { color: var(--navy); font-size: 20px; line-height: 1.25; font-weight: 700; }
-  #app-wrapper :is(p, li) :is(span, strong) { font-size: inherit; }
-  #app-wrapper main :is(p, li) { color: #000; }
-  #app-wrapper main :is(p, li) :is(em, span:not(.text-white)) { color: inherit; }
-  #app-wrapper strong { color: var(--blue); font-weight: 700; }
-  @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px; }
-    #app-wrapper h2 { font-size: 30px; }
-  }
-  @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px; }
-  }
-  #app-wrapper button { font-size: 16px; }
-  #app-wrapper main button:not(.text-white) { color: #000; }
-  #app-wrapper main :is(h3, p).text-white,
-  #app-wrapper main p.text-white strong { color: #fff; }
-  #app-wrapper h4 { color: var(--navy); font-size: 16px; line-height: 1.35; font-weight: 700; }
-    @media (max-width: 639px) {
-    #app-wrapper .timer-circle { width: min(300px, 52vw); height: auto; aspect-ratio: 1; }
-    #app-wrapper button[onclick^="startTimer"], #app-wrapper button[data-stage] { min-width: min(200px, 100%); }
-    #app-wrapper .wait-time-practice { padding: 1.5rem; }
-  }
-</style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
- </head>
- <body class="h-full">
-  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: #ffffff;">
-   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-    <div class="absolute inset-0 opacity-5">
-     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-       <pattern id="hero-pattern" x="0" y="0" width="80" height="80" patternunits="userSpaceOnUse">
-        <circle cx="40" cy="40" r="1" fill="white" />
-       </pattern>
-      </defs> <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-     </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-20 text-center">
-     <div class="fade-in" style="animation-delay: 0.1s;">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(151, 225, 82, 0.2);">
-       <span class="w-2 h-2 rounded-full animate-pulse" style="background: #97E152;"></span> <span class="font-medium" style="color: #97E152;">Week Two</span>
-      </div>
-     </div>
-     <h1 id="main-title" class="fade-in font-bold text-white mb-6" style="animation-delay: 0.2s;">Staged Questioning &amp; Wait Time</h1>
-     <p id="subtitle" class="fade-in max-w-3xl mx-auto" style="color: rgba(255,255,255,0.95); animation-delay: 0.3s;">Two powerful skills that keep thinking with the student.</p>
-    </div>
-    <svg class="w-full" viewbox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display: block; margin-bottom: -1px;">
-     <path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#ffffff" />
-    </svg>
-   </header>
-   <main class="max-w-6xl mx-auto px-6">
-    <section class="py-16 fade-in" style="animation-delay: 0.5s;">
-     <div class="text-center mb-12">
-      <h2 class="font-bold mb-4" style="color: #002855;">What Is Wait Time?</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-      <p class="max-w-3xl mx-auto">Wait time is the intentional pause you give after asking a question. Instead of rushing to rephrase, explain, or rescue, you allow <strong>silence so the student can think.</strong></p>
-     </div>
-     <div class="grid md:grid-cols-2 gap-8 mb-8">
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #7f1d1d;">
-       <h3 class="font-bold mb-4" style="color: #7f1d1d;">For the Intern — What Silence Triggers</h3>
-       <ul class="space-y-3">
-        <li class="flex items-start gap-3"><span style="color: #7f1d1d; font-weight: bold;">→</span> <span>"They didn't understand me."</span></li>
-        <li class="flex items-start gap-3"><span style="color: #7f1d1d; font-weight: bold;">→</span> <span>"I should say that another way."</span></li>
-        <li class="flex items-start gap-3"><span style="color: #7f1d1d; font-weight: bold;">→</span> <span>"They're stuck — I need to help."</span></li>
-        <li class="flex items-start gap-3"><span style="color: #7f1d1d; font-weight: bold;">→</span> <span>"This is awkward."</span></li>
-       </ul>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #065f46;">
-       <h3 class="font-bold mb-4" style="color: #065f46;">For the Student — What Silence Enables</h3>
-       <ul class="space-y-3">
-        <li class="flex items-start gap-3"><span style="color: #065f46; font-weight: bold;">✓</span> <span>Processing the question</span></li>
-        <li class="flex items-start gap-3"><span style="color: #065f46; font-weight: bold;">✓</span> <span>Searching their memory</span></li>
-        <li class="flex items-start gap-3"><span style="color: #065f46; font-weight: bold;">✓</span> <span>Organizing their thoughts</span></li>
-        <li class="flex items-start gap-3"><span style="color: #065f46; font-weight: bold;">✓</span> <span>Building the confidence to answer</span></li>
-        <li class="flex items-start gap-3"><span style="color: #065f46; font-weight: bold;">✓</span> <span>Actively trying to reason it out</span></li>
-       </ul>
-      </div>
-     </div>
-     <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 border border-blue-200">
-      <p class="text-center"><strong>What feels like "dead air" to you is often active mental work for them.</strong></p>
-     </div>
-    </section>
-    <section class="py-16">
-     <div class="text-center mb-12 fade-in">
-      <h2 class="font-bold mb-4" style="color: #002855;">What Is Staged Questioning?</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-      <p class="max-w-3xl mx-auto">Staged questioning means you support the student's thinking in layers instead of jumping straight to the answer. <strong>The student remains the one doing the work at every stage.</strong></p>
-     </div>
-     <div class="space-y-6 fade-in" style="animation-delay: 0.2s;">
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4 fade-in" style="border-left-color: #0070F0; animation-delay: 0.3s;">
-       <div class="flex items-start gap-4 mb-4">
-        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0" style="background: #0070F0;">
-         1
-        </div>
-        <div>
-         <h3 class="font-bold" style="color: #002855;">Stage 1 – Ask and Wait (15–20 seconds)</h3>
-         <p class="mt-2">Ask the question clearly and give real thinking time. This is where most thinking happens, and most coaches jump in too quickly.</p>
-        </div>
-       </div>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4 fade-in" style="border-left-color: #46B1EF; animation-delay: 0.4s;">
-       <div class="flex items-start gap-4 mb-4">
-        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0" style="background: #46B1EF;">
-         2
-        </div>
-        <div>
-         <h3 class="font-bold" style="color: #002855;">Stage 2 – Rephrase or Invert and Wait (10 seconds)</h3>
-         <p class="mt-2">If there is no response, restate the question in a different way or ask the opposite angle. You're helping them access the thinking from a new entry point, not doing it for them.</p>
-        </div>
-       </div>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4 fade-in" style="border-left-color: #97E152; animation-delay: 0.5s;">
-       <div class="flex items-start gap-4 mb-4">
-        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0" style="background: #97E152; color: #002855;">
-         3
-        </div>
-        <div>
-         <h3 class="font-bold" style="color: #002855;">Stage 3 – Narrow or Hint and Wait (5 seconds)</h3>
-         <p class="mt-2">Only then do you gently narrow the focus or offer a small cue — still without giving the answer. You're narrowing the search space, not solving it.</p>
-        </div>
-       </div>
-      </div>
-     </div>
-     <div class="bg-white rounded-3xl wait-time-practice shadow-xl p-12 mt-12 fade-in">
-      <h3 class="font-bold mb-8 text-center" style="color: #002855;">Practice: Try the Stages with Real Questions</h3>
-      <div class="flex flex-col items-center gap-8">
-       <div class="flex flex-col items-center">
-        <div class="timer-circle bg-gradient-to-br from-blue-50 to-indigo-50 rounded-full flex flex-col items-center justify-center p-6 mx-auto" id="timer-display" style="border: 4px solid #0070F0;">
-         <div class="text-center flex flex-col h-full justify-center">
-          <div class="text-5xl font-bold" id="timer-seconds" style="color: #002855;">
-           —
-          </div>
-         </div>
-        </div>
-        <div class="mt-6 flex flex-wrap justify-center gap-3 w-full max-w-2xl">
-         <button onclick="startTimer(1, 15)" class="px-4 py-3 rounded-lg font-bold text-white transition-all transform hover:scale-105 active:scale-95 flex-1 min-w-[200px]" style="background: #0070F0;">
-          <div class="">
-           Stage 1: Ask &amp; Wait (15s)
-          </div></button> <button onclick="startTimer(2, 10)" class="px-4 py-3 rounded-lg font-bold text-white transition-all transform hover:scale-105 active:scale-95 flex-1 min-w-[200px]" style="background: #46B1EF;">
-          <div class="">
-           Stage 2: Rephrase &amp; Wait (10s)
-          </div></button> <button onclick="startTimer(3, 5)" class="px-4 py-3 rounded-lg font-bold transition-all transform hover:scale-105 active:scale-95 flex-1 min-w-[200px]" style="background: #97E152; color: #002855;">
-          <div class="">
-           Stage 3: Narrow &amp; Wait (5s)
-          </div></button> <button onclick="resetTimer()" class="px-4 py-3 rounded-lg border-2 border-gray-300 font-semibold transition-all hover:bg-gray-100 flex-1 min-w-[120px]">Reset</button>
-        </div>
-       </div>
-       <div class="flex flex-col gap-4 w-full max-w-2xl mx-auto">
-        <div id="stage-1-question" class="bg-blue-50 rounded-lg p-6 border-l-4 fade-in hidden" style="border-left-color: #0070F0;">
-         <p class="font-semibold" style="color: #0070F0;">Stage 1 – Ask &amp; Wait (15–20s)</p>
-         <p class="mt-3 italic">What do you think will happen to the result if you change that variable?</p>
-        </div>
-        <div id="stage-2-question" class="bg-indigo-50 rounded-lg p-6 border-l-4 fade-in hidden" style="border-left-color: #46B1EF;">
-         <p class="font-semibold" style="color: #46B1EF;">Stage 2 – Rephrase &amp; Wait (10s)</p>
-         <p class="mt-3 italic">If that variable got smaller, how would it affect your answer?</p>
-        </div>
-        <div id="stage-3-question" class="bg-green-50 rounded-lg p-6 border-l-4 fade-in hidden" style="border-left-color: #97E152;">
-         <p class="font-semibold" style="color: #065f46;">Stage 3 – Narrow &amp; Wait (5s)</p>
-         <p class="mt-3 italic">Does a bigger number make it go up or down?</p>
-        </div>
-       </div>
-      </div>
-      <p class="text-center italic mt-6">The intern is guiding without giving the answer away.</p>
-     </div>
-    </section>
-    <section class="py-16">
-     <div class="text-center mb-12 fade-in">
-      <h2 class="font-bold mb-4" style="color: #002855;">Real Examples: Three Stages in Action</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="bg-white rounded-2xl p-8 shadow-md fade-in" style="animation-delay: 0.1s;">
-      <div id="example-container" class="mb-6">
-       <h3 class="font-bold mb-6" style="color: #002855;">Example 1: Python (Programming)</h3>
-       <div class="space-y-4">
-        <div class="bg-blue-50 rounded-lg p-4 border-l-4" style="border-left-color: #0070F0;">
-         <p class="font-semibold" style="color: #0070F0;">Stage 1 – Initial Question (15–20s)</p>
-         <p class="mt-2 italic">"How did you decide where to place that for loop in your code?"</p>
-        </div>
-        <div class="bg-indigo-50 rounded-lg p-4 border-l-4" style="border-left-color: #46B1EF;">
-         <p class="font-semibold" style="color: #46B1EF;">Stage 2 – Rephrase / Invert (10s)</p>
-         <p class="mt-2 italic">"What do you think would happen if the loop were outside that block instead?"</p>
-        </div>
-        <div class="bg-green-50 rounded-lg p-4 border-l-4" style="border-left-color: #97E152;">
-         <p class="font-semibold" style="color: #065f46;">Stage 3 – Narrow / Hint (5s)</p>
-         <p class="mt-2 italic">"Look at which lines are supposed to repeat — which part of the code controls that repetition?"</p>
-        </div>
-       </div>
-       <p class="mt-6 italic border-t pt-4">The intern is not explaining syntax — they are guiding the student to examine their own logic and structure.</p>
-      </div>
-      <div class="flex justify-center"><button onclick="toggleExample()" class="px-6 py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90" style="background: #0070F0;"> See Another Example → </button>
-      </div>
-     </div>
-    </section>
-    <section class="py-16">
-     <div class="text-center mb-12 fade-in">
-      <h2 class="font-bold mb-4" style="color: #002855;">Why These Skills Matter</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="grid md:grid-cols-2 gap-6 fade-in">
-      <div class="bg-white rounded-xl p-6 shadow-md">
-       <div class="flex items-start gap-3 mb-2">
-        <span style="color: #0070F0; font-size: 24px;">✓</span>
-        <h4 class="font-bold" style="color: #002855;">Keep ownership of thinking with the student</h4>
-       </div>
-       <p class="">When you don't jump in, students own their thinking process.</p>
-      </div>
-      <div class="bg-white rounded-xl p-6 shadow-md">
-       <div class="flex items-start gap-3 mb-2">
-        <span style="color: #0070F0; font-size: 24px;">✓</span>
-        <h4 class="font-bold" style="color: #002855;">Prevent over-explaining and "teaching mode"</h4>
-       </div>
-       <p class="">You stay in coaching, where students do the cognitive work.</p>
-      </div>
-      <div class="bg-white rounded-xl p-6 shadow-md">
-       <div class="flex items-start gap-3 mb-2">
-        <span style="color: #0070F0; font-size: 24px;">✓</span>
-        <h4 class="font-bold" style="color: #002855;">Build students' confidence and independence</h4>
-       </div>
-       <p class="">Success through their own thinking builds real confidence.</p>
-      </div>
-      <div class="bg-white rounded-xl p-6 shadow-md">
-       <div class="flex items-start gap-3 mb-2">
-        <span style="color: #0070F0; font-size: 24px;">✓</span>
-        <h4 class="font-bold" style="color: #002855;">Encourage deeper processing instead of quick answers</h4>
-       </div>
-       <p class="">Deeper thinking creates stronger learning.</p>
-      </div>
-      <div class="bg-white rounded-xl p-6 shadow-md">
-       <div class="flex items-start gap-3 mb-2">
-        <span style="color: #0070F0; font-size: 24px;">✓</span>
-        <h4 class="font-bold" style="color: #002855;">Support metacognition</h4>
-       </div>
-       <p class="">Students become aware of how they are thinking and learning.</p>
-      </div>
-      <div class="bg-white rounded-xl p-6 shadow-md">
-       <div class="flex items-start gap-3 mb-2">
-        <span style="color: #0070F0; font-size: 24px;">✓</span>
-        <h4 class="font-bold" style="color: #002855;">Normalize that thinking takes time</h4>
-       </div>
-       <p class="">Multi-stage questioning shows that complex thinking is expected.</p>
-      </div>
-     </div>
-    </section>
-    <section class="py-16">
-     <div class="text-center mb-12 fade-in">
-      <h2 class="font-bold mb-4" style="color: #002855;">Managing the Discomfort of Silence</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-      <p class="max-w-3xl mx-auto">Silence can feel <strong>long to an intern.</strong> It can feel like you are "doing nothing." In reality, you are doing something very important: <strong>holding space for cognition.</strong></p>
-     </div>
-     <div class="bg-gradient-to-br from-indigo-50 to-blue-50 rounded-2xl p-8 border border-indigo-200 fade-in">
-      <h3 class="font-bold mb-6" style="color: #002855;">Helpful Techniques</h3>
-      <ul class="space-y-4">
-       <li class="flex items-start gap-4"><span style="color: #0070F0; font-size: 24px; line-height: 1.5;">✓</span>
-        <div>
-         <p class="font-semibold">Lightly tap your fingers and count slowly</p>
-         <p class="">(one Mississippi, two Mississippi...)</p>
-        </div></li>
-       <li class="flex items-start gap-4"><span style="color: #0070F0; font-size: 24px; line-height: 1.5;">✓</span>
-        <div>
-         <p class="font-semibold">Gently tap your foot to pace the seconds</p>
-        </div></li>
-       <li class="flex items-start gap-4"><span style="color: #0070F0; font-size: 24px; line-height: 1.5;">✓</span>
-        <div>
-         <p class="font-semibold">Slow your breathing and keep an open posture</p>
-         <p class="">Your calm signals to the student that silence is okay.</p>
-        </div></li>
-       <li class="flex items-start gap-4"><span style="color: #0070F0; font-size: 24px; line-height: 1.5;">✓</span>
-        <div>
-         <p class="font-semibold">Remind yourself: Processing is happening, even if it's quiet</p>
-        </div></li>
-      </ul>
-     </div>
-    </section>
-    <section class="py-16">
-     <div class="text-center mb-12 fade-in">
-      <h2 class="font-bold mb-4" style="color: #002855;">In Summary</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="max-w-3xl mx-auto space-y-6 fade-in">
-      <div class="flex items-start gap-4">
-       <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0" style="background: #0070F0;">
-        1
-       </div>
-       <p class="">You ask and wait.</p>
-      </div>
-      <div class="flex items-start gap-4">
-       <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0" style="background: #0070F0;">
-        2
-       </div>
-       <p class="">You rephrase or invert and wait.</p>
-      </div>
-      <div class="flex items-start gap-4">
-       <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-white flex-shrink-0" style="background: #0070F0;">
-        3
-       </div>
-       <p class="">You narrow or hint and wait.</p>
-      </div>
-     </div>
-     <div class="mt-12 pt-12 border-t border-gray-200">
-      <p class="text-center font-semibold">As an intern providing peer support, your objective is to <strong style="color: #002855;">not rush, rescue, or resolve.</strong></p>
-      <p class="text-center mt-4">By tolerating silence and scaffolding gradually, you allow students to do the real work of learning — thinking, connecting, and making meaning for themselves.</p>
-     </div>
-    </section>
-   </main>
-  </div>
-  <script>
-    let timerInterval = null;
-    let currentStage = null;
-    let currentExampleIndex = 0;
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powerful Questions | Week 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    const examples = [
-      {
-        title: "Example 1: Python (Programming)",
-        stage1: "How did you decide where to place that for loop in your code?",
-        stage2: "What do you think would happen if the loop were outside that block instead?",
-        stage3: "Look at which lines are supposed to repeat — which part of the code controls that repetition?",
-        note: "The peer coach is not explaining syntax — they are guiding the student to examine their own logic and structure."
-      },
-      {
-        title: "Example 2: Krashen's Stages of Language Acquisition",
-        stage1: "How are you keeping the stages of language development straight when you study them?",
-        stage2: "Which two stages feel the most similar or easiest to mix up?",
-        stage3: "What features or behaviors are you using to tell one stage apart from the next?",
-        note: "The focus is not on naming the stages, but on how the student is organizing and distinguishing them mentally."
-      }
-    ];
+body *{font-family:Arial,sans-serif!important}
 
-    function toggleExample() {
-      currentExampleIndex = (currentExampleIndex + 1) % examples.length;
-      const example = examples[currentExampleIndex];
-      
-      const container = document.getElementById('example-container');
-      container.innerHTML = `
-        <h3 class="font-bold mb-6" style="color: #002855;">${example.title}</h3>
-        <div class="space-y-4">
-         <div class="bg-blue-50 rounded-lg p-4 border-l-4" style="border-left-color: #0070F0;">
-          <p class="font-semibold" style="color: #0070F0;">Stage 1 – Initial Question (15–20s)</p>
-          <p class="mt-2 italic">"${example.stage1}"</p>
-         </div>
-         <div class="bg-indigo-50 rounded-lg p-4 border-l-4" style="border-left-color: #46B1EF;">
-          <p class="font-semibold" style="color: #46B1EF;">Stage 2 – Rephrase / Invert (10s)</p>
-          <p class="mt-2 italic">"${example.stage2}"</p>
-         </div>
-         <div class="bg-green-50 rounded-lg p-4 border-l-4" style="border-left-color: #97E152;">
-          <p class="font-semibold" style="color: #065f46;">Stage 3 – Narrow / Hint (5s)</p>
-          <p class="mt-2 italic">"${example.stage3}"</p>
-         </div>
-        </div>
-        <p class="mt-6 italic border-t pt-4">${example.note}</p>
-      `;
-    }
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
 
-    const stageQuestions = {
-      1: "What do you think will happen to the result if you change that variable?",
-      2: "If that variable got smaller, how would it affect your answer?",
-      3: "Does a bigger number make it go up or down?"
-    };
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
 
-    function startTimer(stage, seconds) {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-      }
 
-      currentStage = stage;
-      let timeLeft = seconds;
-      
-      // Show questions up to the current stage, hide the rest
-      for (let i = 1; i <= 3; i++) {
-        const questionEl = document.getElementById(`stage-${i}-question`);
-        if (i <= stage) {
-          questionEl.classList.remove('hidden');
-        } else {
-          questionEl.classList.add('hidden');
-        }
-      }
-      
-      const timerDisplay = document.getElementById('timer-seconds');
-      
-      timerDisplay.textContent = timeLeft;
-      timerDisplay.style.color = '#002855';
+.pair,.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pair article{border:1px solid #d4e4ec;border-left:5px solid #46B1EF;border-radius:15px;padding:22px;box-shadow:0 4px 14px #0028550a}
+.pair article+article{border-left-color:#97E152}
+.pair ul{margin-top:12px}
+.moves{margin-top:24px;gap:26px 36px}
+.moves article{display:grid;grid-template-columns:42px 1fr;gap:14px}
+.moves h3{margin:7px 0 8px;font-size:19px}
 
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        timerDisplay.textContent = timeLeft;
+.band{background:#EEF6F9;margin-top:40px;padding-block:32px}
 
-        if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          timerDisplay.textContent = '✓';
-          timerDisplay.style.color = '#065f46';
-        }
-      }, 1000);
-    }
+.pair{margin:22px 0}
+.pair li{margin-top:5px}
+.pair ul{list-style:'→  '}
+.pair article+article ul{list-style:'✓  '}
+.take{text-align:center;color:#002855;font-weight:bold}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.tag{font-size:14px;font-weight:bold;letter-spacing:.7px;color:#0059b9;text-transform:uppercase;margin-bottom:7px}
+.clock{margin-top:22px;background:linear-gradient(115deg,#001731,#002855);color:white;border-radius:18px;padding:28px 5%;display:grid;grid-template-columns:166px 1fr;align-items:center;gap:5%}
+button{cursor:pointer;font:inherit;font-weight:bold;color:#002855;background:#97E152;border:none;padding:10px 24px;border-radius:40px}
+button:hover{background:#0070F0;color:white}
+button:focus-visible{outline:3px solid #46B1EF;outline-offset:4px}
+#dial{width:166px;height:166px;background:conic-gradient(#97E152 var(--left,100%),#315674 0);padding:8px;border-radius:50%}
+#dial:hover{box-shadow:0 0 0 3px #46B1EF}
+.face{display:flex;flex-direction:column;justify-content:center;height:100%;border-radius:50%;background:#002855;color:white}
+#sec{font-size:54px;line-height:1.1;font-variant-numeric:tabular-nums}
+#phase{color:#97E152;font-weight:bold}
+#prompt{font-size:22px;line-height:1.4;margin:8px 0 18px}
+#reset{background:transparent;color:white;border:1px solid #46B1EF;margin-left:10px}
+#reset:hover{background:#0070F0}
+#finish:not(:empty){margin-top:18px}
+#sample{border:1px solid #d4e4ec;border-left:5px solid #46B1EF;border-radius:15px;padding:22px;margin:18px 0;box-shadow:0 5px 16px #0028550d}
+#sample p{display:grid;grid-template-columns:175px 1fr;gap:14px;border-top:1px solid #d4e4ec;padding-top:12px}
+#sample b{color:#002855}
+#sample aside{background:white;padding:0;border:none;font-style:italic}
+.moves article{grid-template-columns:50px 1fr;gap:14px}
+.moves h3{margin:2px 0 5px}
+@media(max-width:740px){.stages,.pair,.moves,#sample p,.clock{grid-template-columns:1fr;gap:16px}#sample p{gap:3px}#dial{margin:auto;width:136px;height:136px}.clock{text-align:center}#prompt{font-size:19px}button{padding:9px 15px}}
+.moves svg{width:50px;height:50px}
+.stages h3{margin-bottom:6px}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Staged Questioning &amp; Wait Time</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 2 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 5m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
 
-    function resetTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-      }
-      document.getElementById('timer-seconds').textContent = '—';
-      document.getElementById('timer-seconds').style.color = '#002855';
-      currentStage = null;
-      
-      // Hide all questions
-      document.getElementById('stage-1-question').classList.add('hidden');
-      document.getElementById('stage-2-question').classList.add('hidden');
-      document.getElementById('stage-3-question').classList.add('hidden');
-    }
 
-    const defaultConfig = {
-      main_title: "Staged Questioning & Wait Time",
-      subtitle: "Two powerful skills that keep thinking with the student",
-      primary_color: "#002855",
-      accent_color: "#0070F0",
-      highlight_color: "#97E152",
-      text_color: "#000000"
-    };
 
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          const titleEl = document.getElementById('main-title');
-          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
 
-          const subtitleEl = document.getElementById('subtitle');
-          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.primary_color || defaultConfig.primary_color,
-              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
-            },
-            {
-              get: () => config.highlight_color || defaultConfig.highlight_color,
-              set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
-            }
-          ],
-          borderables: []
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["subtitle", config.subtitle || defaultConfig.subtitle]
-        ])
-      });
-    }
-  </script>
- </body>
-</html>
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Develop foundational coaching skills to listen actively, ask powerful questions, and guide students toward independent thinking and problem-solving.</li></ul></section>
+
+<section><h2>What Is Wait Time?</h2>
+<p>Wait time is the intentional pause you give a student after asking a question. You might feel an urge to explain, rephrase, or jump in with a suggestion. Take a breath and give the student a chance to think.</p>
+<div class="pair"><article><h3>What Silence Can Trigger for You</h3><ul><li>“They didn’t understand me.”</li><li>“I should say that another way.”</li><li>“They’re stuck. I need to help.”</li><li>“This is awkward.”</li></ul></article>
+<article><h3>What Silence Can Give the Student</h3><ul><li>Time to process the question</li><li>A chance to search their memory</li><li>Space to organize their thoughts</li><li>Confidence to speak up</li><li>Time to reason through the problem</li></ul></article></div>
+<p class="take">What feels like “dead air” to you may be the moment a student starts making connections.</p></section>
+<section><h2>What Is Staged Questioning?</h2>
+<p>Staged questioning means offering a little more support with each pause. The student does the thinking at every stage. If they start answering, stop the sequence and listen.</p>
+<div class="stages">
+<article><div class="tag">Stage 1 / 15–20 seconds</div><h3>Ask and Wait</h3><p>Ask one clear question. Let it stand long enough for the student to consider it and put a response into words.</p></article>
+<article><div class="tag">Stage 2 / 10 seconds</div><h3>Rephrase or Invert</h3><p>If the student hasn’t responded, try a different angle. For example, if they’re unsure what makes studying difficult, ask when it feels easier. Pause again.</p></article>
+<article><div class="tag">Stage 3 / 5 seconds</div><h3>Narrow or Hint</h3><p>Offer a small cue that brings one detail into focus. Give the student another pause to decide what that detail tells them.</p></article></div></section>
+<section class="band"><h2>Practice the Three Stages</h2>
+<p>A student says, <strong>“I read the whole chapter, but I can’t remember any of it.”</strong></p>
+<p>Read the first question aloud, then select <strong>Start timer</strong>. Stay quiet as the clock counts down. After 15 seconds, the question will change. Read the new prompt aloud each time it appears. Notice when you first feel the urge to fill the silence.</p>
+<div class="clock"><button id="dial" aria-label="Start timer"><span class="face"><span id="sec">15</span>seconds</span></button>
+<div><div role="status" aria-atomic="true"><div id="phase"></div><div id="prompt"></div></div>
+<button id="run">Start timer</button><button id="reset">Reset</button></div></div>
+<div id="finish" role="status"></div></section>
+<section><h2>Three Stages in Action</h2>
+<p>Follow each question through the three stages. Select <strong>See another example</strong> to explore a different student conversation.</p>
+<div id="sample" aria-live="polite" aria-atomic="true"></div>
+<button id="another">See another example →</button></section>
+<section><h2>Why These Skills Matter</h2><div class="moves">
+<article><svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="#002855" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="28" stroke="none" fill="#EEF6F9"/><circle cx="28" cy="28" r="18" fill="white"/><path fill="#97E152" d="M39 16l-6 17-16 7 6-17Z"/><circle cx="28" cy="28" r="3" fill="#0070F0"/></svg><div><h3>Student ownership</h3><p>Students decide how to begin and which ideas to follow.</p></div></article><article><svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="#002855" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="28" stroke="none" fill="#EEF6F9"/><path fill="white" d="M10 19q0-6 6-6h24q6 0 6 6v14q0 6-6 6H26l-10 7v-7q-6 0-6-6Z"/><path stroke="#0070F0" stroke-width="4" d="M24 21v10m8-10v10"/></svg><div><h3>Less over-explaining</h3><p>A pause gives you time to notice when you’re about to slip into teaching mode.</p></div></article><article><svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="#002855" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="28" stroke="none" fill="#EEF6F9"/><path fill="#97E152" d="M10 37h11V27h11V17h12v27H10Z"/><path d="M12 28l15-15m-10 0h10v10"/></svg><div><h3>Confidence and independence</h3><p>Working through a difficult moment gives students an experience they can draw on next time.</p></div></article><article><svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="#002855" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="28" stroke="none" fill="#EEF6F9"/><circle cx="24" cy="24" r="14" fill="white"/><path stroke-width="5" d="M35 35l10 10"/><path stroke="#0070F0" d="M17 24h14m-10-5h6m-6 10h6"/></svg><div><h3>Deeper thinking</h3><p>A few extra seconds can help a student move beyond their first thought and consider other possibilities.</p></div></article><article><svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="#002855" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="28" stroke="none" fill="#EEF6F9"/><path fill="#97E152" d="M22 36c0-6-8-7-8-15a14 14 0 0 1 28 0c0 8-8 9-8 15Z"/><path d="M28 35V24l-5-5m5 5 5-5M23 41h10m-8 5h6"/></svg><div><h3>Metacognition</h3><p>Describing how they reached a decision helps students recognize their own thinking habits.</p></div></article><article><svg aria-hidden="true" viewBox="0 0 56 56" fill="none" stroke="#002855" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="28" stroke="none" fill="#EEF6F9"/><circle cx="28" cy="28" r="18" fill="white"/><path d="M28 16v12l9 5" stroke="#0070F0" stroke-width="3"/><circle cx="28" cy="28" r="2" fill="#002855"/></svg><div><h3>Comfort with silence</h3><p>When you wait calmly, you show students that taking time to think is part of learning.</p></div></article>
+</div></section>
+<section><h2>Managing the Discomfort of Silence</h2>
+<p>Silence can feel longer when you’re the one who asked the question. If waiting feels awkward, try one of these techniques during your next conversation.</p>
+<ul style="margin-top:16px"><li>Lightly tap your fingers and count slowly to yourself. “One Mississippi, two Mississippi…”</li><li>Gently tap your foot to keep a steady pace.</li><li>Slow your breathing and keep an open posture. Your calm signals that it’s okay to take time.</li><li>Remind yourself that the student may be processing the question, even when you can’t hear it.</li></ul>
+<aside><strong>Ask and wait. Rephrase and wait. Offer a hint and wait.</strong><p>Resist the urge to rush, rescue, or resolve. Each pause gives the student another chance to think, make connections, and find their own way forward.</p></aside></section>
+<section><h2>Reflection Questions</h2><ul><li>During the countdown, when did you first want to say something? What was going through your mind?</li><li>Think of a time someone gave you a moment to gather your thoughts. What did they do that made it comfortable to take your time?</li></ul></section>
+</main><script>
+const el=id=>document.getElementById(id);
+const prompts=[
+['Ask and wait','How did you decide what to focus on as you read?'],
+['Rephrase and wait','What made you slow down and pay attention to a particular part of the chapter?'],
+['Offer a hint and wait','Think about the last paragraph you reread. What drew you back to it?']];
+let left=30000,interval=null,end=0,last=-1;
+function draw(){
+ const i=left>15000?0:left>5000?1:left>0?2:3;
+ const ms=left-[15000,5000,0,0][i];
+ el('sec').textContent=Math.ceil(ms/1000);
+ el('dial').style.setProperty('--left',ms/[150,100,50,50][i]+'%');
+ if(i!==last){
+ last=i;
+ el('phase').textContent=i===3?'Practice complete':'Stage '+(i+1)+' of 3 / '+prompts[i][0];
+ el('prompt').textContent=i===3?'You gave the student 30 seconds of thinking time.':'“'+prompts[i][1]+'”';
+ el('finish').textContent=i===3?'Notice how the last question narrowed a whole chapter to one paragraph. The student still gets to decide what mattered about it.':'';
+ }
+ const label=interval!==null?'Pause':left===0?'Try again':left===30000?'Start timer':'Resume';
+ el('run').textContent=label;el('dial').setAttribute('aria-label',label);
+}
+function stop(){clearInterval(interval);interval=null}
+function tick(){left=Math.max(0,end-performance.now());if(!left)stop();draw()}
+function toggle(){
+ if(interval!==null){stop();tick();return}
+ if(!left)left=30000;
+ end=performance.now()+left;interval=setInterval(tick,100);draw();
+}
+el('dial').onclick=el('run').onclick=toggle;
+el('reset').onclick=()=>{stop();left=30000;draw()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&interval!==null)toggle()});
+draw();
+const examples=[
+['Python (Programming)','How did you decide where to place that for loop in your code?','What do you think would happen if the loop were outside that block instead?','Look at the lines you want to repeat. Which part of your code controls that repetition?','The intern guides the student to trace their own logic without explaining Python syntax or telling them where to put the loop.'],
+['Planning a study session','How do you decide where to begin when you sit down to study?','Think about a day when getting started felt easy. What was different?','Picture the first five minutes of that session. What did you do first?','The student draws on a past success to identify a starting point they can use again.'],
+['Reviewing a returned task','How are you making sense of the evaluator’s feedback?','Which part of the feedback feels clearest to you?','Look at one comment that makes sense to you. Where in your task would you look first?','The student connects one comment to their own work and chooses where to begin reviewing it.']];
+let index=0;
+function example(){
+ const [name,...parts]=examples[index],box=el('sample');box.replaceChildren();
+ function add(tag,text){const e=document.createElement(tag);e.textContent=text;box.append(e);return e}
+ add('div','EXAMPLE '+(index+1)+' OF 3').className='tag';add('h3',name);
+ ['1. Ask (15–20s)','2. Rephrase (10s)','3. Narrow (5s)'].forEach((label,i)=>{const p=add('p',''),b=document.createElement('b');b.textContent=label;p.append(b,'“'+parts[i]+'”')});
+ add('aside',parts[3]);
+}
+el('another').onclick=()=>{index=(index+1)%examples.length;example()};example();
+</script></body></html>
