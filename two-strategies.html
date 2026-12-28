@@ -1,227 +1,104 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Study Strategies Matter</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Strategies | Week 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:46px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .section-divider {
-      height: 3px;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
+body *{font-family:Arial,sans-serif!important}
 
-    .draggable-item {
-      cursor: grab;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
 
-    .draggable-item:active {
-      cursor: grabbing;
-      opacity: 0.7;
-      transform: scale(1.05);
-    }
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
 
-    .drop-zone {
-      min-height: 120px;
-      transition: all 0.2s ease;
-      border: 2px dashed transparent;
-      border-radius: 8px;
-    }
 
-    .drop-zone.drag-over {
-      background-color: rgba(151, 225, 82, 0.1);
-      border-color: #97E152;
-    }
+.band{margin-top:46px;background:#EEF6F9;padding-block:32px}
 
-    .placed-item {
-      animation: slideIn 0.3s ease;
-    }
+.benefits,.examples{display:grid;gap:22px;margin-top:22px}
+.benefits{grid-template-columns:repeat(3,1fr)}
+.benefits h3{display:flex;gap:10px;align-items:center}
+.benefits span{display:grid;place-items:center;border-radius:50%;background:#97E152;width:32px;height:32px;flex:none}
+.examples{grid-template-columns:repeat(2,minmax(0,1fr))}
+.example{display:flex;flex-direction:column;background:white;border:1px solid #00285519;box-shadow:0 5px 16px #00285510;border-radius:16px;padding:clamp(18px,2vw,26px)}
+.example h3{display:flex;align-items:center;gap:14px;font-size:21px}
+.example svg{width:48px;flex:none}
+.student{color:#002855;font-style:italic;margin:5px 0 16px}
+.example h4{margin:0 0 4px;color:#002855;font-size:16px}
+.example blockquote{margin:0 0 20px}
+.handoff{margin-top:auto;padding-left:14px;border-left:4px solid #97E152}
+.handoff b{display:block;color:#002855}
+.tools{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px}
+.tools a{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;background:#97E152;color:#001731;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:32px}
+.tools svg{width:19px;flex:none}
+.tools a:hover{color:white;background:#0070F0}
+.tools a:focus-visible{outline:3px solid #0070F0;outline-offset:4px}
+.tasks{list-style:none;margin:18px 0 0;padding:0}
+.tasks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+input{width:19px;height:19px;flex:none;accent-color:#002855;margin:4px 0 0}
+@media(max-width:830px){.benefits,.examples,.tools{grid-template-columns:1fr}.tools a{justify-self:start}.tools{gap:16px}}
+@media print{article{break-inside:avoid}}
+.example .cue{margin:14px 0;padding-left:13px;border-left:3px solid #46B1EF;font-style:italic;color:#002855}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Study Strategies</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 2 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 1h 26m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
 
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  #app-wrapper { --blue: #0070F0; --navy: #002855; color: #000; font-size: 16px; line-height: 1.55; }
-  #app-wrapper :is(p, li, span) { font-size: 16px; }
-  #app-wrapper, #app-wrapper * { box-sizing: border-box; }
-  #app-wrapper, #app-wrapper * { font-family: Arial, "Liberation Sans", sans-serif !important; }
-  #app-wrapper h1 { color: #fff; font-size: 36px; line-height: 1.1; font-weight: 700; }
-  #app-wrapper h2 { color: var(--navy); font-size: 24px; line-height: 1.2; font-weight: 700; }
-  #app-wrapper h3 { color: var(--navy); font-size: 20px; line-height: 1.25; font-weight: 700; }
-  #app-wrapper :is(p, li) :is(span, strong) { font-size: inherit; }
-  #app-wrapper main :is(p, li) { color: #000; }
-  #app-wrapper main :is(p, li) :is(em, span:not(.text-white)) { color: inherit; }
-  #app-wrapper strong { color: var(--blue); font-weight: 700; }
-  @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px; }
-    #app-wrapper h2 { font-size: 30px; }
-  }
-  @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px; }
-  }
-  #app-wrapper button { font-size: 16px; }
-  #app-wrapper main a { font-size: 16px; }
-  </style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
- </head>
- <body class="h-full">
-  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: #ffffff;">
-   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-    <div class="absolute inset-0 opacity-5">
-     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-       <pattern id="hero-pattern" x="0" y="0" width="80" height="80" patternunits="userSpaceOnUse">
-        <circle cx="40" cy="40" r="1" fill="white" />
-       </pattern>
-      </defs> <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-     </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-20 text-center">
-     <div class="fade-in" style="animation-delay: 0.1s;">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(151, 225, 82, 0.2);">
-       <span class="w-2 h-2 rounded-full animate-pulse" style="background: #97E152;"></span> <span class="font-medium" style="color: #97E152;">Week Two Training</span>
-      </div>
-     </div>
-     <h1 id="main-title" class="fade-in font-bold text-white mb-6" style="animation-delay: 0.2s;">Study Strategies Matter</h1>
-     <p id="subtitle" class="fade-in max-w-3xl mx-auto" style="color: rgba(255,255,255,0.95); animation-delay: 0.3s;">Learn how to help students build active learning skills</p>
-    </div>
-    <svg class="w-full" viewbox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display: block; margin-bottom: -1px;">
-     <path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#ffffff" />
-    </svg>
-   </header>
-   <main class="max-w-6xl mx-auto px-6">
-    <section class="py-16 fade-in" style="animation-delay: 0.5s;">
-     <div class="mb-12 max-w-4xl mx-auto">
-      <h2 class="font-bold mb-6" style="color: #002855;">Why Study Strategies Matter</h2>
-      <p class="leading-relaxed mb-6">Study strategies are the tools students use to learn, remember, and make sense of their course material. They involve actively working with information so it becomes clearer, more organized, and easier to recall later.</p>
-      <p class="leading-relaxed mb-6">Interns providing peer support focus on helping students learn how to use these strategies so they can take ownership of their learning. They do not coach students on course content itself. Instead, any discussion of course material happens only through the lens of a study strategy. <strong>The strategy comes first, and the content is used only as the practice material for applying that strategy.</strong> This keeps the focus on building learning skills while supporting students as they use those skills to understand their coursework. Content is not discussed in the absence of a strategy being applied.</p>
-     </div>
-     <div class="section-divider w-20 mx-auto my-12"></div>
-     <div class="mb-12 max-w-4xl mx-auto">
-      <h2 class="font-bold mb-6" style="color: #002855;">How Strategies Help Students Learn</h2>
-      <p class="leading-relaxed mb-6">When students use study strategies, they are not just reading or watching and hoping it sticks. They are actively doing something with the information. This helps them:</p>
-      <ul class="space-y-3 mb-6 ml-6">
-       <li class="flex items-start"><span class="mr-3">•</span><span>Break large amounts of content into smaller, manageable parts</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Put ideas into their own words</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>See how concepts connect to each other</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Organize information in a way that makes sense to them</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Remember what they studied when they need it on an assessment</span></li>
-      </ul>
-      <p class="leading-relaxed">Using strategies turns studying from something passive into something active. Instead of information just passing by, students are working with it, reshaping it, and checking their understanding.</p>
-     </div>
-     <div class="section-divider w-20 mx-auto my-12"></div>
-     <div class="mb-12 max-w-4xl mx-auto">
-      <h2 class="font-bold mb-6" style="color: #002855;">Strategies Help Students Teach Themselves</h2>
-      <p class="leading-relaxed mb-6">When students apply a strategy, they are essentially teaching themselves the material. They are deciding what the main ideas are, how to explain them in their own words, and how to organize them so they can be understood later.</p>
-      <p class="leading-relaxed mb-6">This process helps students:</p>
-      <ul class="space-y-3 mb-6 ml-6">
-       <li class="flex items-start"><span class="mr-3">•</span><span>Build real understanding instead of simply memorizing (low order thinking)</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Notice and clarify what they do and do not understand</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Catch confusion earlier</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Make meaning out of complex or unfamiliar topics</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Become more confident and independent learners</span></li>
-      </ul>
-      <p class="leading-relaxed">Peer interns do not teach course content, but they support students in learning how to learn. By using strategies, students take an active role in building their own understanding rather than relying on someone else to explain everything to them.</p>
-     </div>
-     <div class="section-divider w-20 mx-auto my-12"></div>
-     <div class="mb-12 max-w-4xl mx-auto">
-      <h2 class="font-bold mb-6" style="color: #002855;">Why This Matters in Coaching</h2>
-      <p class="leading-relaxed mb-6">Every course is different, but the skills students use to learn can carry across courses. When students learn how to use effective study strategies, they gain tools they can use again and again.</p>
-      <p class="leading-relaxed mb-6">Study strategies help students:</p>
-      <ul class="space-y-3 mb-6 ml-6">
-       <li class="flex items-start"><span class="mr-3">•</span><span>Learn more efficiently</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Study with purpose instead of guessing what to do</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Reduce overwhelm by having a clear approach</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Prepare more effectively for assessments</span></li>
-       <li class="flex items-start"><span class="mr-3">•</span><span>Become more confident in their ability to figure things out</span></li>
-      </ul>
-      <p class="leading-relaxed">By focusing on strategies, peer interns help students build skills that support not just one class, but their entire academic journey.</p>
-     </div>
-     <div class="section-divider w-20 mx-auto my-12"></div>
-     <div class="max-w-4xl mx-auto">
-      <h2 class="font-bold mb-6" style="color: #002855;">Exploring the Strategy Toolbox</h2>
-      <p class="leading-relaxed mb-6">Peer interns have access to more than 30 different study strategies, organized into areas like active recall, note-taking, graphic organizers, reading strategies, and more. These strategies are housed in the Strategy Toolbox, where you can find templates, examples, and short demonstration videos that show what using each strategy can look like in practice.</p>
-      <p class="leading-relaxed mb-8">Before moving on to the next quiz, you are encouraged to <strong>spend at least one hour exploring the toolbox</strong>. Take time to click through the different categories, review the strategy descriptions, look at the templates, and watch the demonstration videos. This will help you become familiar with the range of tools available and start building a sense of which strategies might fit different types of student challenges.</p>
-      <div class="text-center">
-       <a href="https://westerngovernorsuniversity.sharepoint.com/sites/SILeaderTeamSpace/SitePages/Peer-Coaching-Toolbox.aspx" target="_blank" rel="noopener noreferrer" class="inline-block px-12 py-4 rounded-lg font-semibold text-white transition-all hover:shadow-lg" style="background: #0070F0;">Explore the Strategy Toolbox</a>
-      </div>
-     </div>
-    </section>
-   </main>
-  </div>
-  <script>
-    const defaultConfig = {
-      main_title: "Study Strategies Matter",
-      subtitle: "Learn how to help students build active learning skills",
-      primary_color: "#002855",
-      accent_color: "#0070F0",
-      highlight_color: "#97E152",
-      text_color: "#000000"
-    };
 
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          const titleEl = document.getElementById('main-title');
-          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
 
-          const subtitleEl = document.getElementById('subtitle');
-          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.primary_color || defaultConfig.primary_color,
-              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
-            },
-            {
-              get: () => config.highlight_color || defaultConfig.highlight_color,
-              set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
-            }
-          ],
-          borderables: []
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["subtitle", config.subtitle || defaultConfig.subtitle]
-        ])
-      });
-    }
-  </script>
- </body>
-</html>
+
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Describe how to apply coaching skills within AFFIRM, WGU’s coaching framework, to support the gradual release of responsibility from the Peer Navigator to the student.</li></ul></section>
+
+<section><h2>Why Study Strategies Matter</h2>
+<p>A student tells you, “I read the chapter twice, but I couldn’t explain it if you asked me.” Before suggesting another reading, ask what they did with the information as they read. Their answer can help you choose a strategy to practice together.</p>
+<p>Study strategies are tools students use to organize, understand, and remember what they learn. The strategy you choose together depends on what the student finds difficult. A student who keeps mixing up two terms might compare them side by side in a T-chart. Someone who feels overwhelmed by a long chapter might use the headings to break it into shorter sections.</p>
+<p>In the opening example, the student could close the book and explain an idea aloud. They can hear exactly where their explanation breaks down. Now they have a reason to go back to a specific part of the reading.</p>
+<aside><strong>The strategy comes first.</strong> Peer Navigators use course material only to practice a learning strategy. Keep the conversation focused on how the student works with the material. If they need a content explanation or confirmation of an answer, follow the redirection process.</aside></section>
+<section><h2>How Students Teach Themselves</h2>
+<div class="benefits">
+<article><h3><span>1</span>Break it down</h3><p>Dividing a chapter or task into smaller parts gives the student a place to start. One heading, paragraph, or worked step may be enough for a first attempt.</p></article>
+<article><h3><span>2</span>Make connections</h3><p>Putting ideas into their own words and organizing them side by side helps students see relationships they might miss while reading.</p></article>
+<article><h3><span>3</span>Check recall</h3><p>Trying to explain an idea without looking at their notes helps students spot gaps and decide what to revisit before an assessment.</p></article>
+</div></section>
+<section class="band"><h2>Introducing a Strategy During “I Do”</h2>
+<p>During <strong>Focused Instruction</strong>, connect the strategy to the student’s challenge. Briefly explain what it does and why it might help. Then use a small example to let the student hear your decisions as you make them.</p>
+<p>Read the quoted lines aloud. Pause at each italicized cue to model the action before continuing. Notice where the Peer Navigator stops modeling and invites the student into <strong>Intentional Practice</strong>.</p>
+<div class="examples"><article class="example"><h3><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#97E152"/><g stroke="#002855" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M10 12h28v20H24l-9 7v-7h-5Z M17 22h1m5 0h1m5 0h1"/></g></svg>Feynman Technique</h3>
+<p class="student"><strong>Student</strong> “I recognize the terms, but I can’t explain them without my notes.”</p><h4>I Do</h4><blockquote><p>“The Feynman Technique helps me find out what I can explain in my own words. I pick a topic, close my notes, and talk through what I remember as if I’m explaining it to someone new. When I get stuck, I jot down what I need to check.”</p><p class="cue">Read the water cycle paragraph silently. Point to the heading, then cover the text and leave a blank space in your notes for gaps.</p><p>“I’ll try it with the water cycle. Water evaporates, and eventually it falls back down as rain. Wait, I skipped how clouds form. I’ll write that down. Now I’ll open the text to check what I remembered and fill in that gap. Then I’ll try explaining it again.”</p></blockquote><div class="handoff"><b>We Do</b>“Which topic would you like to try? I can jot down where you pause while you talk it through.”</div></article><article class="example"><h3><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#46B1EF"/><g stroke="#002855" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M7 12q9-3 17 2 8-5 17-2v24q-9-3-17 2-8-5-17-2zM24 14v24M12 19l7 1m-7 6 7 1m10-7 7-1m-7 8 7-1"/></g></svg>PQ4R</h3>
+<p class="student"><strong>Student</strong> “I get to the bottom of the page and realize I was just moving my eyes.”</p><h4>I Do</h4><blockquote><p>“Let’s try a reading strategy called PQ4R. First, I’ll <strong>preview</strong> the whole section to get a sense of what it covers. Then I’ll jot down a <strong>question</strong> I have and keep it in mind as I <strong>read</strong>.</p>
+<p>“After I read, I’ll pause to <strong>reflect</strong> on how this connects to what I already know. Then I’ll <strong>recite</strong>, or summarize what I read out loud in my own words without looking. Finally, I’ll <strong>review</strong> the section to check my summary and see if I’ve answered my question.”</p>
+<p class="cue">Scroll through the whole section. Pause at the title, point to the subheadings, and skim the map caption.</p>
+<p>“So let’s start with the preview. I notice the title is ‘Causes of Migration.’ One heading is about why people leave a place, and another is about how they choose where to go. There’s a map here, too. I’m curious why so many arrows point to the same city. I’ll write that question down before I start reading.”</p></blockquote><div class="handoff"><b>We Do</b>“What caught your eye as we looked through the section?”</div></article><article class="example"><h3><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#46B1EF"/><g stroke="#002855" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 12h30v25H9zM9 20h30M24 12v25m-10-10h5m10 0h5M14 32h5m10 0h5"/></g></svg>T-Charts</h3>
+<p class="student"><strong>Student</strong> “I keep mixing up two concepts that sound almost the same.”</p><h4>I Do</h4><blockquote><p>“A T-chart lets me compare two ideas side by side.”</p><p class="cue">Read both definitions. Circle the two terms and open a blank page beside the reading.</p><p>“I’ll draw a line down the middle and put one term at the top of each column. I want the differences to be easy to spot when I study.</p><p>I’m noticing both descriptions mention when to use each method. I’ll put that detail first on both sides. This paragraph also gives an example. I’ll save it for the next row so I’m comparing the same kind of information across the chart.”</p></blockquote><div class="handoff"><b>We Do</b>“Looking at both descriptions, what else could we compare in the next row?”</div></article><article class="example"><h3><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#97E152"/><g stroke="#002855" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 8h24v32H12zM17 15h13m-13 6h8m-8 6h6m-6 6h8m4-11 4 4-4 4"/></g></svg>Worked Example Analysis</h3>
+<p class="student"><strong>Student</strong> “I can follow the solution when I see it, but I don’t know what to do on my own.”</p><h4>I Do</h4><blockquote><p>“With Worked Example Analysis, I use a solved problem to practice deciding what comes next.”</p><p class="cue">Look over the worked example. Point to the starting equation and mark where the first step begins.</p><p>“I’ll cover everything below the first line so I have to make a prediction before I see the next step.</p><p>I think I know what I’d try here. I’ll write it down and add a few words about why. Now I’ll uncover the next line. That’s different from what I expected, so I’ll mark where our approaches split and look back at the explanation for that step.”</p></blockquote><div class="handoff"><b>We Do</b>“Let’s cover the next line. What do you notice that might help you decide what to try?”</div></article></div></section>
+<section><h2>Why This Matters in Coaching</h2>
+<p>When a strategy is new, students may need help recognizing when to use it again. Before the session ends, look at what’s coming up in their course together. Point out a familiar challenge and connect it to the strategy you just practiced.</p>
+<aside>“You mentioned that the next section introduces two more terms that sound alike. Let’s look at those headings together. How could we set up a T-chart for those terms?”</aside>
+<p style="margin-top:18px">Setting up the chart together is still <strong>We Do</strong>. Agree on when the student will try it independently. When they return to the reading after the session, choose the details to compare, and fill in the chart on their own, that’s <strong>You Do</strong>.</p></section>
+<section><h2>Explore the Strategy Toolbox</h2>
+<div class="tools"><p>The Strategy Toolbox includes more than 30 strategies across active recall, note-taking, graphic organizers, reading, and other categories. You’ll find descriptions, templates, examples, and short demonstration videos.</p>
+<a href="https://westerngovernorsuniversity.sharepoint.com/sites/SILeaderTeamSpace/SitePages/Peer-Coaching-Toolbox.aspx" target="_blank" rel="noopener noreferrer">Open Strategy Toolbox <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M10 5H4v15h15v-6M14 3h7v7M21 3 10 14"/></svg></a></div>
+<aside><strong>Before the next quiz</strong>, we encourage you to spend <strong>at least one hour</strong> exploring the Toolbox. Use the checklist to guide your practice. The estimate at the top includes <strong>6 minutes for reading, 1 hour for Toolbox exploration, and 20 minutes for the quiz.</strong></aside>
+<ul class="tasks">
+<li><label><input type="checkbox">Browse the categories and read the descriptions. Think about which student challenges each strategy could address.</label></li>
+<li><label><input type="checkbox">Open a template and compare it with a completed example. Notice which decisions the student would need to make.</label></li>
+<li><label><input type="checkbox">Watch a few demonstrations. Listen for how the speaker explains why they’re taking each step.</label></li>
+<li><label><input type="checkbox">Pick one unfamiliar strategy and practice a brief “I Do” aloud. Finish with a question that invites the student to try the next step.</label></li>
+</ul></section>
+<section><h2>Reflection Questions</h2><ul><li>Think about a course where your usual study habits fell short. Which strategy would you have liked someone to model for you? Why?</li><li>As you practiced your “I Do,” which decision was hardest to explain out loud?</li></ul></section>
+</main></body></html>
