@@ -1,279 +1,185 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Peer Navigator Appointments</title>
-  <style>
-    body { margin: 0; }
-    #app-wrapper, #app-wrapper * {
-      box-sizing: border-box;
-      font-family: Arial, "Liberation Sans", sans-serif !important;
-    }
-    #app-wrapper {
-      background: #FFFFFF;
-      color: #374151;
-      font-size: 16px !important;
-      line-height: 1.5;
-    }
-    #app-wrapper h1, #app-wrapper h2, #app-wrapper h3, #app-wrapper p,
-    #app-wrapper ol, #app-wrapper ul, #app-wrapper blockquote { margin: 0; }
-    #app-wrapper h1 { font-size: 36px !important; line-height: 1.1 !important; }
-    #app-wrapper h2 { font-size: 24px !important; line-height: 1.2 !important; }
-    #app-wrapper h3 { font-size: 20px !important; line-height: 1.25 !important; }
-    #app-wrapper h2, #app-wrapper h3 { color: #002855; }
-    #app-wrapper .container { max-width: 72rem; margin: 0 auto; padding-inline: 1.5rem; }
-    #app-wrapper .banner {
-      position: relative;
-      overflow: hidden;
-      color: #FFFFFF;
-      text-align: center;
-      background: linear-gradient(135deg, #002855 0%, #0070F0 100%);
-    }
-    #app-wrapper .banner-pattern { position: absolute; inset: 0; opacity: 0.1; pointer-events: none; }
-    #app-wrapper .banner-content { position: relative; padding-block: 4rem; }
-    #app-wrapper .banner-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      margin-bottom: 1.5rem;
-      border-radius: 999px;
-      background: rgba(151, 225, 82, 0.2);
-      color: #97E152;
-      font-weight: 500;
-    }
-    #app-wrapper .banner-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #97E152; }
-    #app-wrapper .banner p { max-width: 48rem; margin: 1.5rem auto 0; color: rgba(255, 255, 255, 0.9); }
-    #app-wrapper .banner-wave { display: block; width: 100%; margin-bottom: -1px; }
-    #app-wrapper main > section { padding-block: 3rem; scroll-margin-top: 1rem; }
-    #app-wrapper main > section + section { border-top: 1px solid #F3F4F6; }
-    #app-wrapper .section-divider {
-      width: 5rem;
-      height: 4px;
-      margin: 1rem 0 1.5rem;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
-    #app-wrapper .two-columns { display: grid; gap: 2rem; }
-    #app-wrapper .with-video { align-items: center; }
-    #app-wrapper .video-panel {
-      min-width: 0;
-      padding: 1rem;
-      border-radius: 1rem;
-      background: linear-gradient(135deg, rgba(0, 112, 240, 0.1), rgba(151, 225, 82, 0.1));
-    }
-    #app-wrapper .video-placeholder {
-      display: grid;
-      place-items: center;
-      aspect-ratio: 16 / 9;
-      padding: 1rem;
-      border: 1px dashed #0070F0;
-      border-radius: 0.75rem;
-      background: #FFFFFF;
-      color: #002855;
-      text-align: center;
-    }
-    #app-wrapper .video-panel > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 0.75rem; }
-    #app-wrapper ol, #app-wrapper ul { padding-left: 1.4rem; }
-    #app-wrapper li + li { margin-top: 0.65rem; }
-    #app-wrapper li > ul { margin-top: 0.5rem; }
-    #app-wrapper strong, #app-wrapper b { color: #0070F0; }
-    #app-wrapper li::marker { color: #002855; font-weight: bold; }
-    #app-wrapper .callout {
-      padding: 1rem 1.25rem;
-      margin-top: 1.25rem;
-      border-left: 4px solid #0070F0;
-      border-radius: 0.5rem;
-      background: linear-gradient(135deg, rgba(0, 40, 85, 0.05), rgba(0, 112, 240, 0.05));
-    }
-    #app-wrapper .callout p + p { margin-top: 0.5rem; }
-    #app-wrapper .outcome {
-      padding: 1.5rem;
-      border: 1px solid #F3F4F6;
-      border-radius: 1rem;
-      box-shadow: 0 10px 15px rgba(0, 40, 85, 0.08);
-      scroll-margin-top: 1rem;
-    }
-    #app-wrapper .outcome h3 { margin-bottom: 1rem; }
-    #app-wrapper .outcome .outcome-label { margin-bottom: 0.35rem; color: #002855; font-weight: bold; }
-    #app-wrapper blockquote {
-      margin-top: 0.6rem;
-      padding: 0.75rem 1rem;
-      border-left: 3px solid #0070F0;
-      background: rgba(0, 112, 240, 0.05);
-    }
-    #app-wrapper .next-step { margin-top: 1.25rem; }
-    #app-wrapper .next-step a { color: #002855; font-weight: bold; }
-    #app-wrapper a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-    @media (prefers-reduced-motion: no-preference) {
-      #app-wrapper .banner-dot { animation: banner-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-      #app-wrapper .banner-content > * { animation: banner-fade-in 0.6s ease both; }
-      #app-wrapper .banner-content > :nth-child(1) { animation-delay: 0.1s; }
-      #app-wrapper .banner-content > :nth-child(2) { animation-delay: 0.2s; }
-      #app-wrapper .banner-content > :nth-child(3) { animation-delay: 0.3s; }
-    }
-    @keyframes banner-pulse { 50% { opacity: 0.5; } }
-    @keyframes banner-fade-in {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (min-width: 768px) {
-      #app-wrapper h1 { font-size: 48px !important; }
-      #app-wrapper h2 { font-size: 30px !important; }
-      #app-wrapper .two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 1024px) {
-      #app-wrapper h1 { font-size: 60px !important; }
-    }
-  </style>
-</head>
-<body>
-  <div id="app-wrapper">
-    <header class="banner">
-      <div class="banner-pattern" aria-hidden="true">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hero-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-              <circle cx="30" cy="30" r="2" fill="white" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-        </svg>
-      </div>
-      <div class="container banner-content">
-        <div class="banner-label"><span class="banner-dot" aria-hidden="true"></span>Appointment Training</div>
-        <h1>Peer Navigator Appointments</h1>
-        <p>Prepare for an appointment, place a call in Genesys, and follow the steps for each call outcome.</p>
-      </div>
-      <svg class="banner-wave" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#FFFFFF" />
-      </svg>
-    </header>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment Process | Week 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    <main class="container">
-      <section id="genesys-sign-in" class="two-columns with-video" aria-labelledby="sign-in-title">
-        <div>
-          <h2 id="sign-in-title">Signing into Genesys for the First Time</h2>
-          <div class="section-divider" aria-hidden="true"></div>
-          <ul>
-            <li>Select <strong>More Login Options</strong>.</li>
-            <li>Enter <strong>westerngovernorsuniversity</strong> as your organization and click next</li>
-            <li>Sign in using your <strong>PingID SSO.</strong></li>
-          </ul>
-        </div>
-        <div class="video-panel">
-          <div style="position: relative; width: 100%; height: 0; padding-top: 62.5000%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
-    src="https://www.canva.com/design/DAHatXj0MLQ/cGYoksyuhFLU4u7Pxy86fQ/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
+body *{font-family:Arial,sans-serif!important}
+
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:white;padding:18px 22px}
+
+ol,ul{padding-left:22px}
+li+li{margin-top:9px}
+li::marker{font-weight:bold}
+.outlook{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:26px}
+.video{display:grid;place-items:center;aspect-ratio:16/9;background:#002855;color:white;border-radius:14px;text-align:center;font-weight:bold}
+.video small{color:#97E152;font-weight:normal}
+.video iframe{width:100%;height:100%;border:none}
+.band{background:white;margin-top:10px;padding-bottom:10px}
+.band aside{background:white}
+
+.meter{display:flex;align-items:center;gap:18px;margin:30px 0 0;color:#002855;font-weight:bold}
+progress{flex:1;min-width:0;height:12px;border:none;border-radius:10px;background:#002855;overflow:hidden;appearance:none}
+progress::-webkit-progress-bar{background:#002855}
+progress::-webkit-progress-value{background:#97E152}
+progress::-moz-progress-bar{background:#97E152}
+.root,.branch h3,.second{text-align:center;font-weight:bold;padding:12px 14px;border-radius:12px;color:#002855}
+.root{background:#002855;color:white;max-width:480px;margin:28px auto 0;position:relative}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:4%;position:relative;margin-top:36px}
+.branches:before{content:"";position:absolute;top:-18px;left:24%;right:24%;height:18px;border:2px solid #002855;border-bottom:none;border-radius:10px 10px 0 0}
+.root:after,.branch>*+*:before{content:"";position:absolute;height:18px;left:calc(50% - 1px);width:2px;background:#002855}
+.root:after{top:100%}
+.branch>*+*{position:relative;margin-top:18px}
+.branch>*+*:before{bottom:100%}
+
+.branch{min-width:0;--color:#97E152}
+.branch+.branch{--color:#46B1EF}
+.branch h3{background:var(--color);margin-bottom:0}
+
+.branches{grid-template-rows:auto repeat(5,auto);row-gap:0;column-gap:4%}
+.branch{display:grid;grid-template-rows:subgrid;grid-row:span 6}
+.flip{display:grid;perspective:1200px;min-height:152px}
+.flip input{position:absolute;width:1px;height:1px;opacity:0}
+.face,.reverse{grid-area:1/1;border-radius:14px;transition:transform .32s ease,visibility 0s .16s,box-shadow .2s ease;backface-visibility:hidden}
+.face{background:white;color:#002855;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;font-size:22px;cursor:pointer;border-left:5px solid var(--color);gap:5px;line-height:1.35;box-shadow:0 3px 14px rgba(0,40,85,.11)}
+.face small{font-size:16px;color:#002855;font-weight:400}
+.turn{display:grid;place-items:center;background:var(--color);border-radius:50%;width:46px;height:46px;color:#002855;margin-bottom:4px}
+.turn svg{width:25px;height:25px}
+.seen .turn{background:#97E152}
+.seen .turn svg{display:none}
+.seen .turn:before{content:"✓";font-size:24px}
+.seen h4:before{content:"✓ ";color:#002855}
+@media(hover:hover){.face:hover{box-shadow:0 6px 20px rgba(0,40,85,.17)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.flip input:not(:checked)~.face:hover{transform:translateY(-2px)}}
+.reverse{padding:18px 22px;background:white;border:0;border-left:5px solid var(--color);box-shadow:0 4px 16px rgba(0,40,85,.11);position:relative;line-height:1.45;visibility:hidden;transform:rotateY(180deg)}
+.reverse h4{margin:0 0 8px;font-size:18px;color:#002855}
+.reverse blockquote{margin:10px 0;padding-left:14px;border-left:3px solid #97E152;font-style:italic}
+strong{color:#002855}.template{color:#0070F0}
+.reverse li+li{margin-top:6px}
+.reverse p+ol{margin-top:8px}
+#after-appointment ol>li+li{margin-top:14px}
+#after-appointment li ul{margin:6px 0 0;padding-left:24px;list-style:disc}
+#after-appointment ul li+li{margin-top:4px}
+#after-appointment li{line-height:1.5}
+.reverse .cover{position:absolute;inset:0;cursor:pointer;border-radius:inherit;z-index:1}
+.flip input:checked~.face{transform:rotateY(-180deg);visibility:hidden}
+.flip input:checked~.reverse{transform:rotateY(0);visibility:visible}
+.flip:has(input:focus-visible){outline:3px solid #0070F0;outline-offset:3px;border-radius:14px}
+@media(prefers-reduced-motion:reduce){.face,.reverse{transition:none}}
+@media(max-width:710px){.outlook,.branches{display:grid;grid-template-columns:1fr;grid-template-rows:auto;gap:24px}.branch{display:block;grid-row:auto}.branches{margin-top:18px}.branches:before{display:none}h2{font-size:21px}.meter{gap:10px}}
+@media print{.face,.video{display:none}.reverse{visibility:visible;transform:none}}
+#after-appointment aside{border:0;border-radius:14px;box-shadow:0 4px 18px rgba(0,40,85,.11);padding:16px 20px;line-height:1.5}
+</style></head><body><main>
+<div style="background-color:#002855;padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Appointment Process</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 3 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 6m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
 </div>
-        </div>
-      </section>
 
-      <section id="before-appointment" aria-labelledby="before-title">
-        <h2 id="before-title">Before the Appointment</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <ul>
-          <li>Send the <strong>Peer Navigator Appointment Confirmation</strong> email. Categorize as <strong>Coaching</strong> when the email has been sent.</strong></li>
-          <li>Review the appointment details on your Outlook calendar.</li>
-          <li>Look up the student in the <strong>Call Verification Dashboard</strong> and keep it open before placing the call.</li>
-          <li>Use your <strong>WGU-issued Jabra headset</strong> during appointments. This is required.</li>
-          <li>Open and lock your personal Webex room so the next student can’t join the current appointment early.</li>
-        </ul>
-        <aside class="callout"><p><strong>Tip.</strong> Use the dial pad to test your audio.</p></aside>
-      </section>
-
-      <section id="placing-a-call" aria-labelledby="call-title">
-        <div class="two-columns with-video">
-          <div>
-            <h2 id="call-title">Placing a Call in Genesys</h2>
-            <div class="section-divider" aria-hidden="true"></div>
-            <ol>
-              <li>In the left menu, click <strong>Workspace</strong>, then <strong>Agent Workspace</strong>.</li>
-              <li>Find the arrow pointing toward the mail icon next to the left menu. Click the phone icon to the left of the mail icon to <strong>Start a new call</strong>.</li>
-              <li>Select your school’s queue to call on its behalf.</li>
-              <li>Enter the student’s phone number and press the green call button.</li>
-            </ol>
-          </div>
-          <div class="video-panel">
-            <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;" src="https://www.canva.com/design/DAGiZfHMfDQ/kd90mB7G59wxXOM0O7706w/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
+<section class="objective"><h2>Learning Objective</h2><ul><li>Prepare for a student appointment, guide the student through the session, and complete the follow-up steps for an answered or missed call.</li></ul></section>
+<section><h2>SharePoint Resources You’ll Need</h2>
+<ul><li>Appointment Email Templates</li>
+<li>Call Verification Dashboard</li>
+<li>Course Lookup Tool</li></ul></section>
+<section><h2>Checking for New Appointments</h2>
+<div class="outlook"><div><p>Use your <strong>administrative time each day</strong> to check your Outlook calendar for new student appointments next to your <strong>Open Appointment</strong> blocks. You’ll recognize each booking by the student’s first and last name and student ID number in the title of the 30-minute block.</p>
+<p>To make sure students can book only during your designated appointment times, set <strong>Show as</strong> to <strong>Free</strong> for your Open Appointment blocks and keep the rest of your calendar <strong>completely blocked off</strong>.</p>
+<p>Send the <strong class="template">Peer Navigator Appointment Confirmation</strong> email when a new appointment appears. Right-click the Outlook block and select <strong>Categorize</strong>, then <strong>Coaching</strong>.</p>
 </div>
-          </div>
-        </div>
-        <aside class="callout">
-          <p><strong>Important.</strong> Always call through your school’s queue so Genesys records the call.</p>
-          <p>Skip the <strong>Go on Queue</strong> button and the call button on the right side of the screen. Those controls skip the queue selection prompt.</p>
-        </aside>
-      </section>
+<div class="video"><!-- Replace the placeholder span with the Outlook video iframe. --><span>Outlook calendar demo<br><small>Video placeholder</small></span></div></div></section>
 
-      <section aria-labelledby="outcomes-title">
-        <h2 id="outcomes-title">Call Outcomes</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="two-columns">
-          <article class="outcome" aria-labelledby="missed-title">
-            <p class="outcome-label">Student Doesn’t Answer</p>
-            <h3 id="missed-title">Missed Call/No Student Process</h3>
-            <ol>
-              <li>
-                Leave a FERPA-compliant voicemail letting the student know you’ll call back in 5 minutes.
-                <blockquote>“Hi ___! This is ___ from WGU. I will send an email to your account and call back in 5 minutes. Hope to hear from you soon!”</blockquote>
-              </li>
-              <li>Send the <strong>WGU Peer Navigator - Just Called</strong> email.</li>
-              <li>Wait <strong>5 minutes</strong> and call back. If the student answers, follow the appointment process.</li>
-              <li>
-                If the student misses the second call, leave another FERPA-compliant voicemail and send the <strong>WGU Peer Navigator - Missed Appointment</strong> email.
-                <blockquote>“Hi ___! This is ___ from WGU. I will send an email to your account. I hope we can connect another time!”</blockquote>
-              </li>
-              <li>Document the attempt in the <strong>Student Note Form</strong> and categorize the appointment as <strong>No Student (red)</strong> on your calendar.</li>
-            </ol>
-          </article>
+<section><h2>Before the Appointment</h2><div class="outlook">
+<ul><li>Right-click the appointment and select <strong>Open</strong>. If the student provided a course and a reason for scheduling, use the <strong>Course Lookup Tool</strong> to review the course structure and identify <em>possible</em> strategies.</li>
+<li><strong>Be prepared, not committed.</strong> Thinking through a few strategies ahead of time helps you plan what to ask and how to guide the student through practice. During the appointment, the student may describe a different challenge. Listen to what they share and choose a strategy together.</li>
+<li>Look up the student in the <strong>Call Verification Dashboard</strong> and keep it open for the call.</li>
 
-          <article id="student-answers" class="outcome" aria-labelledby="answered-title">
-            <p class="outcome-label">Student Answers</p>
-            <h3 id="answered-title">Appointment Process</h3>
-            <ol>
-              <li>
-                Greet the student and verify their identity using three points of identification.
-                <ul>
-                  <li>First and last name</li>
-                  <li>Program Mentor’s name. If the student has no assigned Program Mentor, use their Enrollment Counselor’s name.</li>
-                  <li>Student ID. If it’s unavailable, you can accept their username.</li>
-                </ul>
-              </li>
-              <li>Work through the <strong>AFFIRM</strong> model based on the student’s needs.</li>
-              <li>Share your screen in Webex on every call except accountability calls.</li>
-              <li>On every call, facilitate strategy practice, demonstrate how to access resources, or do both. Use only strategies and resources from the <strong>Peer Navigator Toolbox</strong> or approved course or WGU resources.</li>
-              <li>If you have the next time slot free, you may offer to extend the appointment. If the student agrees, pause briefly and use the scheduling link to book them into the next available slot.</li>
-              <li>At the end of the call, encourage the student to schedule a follow-up while they’re still on the line. Ask them to complete the survey in the post-appointment email.</li>
-            </ol>
-            <p class="next-step"><a href="#after-appointment">After the Appointment &rarr;</a></p>
-          </article>
-        </div>
-      </section>
+<li>Open and lock your personal Webex room so the next student can’t join early.</li></ul>
+<div class="video"><!-- Replace the span with the pre-appointment video iframe. --><span>Before the Appointment<br><small>Video placeholder</small></span></div></div></section>
+<section class="band" id="tree"><h2>Calling the Student</h2>
+<p>Flip each card to reveal its instructions. Click a card again to turn it over. Work through both branches. A checkmark stays on each card you’ve opened, even when you flip it back.</p>
 
-      <section id="after-appointment" aria-labelledby="after-title">
-        <h2 id="after-title">After the Appointment</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <ol>
-          <li>
-            Complete and submit the <strong>Student Note Form</strong> on the <strong>same day as the appointment</strong>. Follow all note etiquette guidelines.
-            <ul>
-              <li>Use course code <strong>ORA</strong> for new students in Orientation.</li>
-              <li>Use <strong>N/A</strong> only when absolutely necessary.</li>
-            </ul>
-          </li>
-          <li>Complete and send the <strong>Post-Appointment Summary</strong> email.</li>
-        </ol>
-        <aside class="callout"><p><strong>Interaction Data reminder.</strong> Exclude routine emails, such as pre- and post-appointment emails, from email exchanges in the Interaction Data log.</p></aside>
-      </section>
-    </main>
-  </div>
-</body>
-</html>
+<div class="root">Does the student answer the first call?</div>
+<div class="branches"><div class="branch"><h3>Student Answers</h3><div class="flip">
+<input id="step1" type="checkbox" aria-label="Student answers, step 1: show instructions" aria-controls="info1">
+<label for="step1" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 1<small>Click to reveal</small></label>
+<div class="reverse" id="info1"><h4>Verify the student</h4><p>Greet the student and verify their identity using three points of identification.</p>
+<ol><li><strong>First and last name</strong></li><li><strong>Program Mentor’s name</strong>. If the student has no assigned Program Mentor, use their Enrollment Counselor’s name.</li><li><strong>Student ID</strong>. If it’s unavailable, you may accept their username.</li></ol><label for="step1" class="cover" aria-hidden="true"></label></div></div>
+<div class="flip">
+<input id="step2" type="checkbox" aria-label="Student answers, step 2: show instructions" aria-controls="info2">
+<label for="step2" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 2<small>Click to reveal</small></label>
+<div class="reverse" id="info2"><h4>Facilitate the appointment</h4><ul><li>Adapt <strong>AFFIRM</strong> to the student’s needs.</li><li>Share your screen in <strong>Webex</strong> on every call except accountability calls.</li><li>On every call, guide strategy practice, show how to access resources, or do both.</li><li>Use only the <strong>Strategy Toolbox</strong> and approved course or WGU resources.</li></ul><label for="step2" class="cover" aria-hidden="true"></label></div></div>
+<div class="flip">
+<input id="step3" type="checkbox" aria-label="Student answers, step 3: show instructions" aria-controls="info3">
+<label for="step3" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 3<small>Click to reveal</small></label>
+<div class="reverse" id="info3"><h4>If the next slot is free</h4><ul><li>If the next appointment slot is free, you may offer to extend the session.</li><li>If the student agrees, pause and use the scheduling link to book that slot before continuing.</li></ul><label for="step3" class="cover" aria-hidden="true"></label></div></div>
+<div class="flip">
+<input id="step4" type="checkbox" aria-label="Student answers, step 4: show instructions" aria-controls="info4">
+<label for="step4" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 4<small>Click to reveal</small></label>
+<div class="reverse" id="info4"><h4>Before ending the call</h4><ul><li>Encourage the student to schedule a follow-up while they’re still on the line.</li><li>Ask them to complete the survey in the post-appointment email.</li></ul><label for="step4" class="cover" aria-hidden="true"></label></div></div>
+<div class="flip">
+<input id="step5" type="checkbox" aria-label="Student answers, step 5: show instructions" aria-controls="info5">
+<label for="step5" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 5<small>Click to reveal</small></label>
+<div class="reverse" id="info5"><h4>After the appointment</h4><ul><li>Submit the <strong>Student Note Form</strong> on the same day as the appointment.</li><li>Send the <strong class="template">Post-Appointment Summary</strong> email.</li></ul><label for="step5" class="cover" aria-hidden="true"></label></div></div>
+</div><div class="branch"><h3>No Answer</h3><div class="flip">
+<input id="step6" type="checkbox" aria-label="No answer, step 1: show instructions" aria-controls="info6">
+<label for="step6" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 1<small>Click to reveal</small></label>
+<div class="reverse" id="info6"><h4>Leave the first voicemail</h4>Leave a FERPA-compliant voicemail letting the student know you’ll call back in five minutes.
+<blockquote>“Hi ___! This is ___ from WGU. I’ll send an email to your account and call back in five minutes. Hope to hear from you soon!”</blockquote><label for="step6" class="cover" aria-hidden="true"></label></div></div>
+<div class="flip">
+<input id="step7" type="checkbox" aria-label="No answer, step 2: show instructions" aria-controls="info7">
+<label for="step7" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 2<small>Click to reveal</small></label>
+<div class="reverse" id="info7"><h4>Send the Just Called email</h4>Send the <strong class="template">WGU Peer Navigator - Just Called</strong> email.<label for="step7" class="cover" aria-hidden="true"></label></div></div>
+<div class="flip">
+<input id="step8" type="checkbox" aria-label="No answer, step 3: show instructions" aria-controls="info8">
+<label for="step8" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 3<small>Click to reveal</small></label>
+<div class="reverse" id="info8"><h4>Call back in 5 minutes</h4><ul><li>Wait <strong>5 minutes</strong>, then call back.</li><li>If the student answers, start with verification in Step 1 of the <strong>Student Answers</strong> branch.</li><li>If they miss the callback, continue to Step 4 below.</li></ul><label for="step8" class="cover" aria-hidden="true"></label></div></div>
+<div class="flip">
+<input id="step9" type="checkbox" aria-label="No answer, step 4: show instructions" aria-controls="info9">
+<label for="step9" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 4<small>Click to reveal</small></label>
+<div class="reverse" id="info9"><h4>Second missed call: voicemail and email</h4><ul><li>Leave another FERPA-compliant voicemail.<blockquote>“Hi ___! This is ___ from WGU. I’ll send an email to your account. I hope we can connect another time!”</blockquote></li><li>Send the <strong class="template">WGU Peer Navigator - Missed Appointment</strong> email.</li></ul><label for="step9" class="cover" aria-hidden="true"></label></div></div>
+<div class="flip">
+<input id="step10" type="checkbox" aria-label="No answer, step 5: show instructions" aria-controls="info10">
+<label for="step10" class="face"><span class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-3-3m0 5v-5h5"/></svg></span>Step 5<small>Click to reveal</small></label>
+<div class="reverse" id="info10"><h4>Document the missed appointment</h4><ul><li>Document the attempt in the <strong>Student Note Form</strong>.</li><li>Categorize the appointment as <strong>No Student (red)</strong> on your Outlook calendar.</li></ul><label for="step10" class="cover" aria-hidden="true"></label></div></div>
+</div></div>
+<div class="meter"><span id="count" role="status">0 of 10 steps opened</span><progress max="10" value="0" aria-label="Steps opened"></progress></div>
+</section>
+<section id="after-appointment"><h2>After the Appointment</h2>
+<ol><li>Complete and submit the <strong>Student Note Form</strong> on the <strong>same day as the appointment</strong>. Follow all note etiquette guidelines.
+<ul><li>Use course code <strong>ORA</strong> for new students in Orientation.</li><li>Avoid using <strong>N/A</strong>. It negatively impacts data quality.</li></ul></li>
+<li>Complete and send the <strong class="template">Post-Appointment Summary</strong> email.</li></ol>
+<aside><strong>Interaction Data reminder:</strong> Exclude routine emails, including pre- and post-appointment emails, from email exchanges in the Interaction Data log.</aside></section>
+<section><h2>Unfilled Appointment Time</h2>
+<div class="outlook"><div>
+<p>When no student books an available appointment slot, use that time for <strong>outreach calling</strong>. You should average approximately 3 outreach calls per 30-minute unfilled appointment.</p>
+<ol><li>Create a separate <strong>30-minute</strong> calendar block titled <strong>Unfilled Appointment</strong> for each slot that went unbooked.</li>
+<li>Choose the <strong>Unfilled Appointments</strong> category and set <strong>Show as</strong> to <strong>Free</strong>.</li>
+<li>Keep each block at 30 minutes. If you had an hour of unfilled appointment time, enter two separate 30-minute blocks.</li></ol><p style="margin-top:18px">All unfilled appointment blocks should be added <strong>at the end of each shift.</strong> Do not preload them on your calendar.</p></div>
+<div class="video"><!-- Replace the span with the unfilled appointment video iframe. --><span>Unfilled Appointment Time<br><small>Video placeholder</small></span></div></div></section>
+</main>
+<script>
+const cards=document.querySelectorAll('.flip input');
+const seen=new Set();
+function track(card){
+ if(!card.checked)return;
+ seen.add(card.id);
+ card.parentElement.classList.add('seen');
+ card.parentElement.querySelector('small').textContent='Click to review';
+ document.querySelector('progress').value=seen.size;
+ document.getElementById('count').textContent=seen.size+' of '+cards.length+' steps opened';
+}
+cards.forEach(card=>{card.addEventListener('change',()=>track(card));track(card)});
+</script></body></html>
