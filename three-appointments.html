@@ -1,287 +1,110 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to Peer Coaching</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
-    * { 
-      font-family: Arial, sans-serif;
-    }
-    
-    h1, h2, h3, h4, h5, h6 {
-      font-family: Arial, sans-serif;
-    }
-    
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .section-divider {
-      height: 3px;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1:1 Coaching Appointments | Week 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    .draggable-item {
-      cursor: grab;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
+body *{font-family:Arial,sans-serif!important}
 
-    .draggable-item:active {
-      cursor: grabbing;
-      opacity: 0.7;
-      transform: scale(1.05);
-    }
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
 
-    .drop-zone {
-      min-height: 120px;
-      transition: all 0.2s ease;
-      border: 2px dashed transparent;
-      border-radius: 8px;
-    }
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
 
-    .drop-zone.drag-over {
-      background-color: rgba(151, 225, 82, 0.1);
-      border-color: #97E152;
-    }
 
-    .placed-item {
-      animation: slideIn 0.3s ease;
-    }
 
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  #app-wrapper, #app-wrapper :is(p, li, span, a, button) { font-size: 16px !important; }
-  #app-wrapper h1 { color: #fff; font-size: 36px !important; }
-  #app-wrapper h2 { font-size: 24px !important; }
-  #app-wrapper h3 { font-size: 20px !important; }
-  #app-wrapper main :is(p, li, span) { color: #000 !important; }
-  #app-wrapper main :is(strong, b, p.font-bold, p.font-semibold) { color: #0070F0 !important; }
-  @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px !important; }
-    #app-wrapper h2 { font-size: 30px !important; }
-  }
-  @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px !important; }
-  }
-    #app-wrapper main > section { padding-block: 1.25rem; }
-  #app-wrapper main > section:first-child { padding-top: .75rem; }
-  #app-wrapper main > section:last-child { padding-bottom: 2.5rem; }
-  #app-wrapper main > section > .text-center.mb-12 { margin-bottom: 1.5rem; }
-  #app-wrapper main > section > .text-center.mb-12 > .section-divider { margin-bottom: 0; }
-</style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
- </head>
- <body class="h-full">
-  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: #ffffff;">
-   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-    <div class="absolute inset-0 opacity-5">
-     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-       <pattern id="hero-pattern" x="0" y="0" width="80" height="80" patternunits="userSpaceOnUse">
-        <circle cx="40" cy="40" r="1" fill="white" />
-       </pattern>
-      </defs> <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-     </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-20 text-center">
-     <div class="fade-in" style="animation-delay: 0.1s;">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(151, 225, 82, 0.2);">
-       <span class="w-2 h-2 rounded-full animate-pulse" style="background: #97E152;"></span> <span class="text-sm font-medium" style="color: #97E152;">Week Three</span>
-      </div>
-     </div>
-     <h1 id="main-title" class="fade-in text-5xl md:text-6xl font-bold text-white mb-6" style="animation-delay: 0.2s;">1:1 Appointments</h1>
-     <p id="subtitle" class="fade-in text-xl max-w-3xl mx-auto" style="color: rgba(255,255,255,0.95); animation-delay: 0.3s;">Individualized support tailored to each student's unique challenges and goals</p>
-    </div>
-    <svg class="w-full" viewbox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display: block; margin-bottom: -1px;">
-     <path d="M0,50 Q360,10 720,50 T1440,50 L1440,100 L0,100 Z" fill="#ffffff" />
-    </svg>
-   </header>
-   <main class="max-w-6xl mx-auto px-6">
-    <section class="py-12 fade-in" style="animation-delay: 0.5s;">
-     <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-      <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); overflow: hidden; border-radius: 8px; will-change: transform;"><iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;" src="https://www.canva.com/design/DAG5to6L4Eg/0vjdMoJtQ0dONUcuKB3X3w/watch?embed" allowfullscreen allow="fullscreen"></iframe>
-      </div>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.6s;">
-     <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4" style="color: #002855;">What Are 1:1 Appointments?</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="max-w-3xl mx-auto space-y-6">
-      <p class="text-lg text-gray-700 leading-relaxed">Peer interns offering coaching appointments provide individualized support tailored to each student's unique challenges, goals, and learning process. While no two appointments will look exactly the same, successful sessions generally follow the same coaching flow.</p>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.6s;">
-     <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4" style="color: #002855;">Coach Responsibilities</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="max-w-3xl mx-auto bg-gradient-to-r from-indigo-50 to-blue-50 rounded-2xl p-8 border border-indigo-200">
-      <div class="space-y-4">
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Verify the student at the start of the appointment</p>
-       </div>
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Ask clarifying questions to help students articulate what they want to achieve</p>
-       </div>
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Focus on strategy and resources rather than giving advice or teaching content</p>
-       </div>
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Let students actively practice the strategy while you facilitate and guide</p>
-       </div>
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Send a follow-up email with resources discussed and a scheduling link</p>
-       </div>
-      </div>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.7s;">
-     <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4" style="color: #002855;">The Coaching Flow</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="grid md:grid-cols-1 gap-8 max-w-3xl mx-auto">
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #0070F0;">
-       <h3 class="font-bold text-2xl mb-4" style="color: #002855;">Achievement Orientation &amp; Frame the Session</h3>
-       <p class="text-gray-700 leading-relaxed mb-4">Begin by asking questions that help the student clarify what they want to achieve. Avoid making assumptions based on your own experiences.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">Example questions:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
-        <li>"Tell me a little bit about how things are going."</li>
-        <li>"What are some things you've tried so far?"</li>
-        <li>"Which would be most impactful to focus on right now?"</li>
-       </ul>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #46B1EF;">
-       <h3 class="font-bold text-2xl mb-4" style="color: #002855;">Focus on the Strategy</h3>
-       <p class="text-gray-700 leading-relaxed mb-4">Introduce a strategy or resource that may help the student move forward. Clearly explain what the strategy is, why it's helpful, and how to use it effectively.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">Model the strategy using an "I do" approach. Share relevant course material, demonstrate a template from the Peer Coaching Toolbox, and apply the strategy while thinking aloud through the process.</p>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #0070F0;">
-       <h3 class="font-bold text-2xl mb-4" style="color: #002855;">Intentional Practice</h3>
-       <p class="text-gray-700 leading-relaxed mb-4">Shift into the role of facilitator. The goal is for the student to actively practice the strategy themselves. Do not complete the work, provide answers, or teach course content.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">Guiding questions:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
-        <li>"What stands out most in this section?"</li>
-        <li>"What keywords or details would fit best into our strategy?"</li>
-        <li>"Where might we look for additional clarity?"</li>
-       </ul>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #46B1EF;">
-       <h3 class="font-bold text-2xl mb-4" style="color: #002855;">Reflect and Review</h3>
-       <p class="text-gray-700 leading-relaxed mb-4">As the appointment closes, encourage the student to reflect on their experience, identify key takeaways, and determine next steps.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">Reflection questions:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
-        <li>"What part of today's session was most helpful?"</li>
-        <li>"What is your biggest takeaway from today?"</li>
-        <li>"What is one thing you plan to do next?"</li>
-       </ul>
-       <p class="text-gray-700 leading-relaxed mt-4">Let the student know they will receive a follow-up email with resources discussed, copies of templates used, and a scheduling link for future appointments.</p>
-      </div>
-     </div>
-    </section>
-   </main>
-  </div>
-  <script>
-    const defaultConfig = {
-      main_title: "1:1 Appointments",
-      subtitle: "Individualized support tailored to each student's unique challenges and goals",
-      primary_color: "#002855",
-      accent_color: "#0070F0",
-      highlight_color: "#97E152",
-      text_color: "#374151",
-      font_family: "Inter",
-      font_size: 16
-    };
+.checks{list-style:none;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:13px;margin:0}
+.checks li:before{content:"✓";background:#97e152;color:#002855;border-radius:50%;width:25px;height:25px;text-align:center;flex:none;font-weight:bold}
+.flow{margin-top:42px;background:#eef6f9;padding-bottom:40px}
+article{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;background:white;border-radius:16px;padding:26px;margin-top:20px;box-shadow:0 3px 12px #0028550c}
+article h3{grid-column:1/-1;display:flex;align-items:center;gap:13px;margin:0}
+b{border-radius:50%;background:#002855;color:white;flex:none;width:38px;text-align:center;line-height:38px}
+article:nth-of-type(2) b{background:#0070f0}
+article:nth-of-type(3) b{background:#46b1ef;color:#001731}
+article:nth-of-type(4) b{background:#97e152;color:#002855}
+blockquote{margin:0}blockquote strong{display:block;color:#0070F0;margin-bottom:6px}
+blockquote p+p{margin-top:7px}
+.student{font-size:19px;color:#002855;margin-top:18px}
+@media(max-width:740px){article{grid-template-columns:1fr;padding:20px}h2{font-size:21px}}
 
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          const titleEl = document.getElementById('main-title');
-          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
-
-          const subtitleEl = document.getElementById('subtitle');
-          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
-
-          const baseSize = config.font_size || defaultConfig.font_size;
-          document.body.style.fontSize = `${baseSize}px`;
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.primary_color || defaultConfig.primary_color,
-              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
-            },
-            {
-              get: () => config.highlight_color || defaultConfig.highlight_color,
-              set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
-            }
-          ],
-          borderables: [],
-          fontEditable: {
-            get: () => config.font_family || defaultConfig.font_family,
-            set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
-          },
-          fontSizeable: {
-            get: () => config.font_size || defaultConfig.font_size,
-            set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
-          }
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["subtitle", config.subtitle || defaultConfig.subtitle]
-        ])
-      });
-    }
-  </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ff49539c7a47d21',t:'MTc3OTM3NzAxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
-</html>
+.strategies{margin:26px 0 0}
+.strategies>div{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:20px;padding:20px 0}
+.strategies>div+div{border-top:1px solid #dce8ef}
+.strategies dt,.gear li{display:flex;align-items:center;gap:16px}
+.strategies dt{font-size:18px;font-weight:bold;color:#002855;line-height:1.3}
+.strategies dd{margin:0}
+.strategies dd strong{display:block;color:#0070F0;font-size:inherit}
+.symbol{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;color:white;background:#002855}
+.symbol svg{width:26px;height:26px}
+.symbol.c1{background:#0070f0}
+.symbol.c2{background:#46b1ef;color:#001731}
+.symbol.c3{background:#97e152;color:#002855}
+.gear{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px 42px}
+.gear li{margin:0}
+.gear strong{color:#002855}
+@media(max-width:760px){.strategies>div,.gear{grid-template-columns:1fr}.strategies>div{gap:12px}.gear{gap:20px}}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">1:1 Coaching Appointments</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 3 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 5m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Use the AFFIRM framework to guide a student through a 1:1 appointment, from identifying a goal to planning how they’ll use a strategy independently.</li></ul></section>
+<section><h2>What Are 1:1 Appointments?</h2>
+<p>In a 1:1 appointment, you meet individually with one student to work toward a goal they choose. For example, a student might tell you, “I keep rereading this chapter, but it’s still confusing.” As you talk, you learn that they’re mixing up similar terms. Together, you choose a strategy and give the student time to practice using it.</p>
+<h3 style="margin-top:24px">Coach Responsibilities</h3>
+<ul class="checks">
+<li>Verify the student’s identity at the start of each appointment in accordance with FERPA requirements.</li>
+<li>Send both the pre-appointment and post-appointment emails.</li>
+<li>Follow the Peer Navigator calendaring practices for each appointment.</li>
+<li>Ask clarifying questions to find out what’s happening for the student, what they’ve tried, and what they want to accomplish.</li>
+<li>Match study strategies and resources to the student’s challenges without teaching course content or giving advice.</li>
+<li>Give the student time to practice a study strategy with your guidance, or coach them through finding and using a resource.</li>
+</ul>
+</section>
+<section><h2>How to Be Successful in an Appointment</h2>
+<p>The questions you ask during <strong>Achievement Orientation</strong> and <strong>Frame the Session</strong> help you choose a strategy or resource that fits the student’s challenge. If the student has trouble describing where they’re stuck, <strong>look at the course material together before selecting a strategy.</strong></p>
+<p>It can be helpful to use <strong>partnering language</strong> throughout the appointment. Phrases like “Let’s look at it together” and “Let’s try this strategy and see how it works for you” invite the student to work alongside you as they get started. As they practice, powerful questions like “What would you try next?” encourage them to take more ownership of their learning.</p>
+<div style="position:relative;width:100%;height:0;padding-top:56.25%;padding-bottom:0;box-shadow:0 2px 8px 0 rgba(63,69,81,0.16);margin-top:1.6em;margin-bottom:0.9em;overflow:hidden;border-radius:8px;will-change:transform">
+<iframe title="1:1 Appointment Demonstration" loading="lazy" style="position:absolute;width:100%;height:100%;top:0;left:0;border:none;padding:0;margin:0" src="https://www.canva.com/design/DAG5to6L4Eg/0vjdMoJtQ0dONUcuKB3X3w/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+</div></section>
+<section class="flow"><h2>The Coaching Flow</h2>
+<p>Follow one student through an appointment. Notice how the student takes on more of the work as the session progresses. Choose questions that fit what you hear and give the student time to respond.</p>
+<p class="student"><strong>Student</strong> &nbsp; “I read the chapter twice. I recognize the terms, but when I see them together, I mix them up.”</p>
+<article><h3><b>1</b>Achievement Orientation &amp; Frame the Session</h3>
+<div><p>After verifying the student, ask what brought them to the appointment and what they’ve tried so far. Agree on a goal for your time together.</p><p>Here, the student wants a way to tell two similar terms apart when they study.</p></div>
+<blockquote><strong>Clarify the goal</strong><p>“Tell me a little about what happens when you see those terms together.”</p><p>“What have you tried so far?”</p><p>“What would be most helpful to focus on today?”</p></blockquote></article>
+<article><h3><b>2</b>Focused Instruction</h3>
+<div><p><strong>Invite the student into your Webex room.</strong> Begin <strong>I Do</strong> by explaining what the strategy is, when to use it, and why it helps. Open a T-chart template from the <a href="https://westerngovernorsuniversity.sharepoint.com/sites/SILeaderTeamSpace/SitePages/Peer-Coaching-Toolbox.aspx" target="_blank" rel="noopener">Strategy Toolbox</a> alongside the reading.</p><p>Use a short example from the course to model how you choose and organize information.</p></div>
+<blockquote><strong>Think aloud as you model</strong><p>“A T-chart puts two ideas side by side. You can use it any time you want to compare two concepts and see where they differ.”</p><p>“I’ll put one term at the top of each column. I see that both descriptions mention when the term applies, so I’ll underline those phrases and put them across from each other in my own words.”</p></blockquote></article>
+<article><h3><b>3</b>Intentional Practice</h3>
+<div><p><strong>Share the link to your template with the student.</strong> Explain how to participate and walk them through the on-screen directions <em>(included in most templates)</em>.</p><p>For <strong>We Do</strong>, let the student choose the next detail and write it in their own words. If they pause, give them time to think.</p><p>Offer feedback on how they use the chart. If they’re unsure about an answer, help them locate the passage they can use to check it.</p></div>
+<blockquote><strong>Guide the student’s practice</strong><p>“What stands out most in this section?”</p><p>“Which details would you like to compare next?”</p><p>“Where in the reading could you check that?”</p></blockquote></article>
+<article><h3><b>4</b>Reflect and Review</h3>
+<div><p>Invite the student to look back at their work and identify what helped. Agree on a specific next step they can take independently after the session. That’s <strong>You Do</strong>.</p></div>
+<blockquote><strong>Make a plan together</strong><p>“What did you notice when you put those details side by side?”</p><p>“What’s your biggest takeaway from today?”</p><p>“When will you try the chart on your own?”</p></blockquote></article>
+<p style="margin-top:24px"><strong>Before ending the call,</strong> encourage the student to schedule another appointment while you’re still together. Let them know what to expect in your follow-up email.</p>
+<p>“Would you like to schedule another appointment now so we can check in on how the T-chart is working for you? I’ll also email you the resources we discussed, the T-chart template we practiced with today, and a scheduling link.”</p></section>
+<section><h2>Appointment Requirements</h2><ul class="gear"><li><span class="symbol c0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 11h4v7H5q-2 0-2-2zM21 11h-4v7h4"/></svg></span><span>Use your <strong>WGU-issued headset</strong> for every appointment.</span></li>
+<li><span class="symbol c1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20v13H2z M12 17v4M8 21h8M8 11l4-4 4 4M12 7v7"/></svg></span><span>Use <strong>both your laptop and your monitor</strong> for screen sharing.</span></li>
+<li><span class="symbol c2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12v12H3zM15 10l6-4v12l-6-4"/></svg></span><span>Keep your camera on throughout the appointment.</span></li>
+<li><span class="symbol c3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M5 6v14q0 2 2 2h10q2 0 2-2M7 2h10q2 0 2 2v11M11 19h2"/></svg></span><span><strong>Never call or text students from a personal device.</strong></span></li>
+<li><span class="symbol c1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l2 5-3 2q2 4 6 6l2-3 5 2v3q0 3-3 3C10 21 3 14 3 6q0-3 3-3Z"/></svg></span><span>Always call through <strong>your school’s queue in Genesys</strong>.</span></li>
+<li><span class="symbol c2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 8h18 M8 14l3 3 5-6"/></svg></span><span>You must use the <strong>Webex app</strong> and keep it updated. Do not use the browser version.</span></li>
+</ul></section>
+<section style="margin-top:18px"><h2>Reflection Questions</h2><ul><li>Think of a time someone helped you learn a new skill. When did you feel ready to try it on your own?</li><li>As you picture your first appointment, where might you feel tempted to take over? What would help you give the student more time?</li></ul></section>
+</main></body></html>
