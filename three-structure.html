@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting Challenges to Strategies | Week 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
+
+body *{font-family:Arial,sans-serif!important}
+
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
+
+
+
+.checks{list-style:none;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:13px;margin:0}
+.checks li:before{content:"✓";background:#97e152;color:#002855;border-radius:50%;width:25px;height:25px;text-align:center;flex:none;font-weight:bold}
+.flow{margin-top:42px;background:#eef6f9;padding-bottom:40px}
+article{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;background:white;border-radius:16px;padding:26px;margin-top:20px;box-shadow:0 3px 12px #0028550c}
+article h3{grid-column:1/-1;display:flex;align-items:center;gap:13px;margin:0}
+b{border-radius:50%;background:#002855;color:white;flex:none;width:38px;text-align:center;line-height:38px}
+article:nth-of-type(2) b{background:#0070f0}
+article:nth-of-type(3) b{background:#46b1ef;color:#001731}
+article:nth-of-type(4) b{background:#97e152;color:#002855}
+blockquote{margin:0}blockquote strong{display:block;color:#0070F0;margin-bottom:6px}
+blockquote p+p{margin-top:7px}
+.student{font-size:19px;color:#002855;margin-top:18px}
+@media(max-width:740px){article{grid-template-columns:1fr;padding:20px}h2{font-size:21px}}
+.video{width:100%;aspect-ratio:16/9;background:#002855;color:white;border-radius:14px;display:grid;place-items:center;text-align:center;margin-top:30px;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0}
+.video p{font-weight:bold;font-size:clamp(16px,3vw,23px);padding:12px}
+.video span{font-size:16px;font-weight:400;color:#d9efff}
+
+.strategies{margin:26px 0 0}
+.strategies>div{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:20px;padding:20px 0}
+.strategies>div+div{border-top:1px solid #dce8ef}
+.strategies dt,.gear li{display:flex;align-items:center;gap:16px}
+.strategies dt{font-size:18px;font-weight:bold;color:#002855;line-height:1.3}
+.strategies dd{margin:0}
+.strategies dd strong{display:block;color:#0070F0;font-size:inherit}
+.symbol{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;color:white;background:#002855}
+.symbol svg{width:26px;height:26px}
+.symbol.c1{background:#0070f0}
+.symbol.c2{background:#46b1ef;color:#001731}
+.symbol.c3{background:#97e152;color:#002855}
+.gear{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px 42px}
+.gear li{margin:0}
+.gear strong{color:#002855}
+@media(max-width:760px){.strategies>div,.gear{grid-template-columns:1fr}.strategies>div{gap:12px}.gear{gap:20px}}
+table{width:100%;border-collapse:collapse;text-align:left;margin:20px 0}td,th{padding:16px 12px}th{background:#eef6f9;color:#002855}td+td{font-weight:bold;color:#002855;width:35%}tr+tr{border-top:1px solid #dce8ef}aside{background:#fff;border:1px solid #e6edf2;border-radius:16px;box-shadow:0 5px 18px rgba(0,40,85,.09);padding:18px 22px}
+
+.contexts{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.contexts>div{border-radius:16px;border:1px solid #dce8ef;border-left:5px solid #0070f0;box-shadow:0 5px 18px #0028550c;padding:24px}
+.contexts>div+div{border-left-color:#97e152}
+.quote{font-style:italic;color:#002855}
+.practice{background:#eef6f9;margin-top:32px;padding-bottom:40px}
+.game{margin-top:22px;border-radius:16px;background:white;overflow:hidden;box-shadow:0 5px 16px #00285510}
+.top{background:#002855;color:white;padding:20px 5%;font-weight:bold}
+.track{display:flex;gap:6px;margin-top:12px}
+.track span{height:6px;background:#537293;flex:1;border-radius:4px}
+.track .done{background:#97e152}
+.play{padding:24px 5%}
+button{font:inherit;font-weight:bold;color:#002855;background:#97e152;border:0;border-radius:24px;padding:10px 20px;cursor:pointer}
+button:hover{background:#0070F0;color:white}
+button:focus-visible{outline:3px solid #0070f0;outline-offset:3px}
+#answers{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#answers button{background:white;border:1px solid #97b4ca;border-radius:10px}
+#answers button[aria-pressed=true]{color:white;background:#002855}
+#answers button:hover{background:#0070F0;color:white;border-color:#0070F0}
+#reply{border-left:4px solid #46b1ef;padding-left:16px;margin:16px 0}
+#feedback:not(:empty){margin-top:18px}
+#next,#ask{margin-top:18px}
+[hidden]{display:none!important}
+@media(max-width:720px){.contexts{grid-template-columns:1fr}td,th{padding:12px 7px}table{width:100%;table-layout:fixed}th:first-child{width:62%}.contexts>div{padding:18px}#answers button{width:100%}}
+table{width:100%;table-layout:fixed;margin-top:24px}th:first-child{width:62%}
+th{color:#002855;padding:16px 20px}td{padding:20px}
+.label{display:flex;align-items:center;gap:15px;color:#002855;font-size:18px;line-height:1.3}
+aside{margin-top:24px}
+@media(max-width:740px){table,tbody,td{display:block;width:auto!important}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tbody tr{display:grid;padding:16px 0;gap:10px}td{padding:0}.symbol{width:40px;height:40px}.label{font-size:16px}}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Connecting Challenges to Strategies</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 3 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 8m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+<section class="objective"><h2>Learning Objective</h2><ul><li>Use course structure to select a study strategy for course-specific appointments, general coaching appointments, and pre-planned live events.</li></ul></section>
+<section><h2>When to Use Course Structure</h2>
+<p>Every Peer Navigator needs to know how to use course structure to select a strategy. This skill helps you guide students who can’t pinpoint what’s going wrong. When you use it depends on the type of support you’re providing.</p>
+<p><strong>In every appointment, ask questions first and give the student time to describe their challenges in their own words.</strong> If they give you a clear sense of what they need, such as help remembering information or a way to organize ideas visually, you can offer strategy options right away.</p>
+<p>If they’re struggling to pinpoint what’s difficult, open the course material together. Use what you notice to ask follow-up questions and help the student identify where they’re getting stuck.</p>
+</section>
+<section><h2>In Live Events</h2><p>Live events are proactive, pre-planned sessions that focus on challenging areas of a course. Because of this, you’ll select your strategy without necessarily having student feedback to guide your decision. As you prepare, review the sections covered by the event topic. Look at how the material is organized and what students will need to do with it. This is especially helpful when you found the course or section easy and have little personal experience with what might make it challenging.</p></section>
+<section><h2>Choosing a Strategy</h2><table><thead><tr><th>What you might notice in the course or hear from the student</th><th>Strategy type to consider</th></tr></thead><tbody>
+<tr><td>Information is spread across readings, slides, or videos. “I’m not sure where to start or which details matter.”</td><td><div class="label"><span class="symbol c1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z M3 7h4M3 12h4M3 17h4M10 8h6M10 12h6M10 16h4"/></svg></span>Note-taking</div></td></tr>
+<tr><td>The section covers several similar topics or concepts that are easy to mix up.</td><td><div class="label"><span class="symbol c3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3z M3 9h18M12 4v16M6 13h3M15 13h3M6 16h3M15 16h3"/></svg></span>Graphic organizers</div></td></tr>
+<tr><td>The reading is dense, lengthy, or difficult to stay engaged with.</td><td><div class="label"><span class="symbol c0" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg></span>Reading strategies</div></td></tr>
+<tr><td>Key terms appear throughout the course. “I understand them when I’m reading, but I have trouble remembering them later.”</td><td><div class="label"><span class="symbol c2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 8v5l3 2"/></svg></span>Active recall</div></td></tr>
+<tr><td>The course includes formulas and practice problems. “I can follow the examples, but I get stuck trying one on my own.”</td><td><div class="label"><span class="symbol c1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7M6.5 2.5v7M15 6h6M4 15l5 5M4 20l5-5M15 16h6M15 20h6"/></svg></span>Problem-solving strategies</div></td></tr>
+</tbody></table><aside><strong>Note:</strong> Stay curious and ask follow-up questions. A student’s response may point to more than one strategy type. It’s okay to offer options!</aside></section><section class="practice"><h2>Practice: Find the Best Fit</h2>
+<p>In appointments, select the follow-up question to hear the student’s response. For live events, review the course material as you plan. Choose the strategy type that best fits each situation. Earn a point for each match. You can retry and explore every response.</p>
+<div class="game"><div class="top"><div id="score"></div><div class="track" aria-hidden="true"></div></div>
+<div class="play"><h3 id="context" tabindex="-1"></h3><p id="clue"></p>
+<button id="ask" aria-controls="details"></button>
+<div id="details" hidden><p id="reply" tabindex="-1"></p><strong>Which strategy type would you try first?</strong><div id="answers"></div><div role="status" id="feedback"></div></div>
+<button hidden id="next"></button></div></div></section>
+<section><h2>Reflection Questions</h2><ul><li>Think of a course you found easy. What might someone encountering that material for the first time find challenging?</li><li>When has the way a course was organized influenced how you studied? What would you want a Peer Navigator to understand about that experience?</li></ul></section>
+</main>
+<script>
+const types=['Note-taking','Graphic organizers','Reading strategies','Active recall','Problem-solving strategies'];
+const rounds=[
+['General coaching appointment','You’ve never taken this course. Each unit opens with a long reading and ends with a knowledge check. The student says, “I’ve read this twice.”','What happens when you get to the knowledge check?','I follow the reading just fine. As soon as I close it, I can’t bring the ideas to mind.',3,'The difficulty appears after the student closes the reading. Practicing how to retrieve ideas from memory fits that need.'],
+['Live event planning','You’re preparing an event on a group of closely related concepts. You found this unit easy when you took the course.','Review the course structure','Each section describes the same features of a different concept. The unit asks students to compare how those features differ.',1,'A graphic organizer can put the shared features side by side so students can compare the concepts during the event.'],
+['Course-specific appointment','The course includes videos, slides, and readings. The student has filled several pages with notes.','How are you deciding what goes into your notes?','I write down almost everything from every source. When I look back, I can’t find the main ideas.',0,'The student needs a way to select and organize important details across sources.'],
+['Live event planning','You’re preparing a live event on applying formulas. The course includes a formula list and several practice sets.','Review the course structure','The examples show each step. The practice sets ask students to choose a formula and decide which steps to take on their own.',4,'Plan to model a process for identifying relevant information and deciding which step to take next.'],
+['General coaching appointment','A chapter includes several related concepts. You’re considering a comparison activity.','What’s happening as you work through the chapter?','When I get through a section, I can tell the ideas apart. But I keep losing my place in the long paragraphs and rereading the same lines.',2,'The student can distinguish the concepts. A way to pace the reading and pause to check understanding addresses the earlier challenge.']
+];
+const hints=['selecting and recording key details','seeing connections or differences','staying engaged and making sense of a text while reading','bringing information to mind without looking','deciding how to work through a problem'];
+const el=id=>document.getElementById(id);
+let index=0,points=0,earned=false;
+const ask=el('ask'),next=el('next'),answers=el('answers');
+function progress(){
+el('score').textContent='Round '+(index+1)+' of 5  •  '+points+' of 5 points';
+document.querySelector('.track').innerHTML=rounds.map((_,i)=>'<span class="'+(i<points?'done':'')+'"></span>').join('');
+}
+function show(){
+earned=false;progress();
+const [context,clue,question,reply,key,why]=rounds[index];
+el('context').textContent=context;el('clue').textContent=clue;
+const live=context==='Live event planning';ask.hidden=false;ask.textContent=live?question:'Ask “'+question+'”';
+el('details').hidden=next.hidden=true;el('reply').textContent=live?reply:'Student: “'+reply+'”';
+el('feedback').textContent='';answers.replaceChildren();
+types.forEach((name,i)=>{
+const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed','false');
+b.onclick=()=>{
+for(const item of answers.children)item.setAttribute('aria-pressed',String(item===b));
+if(i===key){
+if(!earned){earned=true;points++;progress()}
+el('feedback').textContent='✓ Strong match! '+why;
+next.hidden=false;next.textContent=index===4?'Finish practice':'Next round';
+}else{
+el('feedback').textContent=live?'That could help with '+hints[i]+'. Review what the unit asks students to do. Look for a strategy that supports '+hints[key]+'.': 'That could help with '+hints[i]+'. Listen again for the student’s priority. They need help with '+hints[key]+'. Try another option.';
+}};
+answers.append(b);
+});
+}
+ask.onclick=()=>{ask.hidden=true;el('details').hidden=false;el('reply').focus()};
+next.onclick=()=>{
+if(index===4){
+el('context').textContent='You matched all five challenges!';
+el('clue').textContent='In appointments, listen first. When students struggle to pinpoint a challenge, explore the material together. For live events, use the course structure as you plan.';
+el('details').hidden=true;next.textContent='Play again';index=-1;
+}else{if(index===-1)points=0;index++;show()}
+el('context').focus();
+};
+show();
+</script></body></html>
