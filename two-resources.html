@@ -1,269 +1,178 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to Peer Coaching</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
-    * { 
-      font-family: Arial, sans-serif;
-    }
-    
-    h1, h2, h3, h4, h5, h6 {
-      font-family: Arial, sans-serif;
-    }
-    
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .section-divider {
-      height: 3px;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course and WGU Resources | Week 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    .draggable-item {
-      cursor: grab;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
+body *{font-family:Arial,sans-serif!important}
 
-    .draggable-item:active {
-      cursor: grabbing;
-      opacity: 0.7;
-      transform: scale(1.05);
-    }
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
 
-    .drop-zone {
-      min-height: 120px;
-      transition: all 0.2s ease;
-      border: 2px dashed transparent;
-      border-radius: 8px;
-    }
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
 
-    .drop-zone.drag-over {
-      background-color: rgba(151, 225, 82, 0.1);
-      border-color: #97E152;
-    }
 
-    .placed-item {
-      animation: slideIn 0.3s ease;
-    }
+.pair,.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pair article{border:1px solid #d4e4ec;border-left:5px solid #46B1EF;border-radius:15px;padding:22px;box-shadow:0 4px 14px #0028550a}
+.pair article+article{border-left-color:#97E152}
+.pair ul{margin-top:12px}
+.moves{margin-top:24px;gap:26px 36px}
+.moves article{display:grid;grid-template-columns:42px 1fr;gap:14px}
+.moves h3{margin:7px 0 8px;font-size:19px}
 
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  #app-wrapper, #app-wrapper :is(p, li, span, a, button) { font-size: 16px !important; }
-  #app-wrapper h1 { font-size: 36px !important; }
-  #app-wrapper h2 { font-size: 24px !important; }
-  #app-wrapper h3 { font-size: 20px !important; }
-  @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px !important; }
-    #app-wrapper h2 { font-size: 30px !important; }
-  }
-  @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px !important; }
-  }
-    #app-wrapper main :is(strong, b, p.font-bold, p.font-semibold) { color: #0070F0 !important; }
-</style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
- </head>
- <body class="h-full">
-  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: #ffffff;">
-   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-    <div class="absolute inset-0 opacity-5">
-     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs>
-       <pattern id="hero-pattern" x="0" y="0" width="80" height="80" patternunits="userSpaceOnUse">
-        <circle cx="40" cy="40" r="1" fill="white" />
-       </pattern>
-      </defs> <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-     </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-20 text-center">
-     <div class="fade-in" style="animation-delay: 0.1s;">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(151, 225, 82, 0.2);"><span class="w-2 h-2 rounded-full animate-pulse" style="background: #97E152;"></span> <span class="text-sm font-medium" style="color: #97E152;">Week Two</span>
-      </div>
-     </div>
-     <h1 id="main-title" class="fade-in text-5xl md:text-6xl font-bold text-white mb-6" style="animation-delay: 0.2s;">Course and WGU Resources</h1>
-     <p id="subtitle" class="fade-in text-xl max-w-3xl mx-auto" style="color: rgba(255,255,255,0.95); animation-delay: 0.3s;">Approved materials and support services for student success.</p>
-    </div>
-    <svg class="w-full" viewbox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display: block; margin-bottom: -1px;"><path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#ffffff" />
-    </svg>
-   </header>
-   <main class="max-w-6xl mx-auto px-6">
-    <section class="py-16 fade-in" style="animation-delay: 0.5s;">
-     <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4" style="color: #002855;">WGU Resources Only</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="max-w-3xl mx-auto space-y-6">
-      <p class="text-lg text-gray-700 leading-relaxed">As an intern, you may only use and share resources that are approved and provided by WGU. Resources that are not part of WGU's official materials should not be introduced into coaching sessions. This means you should not bring in outside websites, videos, or communities, such as Google search results, YouTube videos, resources made by other students (such as external study guides or Quizlets), or Discord channels. To remain equitable, all resources shared must be free for all students.</p>
-      <div class="bg-red-50 rounded-2xl p-8 border-l-4" style="border-left-color: #DC2626;">
-       <p class="text-lg text-gray-700"><strong style="color: #7F1D1D;">Core Principle:</strong> Only WGU-approved resources in coaching sessions. This ensures consistency, quality, and alignment with institutional standards.</p>
-      </div>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.55s;">
-     <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4" style="color: #002855;">Course Resources</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="max-w-3xl mx-auto space-y-6">
-      <p class="text-lg text-gray-700 leading-relaxed">Demonstrating available course resources and how to use them is a key focus. It's important not only to highlight the resources but also to show students how to locate and apply them. This approach helps students become more resourceful and self-directed across all of their courses.</p>
-      <div class="bg-blue-50 rounded-2xl p-6 border-l-4" style="border-left-color: #0070F0;">
-       <p class="text-lg text-gray-700 leading-relaxed mb-3"><strong style="color: #003D82;">Pro Tip:</strong> Rather than simply screensharing a study guide, demonstrate how to access the WGU Connect community, navigate to the resource section, and open the materials. Remember, WGU Connect itself is a valuable resource!</p>
-      </div>
-      <div class="space-y-4">
-       <h3 class="text-2xl font-bold" style="color: #002855;">Show How Resources Support Success</h3>
-       <p class="text-lg text-gray-700 leading-relaxed">Consider the following questions when highlighting resources:</p>
-       <ul class="space-y-2 ml-4">
-        <li class="text-lg text-gray-700">• Does this resource help students break down and organize content?</li>
-        <li class="text-lg text-gray-700">• Does it highlight areas where students may need additional focus?</li>
-        <li class="text-lg text-gray-700">• Does it present information differently from the course material, such as through visuals or simplified explanations?</li>
-       </ul>
-      </div>
-      <div class="space-y-4">
-       <h3 class="text-2xl font-bold" style="color: #002855;">Encourage Student Participation</h3>
-       <p class="text-lg text-gray-700 leading-relaxed">Invite students to interact in simple ways, such as using emojis to indicate they've used a resource (in live events) or responding to powerful questions about how a specific type of resource has helped them previously. You can also foster engagement by asking broader questions, for example:</p>
-       <ul class="space-y-2 ml-4">
-        <li class="text-lg text-gray-700 italic">• "Would anyone like to share their experience with this study guide?"</li>
-        <li class="text-lg text-gray-700 italic">• "How have study guides helped you in the past?"</li>
-        <li class="text-lg text-gray-700 italic">• "How might you modify this to work better for you?"</li>
-       </ul>
-      </div>
-      <div class="space-y-4">
-       <h3 class="text-2xl font-bold" style="color: #002855;">Don't Overlook Hidden Resources</h3>
-       <p class="text-lg text-gray-700 leading-relaxed">You might not initially think of items like Course Instructor cohorts, practice quizzes, or knowledge checks as "resources," but they absolutely are! Encourage students to give and reflect on their experiences.</p>
-       <ul class="space-y-3">
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 w-2 h-2 mt-2 rounded-full" style="background: #0070F0;"></span> <span class="text-lg text-gray-700"><strong>Cohorts:</strong> Ask what insights they gained, what they learned, and how it helped their understanding.</span></li>
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 w-2 h-2 mt-2 rounded-full" style="background: #0070F0;"></span> <span class="text-lg text-gray-700"><strong>Practice Quizzes &amp; Learning Checks:</strong> Show students how to review all answer choices—even incorrect ones—to develop deeper understanding.</span></li>
-       </ul>
-      </div>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.6s;">
-     <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4" style="color: #002855;">Key Resource Hubs</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="max-w-5xl mx-auto space-y-8">
-      <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 p-8" style="border-top-color: #0070F0;">
-       <h3 class="text-2xl font-bold mb-4" style="color: #002855;">The Academic Coaching Center</h3>
-       <p class="text-lg text-gray-700 leading-relaxed mb-6">Home to our support services, this hub offers a wealth of resource articles on study strategies, Performance Assessments, and Objective Assessments. Articles include templates, guides, how-to instructions, dos and don'ts, and assessment interpretation support.</p>
-       <p class="text-lg text-gray-700 leading-relaxed mb-4"><strong>Key Resources:</strong></p>
-       <ul class="space-y-3 mb-6">
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 text-green-600 font-bold">✓</span> <span class="text-gray-700">PA and OA support articles</span></li>
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 text-green-600 font-bold">✓</span> <span class="text-gray-700">Study strategy guides</span></li>
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 text-green-600 font-bold">✓</span> <span class="text-gray-700">Professional communication templates</span></li>
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 text-green-600 font-bold">✓</span> <span class="text-gray-700">Success Tools: time management, burnout, and more</span></li>
-       </ul>
-       <p class="text-lg text-gray-700"><strong>Strategy:</strong> Consider what students find most challenging and what stage of being a student they're in. For example, new first-term learners may need PA and similarity check guidance, while further-along students may benefit from Power Skills support.</p>
-      </div>
-      <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 p-8" style="border-top-color: #0070F0;">
-       <h3 class="text-2xl font-bold mb-4" style="color: #002855;">The Student Handbook</h3>
-       <p class="text-lg text-gray-700 leading-relaxed mb-6">Often overlooked and incorrectly perceived as merely a list of rules, the Student Handbook is actually a comprehensive and valuable resource. It can answer many common student concerns about policies, procedures, and support.</p>
-       <p class="text-lg text-gray-700 leading-relaxed mb-4"><strong>Key Resources:</strong></p>
-       <ul class="space-y-3 mb-6">
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 text-green-600 font-bold">✓</span> <span class="text-gray-700"><a href="https://cm.wgu.edu/t5/Information-Resources/Being-Successful-with-Online-Proctoring/ta-p/134">Being Successful with Online Proctoring</a></span></li>
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 text-green-600 font-bold">✓</span> <span class="text-gray-700">Academic integrity and policies</span></li>
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 text-green-600 font-bold">✓</span> <span class="text-gray-700">Support services and procedures</span></li>
-        <li class="flex items-start gap-3"><span class="flex-shrink-0 text-green-600 font-bold">✓</span> <span class="text-gray-700">Searchable content for student concerns</span></li>
-       </ul>
-       <p class="text-lg text-gray-700"><strong>Coaching Tip:</strong> Invite students to share a concern or worry they have, then practice using the search function together to find concrete answers. This alleviates fears while introducing them to resources they may not know about.</p>
-      </div>
-      <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 p-8" style="border-top-color: #0070F0;">
-       <h3 class="text-2xl font-bold mb-4" style="color: #002855;">Student Wellbeing &amp; Career Services</h3>
-       <p class="text-lg text-gray-700 leading-relaxed mb-6">Remember that interns providing peer support are not counselors. When students experience personal challenges impacting their wellbeing or career goals, refer them to the appropriate WGU resource.</p>
-       <ul class="space-y-4 mb-6">
-        <li><p class="text-lg font-bold text-gray-700 mb-2">Student Wellbeing Services</p><p class="text-gray-700">Provides free short-term counseling for mental health concerns, financial difficulties, relationship or home challenges, and more. Do not downplay its breadth—it's versatile and valuable.</p></li>
-        <li><p class="text-lg font-bold text-gray-700 mb-2">Career &amp; Professional Development Services</p><p class="text-gray-700">Assists with resumes, career support, and Handshake (the platform for career opportunities and internship applications).</p></li>
-       </ul>
-       <p class="text-lg text-gray-700"><strong>Important:</strong> Keep focus on relevance to the course while acknowledging broader applications. Connect these services back to students' course-related needs.</p>
-      </div>
-     </div>
-    </section>
-   </main>
-  </div>
-  <script>
-    const defaultConfig = {
-      main_title: "Course and WGU Resources",
-      subtitle: "Approved Materials & Support Services for Student Success",
-      primary_color: "#002855",
-      accent_color: "#0070F0",
-      highlight_color: "#97E152",
-      text_color: "#374151",
-      font_family: "Inter",
-      font_size: 16
-    };
+.band{background:#EEF6F9;margin-top:40px;padding-block:32px}
 
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          const titleEl = document.getElementById('main-title');
-          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
+.pair{margin:20px 0 0}
+.pair article{background:white;border-left-color:#97e152}
+.pair article+article{border-left-color:#46b1ef}
+.practice{margin-top:20px;border:1px solid #d2e2ed;box-shadow:0 5px 18px #00285512;border-radius:16px;overflow:hidden}
+.scene{background:linear-gradient(115deg,#001731,#002855);padding:22px 4%;color:white}
+#context{color:#97e152;font-weight:bold;letter-spacing:1px;font-size:14px}
+#student{font-size:21px;margin-top:8px;line-height:1.4}
+.answers{padding:22px 4%}
+button{font:inherit;cursor:pointer;color:#002855}
+button:focus-visible{outline:3px solid #46b1ef;outline-offset:3px}
+#options button{display:flex;gap:13px;align-items:center;text-align:left;padding:12px 0;border:0;border-bottom:1px solid #dae5ec;background:white;width:100%}
+#options button:before{content:attr(data-letter);flex:none;border:1px solid #0070f0;width:32px;line-height:32px;text-align:center;font-weight:bold;border-radius:50%}
+#options button:hover:before,#options button[aria-pressed=true]:before{color:white;background:#0070f0}
+#options button.good:before{content:'✓';color:#001731;background:#97e152;border-color:#97e152}
+#feedback:not(:empty){margin-top:18px;border-left:4px solid #46b1ef;padding-left:14px}
+#feedback strong{display:block;color:#002855}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav button{font-weight:bold;background:white;border:0;padding:10px 12px;margin-top:18px}
+#next{margin-left:auto;border-radius:32px;background:#97e152;padding:10px 22px}
+#next:hover{background:#0070f0;color:white}
+#back:hover{text-decoration:underline}
 
-          const subtitleEl = document.getElementById('subtitle');
-          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
+section{padding-top:46px}
+.band{margin-top:46px}
+.pair li{margin-top:6px}
+.walk{margin-top:22px;padding:24px;border-radius:16px;border:1px solid #00285521;box-shadow:0 5px 16px #00285510}
+.walk ol{padding:0;list-style:none;counter-reset:row}
+.walk li{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:26px;counter-increment:row;margin-top:18px}
+.walk div{padding-left:48px;position:relative}
+.walk div:before{content:counter(row);position:absolute;left:0;width:34px;line-height:34px;border-radius:50%;background:#002855;color:white;font-weight:bold;text-align:center}
+.walk strong{color:#0070F0;font-size:17px;display:block}
+.walk blockquote{background:#EEF6F9;color:#002855;border-radius:14px;padding:16px;margin:0;position:relative}
+.walk blockquote:before{content:"";background:inherit;position:absolute;left:-7px;top:calc(50% - 7px);width:14px;height:14px;transform:rotate(45deg)}
+.hubs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:22px}
+.hubs article{background:white;border-radius:15px;padding:22px;box-shadow:0 4px 14px #00285510;display:flex;flex-direction:column}
+.hubs h3{display:flex;gap:12px;align-items:center}
+.hubs svg{width:46px;flex:none}
+.hubs p{margin-bottom:16px}
+.hubs blockquote{margin:auto 0 0;padding-left:12px;border-left:4px solid #97E152}
+.spaced{margin-top:20px}
+@media(max-width:760px){.hubs,.pair,.walk li{grid-template-columns:1fr}.walk{padding:16px}.walk li{gap:14px}.walk blockquote{margin-left:30px}.walk blockquote:before{top:-7px;left:22px}}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Course and WGU Resources</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 2 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 7m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
 
-          const baseSize = config.font_size || defaultConfig.font_size;
-          document.body.style.fontSize = `${baseSize}px`;
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.primary_color || defaultConfig.primary_color,
-              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
-            },
-            {
-              get: () => config.highlight_color || defaultConfig.highlight_color,
-              set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
-            }
-          ],
-          borderables: [],
-          fontEditable: {
-            get: () => config.font_family || defaultConfig.font_family,
-            set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
-          },
-          fontSizeable: {
-            get: () => config.font_size || defaultConfig.font_size,
-            set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
-          }
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["subtitle", config.subtitle || defaultConfig.subtitle]
-        ])
-      });
-    }
-  </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d93d897c3ec2425',t:'MTc3Mjk5Mzk0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
-</html>
+
+
+
+<section class="objective"><h2>Learning Objective</h2>
+
+<ul><li>Identify WGU-approved resources that fit a student’s needs and demonstrate how to find and use them independently.</li></ul></section>
+<section><h2>WGU Resources Only</h2>
+<p>As a Peer Navigator, you can use and share <strong>WGU-approved resources</strong> with students. Third-party resources may contradict course materials or introduce extra details that overwhelm students and make it harder to identify what they need to focus on.</p>
+<p>However, if you know of a supplemental resource that’s free to all students and could support their learning, such as a text-to-speech reader, a Pomodoro timer, or a note-taking app, you may ask your leader to review it. <strong>Wait for your leader’s approval before using or sharing it with students.</strong></p>
+<div class="pair"><article><h3>Resources You Can Share</h3><ul>
+<li>Official course materials, study guides, and practice activities</li>
+<li>Resources that Course Instructors share through WGU Connect</li>
+<li>Approved, free resources from WGU support services</li>
+</ul></article><article><h3>Resources to Leave Out</h3><ul>
+<li>Your own notes, another student’s notes, or student-created study guides</li>
+<li>Premade Quizlet sets unless Course Instructors created and approved them for the course</li>
+<li>Unapproved outside resources, including websites, Google search results, YouTube videos, and Discord channels</li>
+</ul></article></div></section>
+<section><h2>Finding and Using Course Resources</h2>
+<p>Show students how to find resources on their own. When sharing your screen, start in <strong>WGU Connect</strong>, open the course community, and navigate to the resources section. Show students where their Course Instructors share materials and how to open them.</p>
+<p>Once students know where to find a resource, ask how it might help them study. A study guide might help one student divide a long reading into manageable sections and help another identify topics they need to review. Leave it to the student to complete the guide.</p>
+<div class="walk"><h3>Introducing a Study Guide</h3>
+<ol><li><div><strong>Explore how they might use it</strong>Connect the resource to the student’s current study habits.</div><blockquote>“How could you use this guide when you start a new unit?”</blockquote></li>
+<li><div><strong>Explain the benefit</strong>During Focused Instruction, show how the resource can help with a challenge the student has shared.</div><blockquote>“You mentioned it’s hard to know what to review. This guide can help you narrow it down. As you scan the headings, mark any topics you’d have trouble explaining without your notes. Those are good places to start.”</blockquote></li>
+<li><div><strong>Make it their own</strong>Encourage the student to adapt the resource to their needs.</div><blockquote>“What would you change about the guide to make it work better for you?”</blockquote></li></ol></div></section>
+<section><h2>Invite Students to Participate</h2>
+<div class="pair"><article><h3>In an Appointment</h3><p><strong>“What do you usually do when you first start a course?”</strong></p>
+<p>Listen for how the student gets oriented. If they usually dive straight into the reading, suggest checking the course resources in WGU Connect first. Show them where to look, then ask, “How might knowing what’s available change the way you get started?”</p></article>
+<article><h3>In a Live Event</h3><p>Ask students to react with an emoji if they’ve used the resource. Invite someone to share what helped. If the resource is new to everyone, open it together and give the group a moment to explore.</p>
+<p>“How have study guides helped you in the past?”</p><p>“What catches your attention as you look through this guide?”</p></article></div>
+<h3 class="spaced">Resources Students May Overlook</h3>
+<p><strong>Cohorts led by Course Instructors.</strong> Students may not know their course offers cohorts. Show them where to check for upcoming sessions and how to find out what each one covers. If a topic relates to a challenge they’ve mentioned, ask, “What would you want to ask the Course Instructor during that session?”</p>
+<p><strong>Practice quizzes and knowledge checks.</strong> Show students how to review the feedback available for each answer choice, including incorrect ones. Ask, “What does that feedback tell you about where to look in the reading?” Let the student examine their reasoning without evaluating their answer for them.</p></section>
+<section class="band"><h2>Key Resource Hubs</h2>
+<p>Start with the concern the student brings to you. A first-term student submitting a task may need help finding similarity check guidance. A student preparing for an internship may want to explore Power Skills or career resources.</p>
+<div class="hubs"><article><h3><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#97E152"/><path d="M7 12Q16 9 24 15Q32 9 41 12V36Q32 33 24 39Q16 33 7 36ZM24 15V39" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>Academic Coaching Center</h3><p>Find study strategy guides, templates for professional communication, and articles on Performance Assessments (PAs) and Objective Assessments (OAs). Success Tools cover topics such as time management and burnout.</p><blockquote>“Let’s find the article on similarity checks. Which part of the report are you trying to understand?”</blockquote></article><article><h3><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#46B1EF"/><path d="M29 29L39 39M32 21A11 11 0 1 1 10 21A11 11 0 1 1 32 21" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>Student Handbook</h3><p>Use the search feature together to find policies, procedures, and support services. For a student nervous about a first OA, look up <em>Being Successful with Online Proctoring</em>. The handbook also covers academic integrity.</p><blockquote>“What worries you most about the proctored assessment? Let’s use your words to search the handbook.”</blockquote></article><article><h3><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#46B1EF"/><path d="M24 39C20 35 7 27 7 17C7 8 19 6 24 15C29 6 41 8 41 17C41 27 28 35 24 39Z" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>Student Wellbeing Services</h3><p>Students can access free short-term counseling and support for mental health concerns, financial difficulties, relationships, and challenges at home. Acknowledge what the student shares and stay within your role as a peer.</p><blockquote>“It sounds like a lot is competing for your attention right now. Would you like me to show you where to find Student Wellbeing Services?”</blockquote></article><article><h3><svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#97E152"/><path d="M7 16H41V37H7ZM17 16V10H31V16M7 24H41M21 24V28H27V24" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" fill="none"/></svg>Career &amp; Professional Development Services</h3><p>Students can get help with résumés and career planning. They can also explore job opportunities and apply for internships through Handshake. Connect these services to the skills students are building in their courses.</p><blockquote>“You mentioned wanting to describe this project on your résumé. Would it help to look at the résumé resources from Career Services?”</blockquote></article></div><p class="spaced"><strong>Peer Navigators are not counselors.</strong> Help students find the appropriate service without asking them to share personal details. Give them the option to return to the course challenge they came to discuss. If a student needs additional support, use the <strong>Crisis Decision Tree</strong> on the <strong>Appointments</strong> and <strong>Live Events</strong> SharePoint pages to help you determine what to do next.</p></section>
+<section><h2>Learning Check</h2><p>Choose a response for each student. Read the feedback and try another option to compare approaches.</p>
+<div class="practice"><div class="scene" tabindex="-1" id="scene"><div id="context"></div><p id="student"></p></div>
+<div class="answers"><h3 id="ask">How would you respond?</h3><div id="options"></div><div role="status" id="feedback"></div><nav aria-label="Practice scenarios"><button id="back">← Back</button><button id="next" hidden>Continue →</button></nav></div></div></section>
+
+<section><h2>Reflection Questions</h2><ul><li>Think of a WGU resource you wish you’d found sooner. What would have made it easier to discover?</li><li>When someone shows you a new resource, what helps you remember how to find it again?</li></ul></section></main><script>const cases=[
+['Sharing materials','You took this course, right? Could you send me your notes or a study guide you already filled out?',1,
+['“I can send you my flashcards instead. I made them when I took the course.”','Your personal flashcards are also premade materials. Changing the format doesn’t change who created them.'],
+['“As a Peer Navigator, I can help you find and use the resources your Course Instructors have shared in WGU Connect. What were you hoping the notes would help you with?”','You led with what you can offer. Learning what the student hoped to get from the notes helps you guide them to a resource that fits their needs.'],
+['“I don’t have my notes anymore, but I can ask another Peer Navigator.”','Another Peer Navigator’s personal notes are also off limits. Ask what the student needs and help them find an approved resource.']],
+['Finding a study guide','I can’t remember where the study guide is. Could you send it to me?',2,
+['“I’ll open my saved copy and share my screen.”','The student still needs a way to get back to the guide later.'],
+['“It’s somewhere in WGU Connect. I’ll send it to you after our call. Is there anything else I can help you with today?”','Sending the guide later leaves the student unsure how to find it again. Use the call to show them where to look in WGU Connect.'],
+['“Let’s open the course community in WGU Connect together. I’ll show you where to find the guide.”','You’re modeling a path the student can repeat independently.']],
+['First assessment','I’m worried about what happens during my first proctored assessment.',0,
+['“What part concerns you most? We can look it up in the Student Handbook together.”','You can use the student’s concern to practice searching for official proctoring guidance.'],
+['“I’ll explain the rules I remember from my last exam.”','Your experience may differ from the current requirements. Help the student find the official guidance.'],
+['“Let’s search YouTube for a walkthrough.”','A YouTube search could lead to unapproved or outdated advice. Show the student where to find WGU’s official proctoring guidance.']],
+['Personal support','Things at home have been hard lately. I can barely focus on studying.',1,
+['“I completely know what you mean. When I was in my first term, my whole life felt like it was falling apart, and it was tough. What’s going on for you at home?”','Sharing your story shifts the focus to you, and asking about home may pressure the student to share private details. Acknowledge how hard it sounds and offer to help them find Student Wellbeing Services.'],
+['“That sounds hard. Would you like to see where to find Student Wellbeing Services? We can also look at what feels manageable for your course today.”','You acknowledged the concern, offered appropriate support, and gave the student a choice.'],
+['“Let’s just make a stricter study schedule.”','A schedule alone overlooks the concern the student shared.']],
+['Career support','I want to use a course project on my résumé for an internship. Where can I get help?',2,
+['“I’ll send you the résumé I used to get hired.”','Personal materials aren’t WGU-provided resources.'],
+['“Let’s find résumé examples through Google.”','Use the university’s resources for résumé guidance.'],
+['“Let’s find the résumé resources from Career & Professional Development Services. You can also explore internships through Handshake.”','You connected a course experience to the student’s career goal using WGU resources.']]
+];
+const el=id=>document.getElementById(id),choices=[];
+let i=0;
+function show(focus=true){
+ const c=cases[i],done=!c;
+ el('options').replaceChildren();el('feedback').replaceChildren();
+ el('back').hidden=i===0;el('next').hidden=!done;
+ el('next').textContent=done?'Practice again':i===4?'Finish practice':'Continue →';
+ el('context').textContent=done?'PRACTICE COMPLETE':(i+1)+' OF 5 / '+c[0].toUpperCase();
+ el('student').textContent=done?'You worked through all five scenarios.':'“'+c[1]+'”';
+ el('ask').textContent=done?'Before you wrap up':'How would you respond?';
+ if(done)el('feedback').textContent='Choose an approved resource that fits the student’s needs and show them how to find it again. If you find a free supplemental resource, get your leader’s approval before sharing it.';
+ else {
+ c.slice(3).forEach(([reply,why],j)=>{
+ const b=document.createElement('button'); b.dataset.letter='ABC'[j];b.textContent=reply;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{
+ choices[i]=j;
+ for(const item of el('options').children){item.setAttribute('aria-pressed',String(item===b));item.className=''}
+ const ok=j===c[2];b.className=ok?'good':'';
+ const h=document.createElement('strong');h.textContent=ok?'Why this works':'Try another response';
+ el('feedback').replaceChildren(h,why);el('next').hidden=!ok;
+ };
+ el('options').append(b);
+ });
+ if(choices[i]!==undefined)el('options').children[choices[i]].click();
+ }
+ if(focus)el('scene').focus();
+}
+el('next').onclick=()=>{if(i===5){i=0;choices.length=0}else i++;show()};
+el('back').onclick=()=>{if(i>0){i--;show()}};
+show(false);
+</script></body></html>
