@@ -1,309 +1,126 @@
 <!doctype html>
-<html lang="en" class="h-full">
- <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Peer-Led Live Events</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
-  <style>
-    * { 
-      font-family: Arial, sans-serif;
-    }
-    
-    h1, h2, h3, h4, h5, h6 {
-      font-family: Arial, sans-serif;
-    }
-    
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 0.6s ease forwards;
-    }
-    
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .section-divider {
-      height: 3px;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Events | Week 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:40px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    .draggable-item {
-      cursor: grab;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
+body *{font-family:Arial,sans-serif!important}
 
-    .draggable-item:active {
-      cursor: grabbing;
-      opacity: 0.7;
-      transform: scale(1.05);
-    }
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
 
-    .drop-zone {
-      min-height: 120px;
-      transition: all 0.2s ease;
-      border: 2px dashed transparent;
-      border-radius: 8px;
-    }
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
 
-    .drop-zone.drag-over {
-      background-color: rgba(151, 225, 82, 0.1);
-      border-color: #97E152;
-    }
 
-    .placed-item {
-      animation: slideIn 0.3s ease;
-    }
 
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(-10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    #app-wrapper, #app-wrapper :is(p, li, span, a, button) { font-size: 16px !important; }
-    #app-wrapper h1 { color: #fff; font-size: 36px !important; }
-    #app-wrapper h2 { font-size: 24px !important; }
-    #app-wrapper h3 { font-size: 20px !important; }
-    #app-wrapper main :is(p, li, span) { color: #000 !important; }
-    #app-wrapper main :is(strong, b, p.font-bold, p.font-semibold) { color: #0070F0 !important; }
-    @media (min-width: 768px) {
-    #app-wrapper h1 { font-size: 48px !important; }
-    #app-wrapper h2 { font-size: 30px !important; }
-    }
-    @media (min-width: 1024px) {
-    #app-wrapper h1 { font-size: 60px !important; }
-    }
-    #app-wrapper main > section { padding-block: 1.25rem; }
-    #app-wrapper main > section:first-child { padding-top: .75rem; }
-    #app-wrapper main > section:last-child { padding-bottom: 2.5rem; }
-    #app-wrapper main > section > .text-center.mb-12 { margin-bottom: 1.5rem; }
-    #app-wrapper main > section > .text-center.mb-12 > .section-divider { margin-bottom: 0; }
-  </style>
-  <style>body { box-sizing: border-box; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
- </head>
- <body class="h-full">
-  <div id="app-wrapper" class="h-full w-full overflow-auto" style="background: #ffffff;">
-   <header class="relative overflow-hidden" style="background: linear-gradient(135deg, #002855 0%, #0070F0 100%);">
-    <div class="absolute inset-0 opacity-5">
-     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs>
-       <pattern id="hero-pattern" x="0" y="0" width="80" height="80" patternunits="userSpaceOnUse">
-        <circle cx="40" cy="40" r="1" fill="white" />
-       </pattern>
-      </defs> <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-     </svg>
-    </div>
-    <div class="relative max-w-6xl mx-auto px-6 py-20 text-center">
-     <div class="fade-in" style="animation-delay: 0.1s;">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background: rgba(151, 225, 82, 0.2);"><span class="w-2 h-2 rounded-full animate-pulse" style="background: #97E152;"></span> <span class="text-sm font-medium" style="color: #97E152;">Week Three Training</span>
-      </div>
-     </div>
-     <h1 id="main-title" class="fade-in text-5xl md:text-6xl font-bold text-white mb-6" style="animation-delay: 0.2s;">Peer-Led Live Events</h1>
-     <p id="subtitle" class="fade-in text-xl max-w-3xl mx-auto" style="color: rgba(255,255,255,0.95); animation-delay: 0.3s;">Group coaching support designed to help students engage with challenging course material</p>
-    </div>
-    <svg class="w-full" viewbox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none" style="display: block; margin-bottom: -1px;"><path d="M0,50 Q360,10 720,50 T1440,50 L1440,100 L0,100 Z" fill="#ffffff" />
-    </svg>
-   </header>
-   <main class="max-w-6xl mx-auto px-6">
-    <section class="py-12 fade-in" style="animation-delay: 0.5s;">
-     <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-      <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); overflow: hidden; border-radius: 8px; will-change: transform;">
-       <iframe title="Peer-Led Live Events training video" loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;" src="https://www.canva.com/design/DAG5QK5y7fo/kt-yUzNl_ZtTI9qNoaPGNA/watch?embed" allowfullscreen allow="fullscreen"></iframe>
-      </div>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.6s;">
-     <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4" style="color: #002855;">What Are Live Events?</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="max-w-3xl mx-auto space-y-6">
-      <p class="text-lg text-gray-700 leading-relaxed">Peer-led Live Events provide group coaching support designed to help students engage with challenging course material through strategy application, guided practice, and reflection. Unlike appointments, Live Events are proactively planned using course data and trends to identify the areas where students may need the most support.</p>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.6s;">
-     <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4" style="color: #002855;">Intern Responsibilities</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="max-w-3xl mx-auto bg-gradient-to-r from-indigo-50 to-blue-50 rounded-2xl p-8 border border-indigo-200">
-      <div class="space-y-4">
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Upload their Discussion Maps to their folder on their team's SharePoint</p>
-       </div>
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Post their Discussion Map to the course schedule at least 24 hours before the session</p>
-       </div>
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Arrive 15 minutes prior to the session start time</p>
-       </div>
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Keep their Webex room unlocked at all times</p>
-       </div>
-       <div class="flex gap-4">
-        <div class="text-2xl flex-shrink-0" style="color: #0070F0;">
-         ✓
-        </div>
-        <p class="text-gray-700">Remain on camera and use their headset throughout the event</p>
-       </div>
-      </div>
-     </div>
-    </section>
-    <section class="py-16 fade-in" style="animation-delay: 0.7s;">
-     <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold mb-4" style="color: #002855;">The AFFIRM Framework</h2>
-      <div class="section-divider w-20 mx-auto mb-8"></div>
-     </div>
-     <div class="grid md:grid-cols-1 gap-8 max-w-3xl mx-auto">
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #0070F0;">
-       <h3 class="font-bold text-2xl mb-4" style="color: #002855;">Achievement Orientation &amp; Frame the Session</h3>
-       <p class="text-gray-700 leading-relaxed mb-4">Interns begin by welcoming students into the room and building rapport. Early engagement helps students feel more comfortable participating throughout the session.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">At the start of the session:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2 mb-4">
-        <li>Introduce the session topic</li>
-        <li>Share a brief high-level overview or agenda</li>
-        <li>Establish the purpose of the session</li>
-       </ul>
-       <p class="text-gray-700 leading-relaxed mb-4">Frame a challenge within the course material as an observation from your own experience, common trends, or the material's structure.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">Examples:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
-        <li>"When I went through this course, I noticed…"</li>
-        <li>"When I look at this section, what sticks out is…"</li>
-       </ul>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #46B1EF;">
-       <h3 class="font-bold text-2xl mb-4" style="color: #002855;">Focus on the Strategy</h3>
-       <p class="text-gray-700 leading-relaxed mb-4">The peer intern introduces a strategy designed to address the challenge identified during the introduction.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">Clearly and concisely explain:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2 mb-4">
-        <li>What the strategy is</li>
-        <li>Why it is helpful for this section of the course</li>
-        <li>How students can use it effectively</li>
-       </ul>
-       <p class="text-gray-700 leading-relaxed mb-4">Model the strategy through a brief demonstration using an "I do" approach paired with a think-aloud, showing:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
-        <li>What you notice in the material</li>
-        <li>How you process information</li>
-        <li>How you organize or apply that information within the strategy</li>
-       </ul>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #0070F0;">
-       <h3 class="font-bold text-2xl mb-4" style="color: #002855;">Intentional Practice</h3>
-       <p class="text-gray-700 leading-relaxed mb-4">During Intentional Practice, the peer intern shifts into the role of facilitator and guides students through actively applying the strategy themselves.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">Use powerful questions and engagement techniques to encourage participation and help students process information collaboratively.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">Example questions:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
-        <li>"What do we notice about this text?"</li>
-        <li>"What stands out as most important?"</li>
-        <li>"Where does it make sense to put this information?"</li>
-        <li>"How can we put this in our own words or make this easier to remember?"</li>
-       </ul>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-md border-l-4" style="border-left-color: #46B1EF;">
-       <h3 class="font-bold text-2xl mb-4" style="color: #002855;">Reflect and Move Forward</h3>
-       <p class="text-gray-700 leading-relaxed mb-4">Toward the end of the session, prompt students to reflect on what was most impactful and identify what next steps they will take toward their goals.</p>
-       <p class="text-gray-700 leading-relaxed mb-4">Example reflection questions:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2 mb-4">
-        <li>"What is one takeaway you're leaving with tonight?"</li>
-        <li>"What is one thing you plan to do after this session?"</li>
-        <li>"What strategy from tonight do you think will help you most moving forward?"</li>
-       </ul>
-       <p class="text-gray-700 leading-relaxed mb-4">Before closing the session, encourage students to:</p>
-       <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
-        <li>Attend future Live Events</li>
-        <li>Connect with peer interns through WGU Connect</li>
-        <li>Complete the provided feedback form</li>
-       </ul>
-      </div>
-     </div>
-    </section>
-   </main>
-  </div>
-  <script>
-    const defaultConfig = {
-      main_title: "Peer-Led Live Events",
-      subtitle: "Group coaching support designed to help students engage with challenging course material",
-      primary_color: "#002855",
-      accent_color: "#0070F0",
-      highlight_color: "#97E152",
-      text_color: "#374151",
-      font_family: "Arial",
-      font_size: 16
-    };
+.checks{list-style:none;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:13px;margin:0}
+.checks li:before{content:"✓";background:#97e152;color:#002855;border-radius:50%;width:25px;height:25px;text-align:center;flex:none;font-weight:bold}
+.flow{margin-top:42px;background:#eef6f9;padding-bottom:40px}
+article{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;background:white;border-radius:16px;padding:26px;margin-top:20px;box-shadow:0 3px 12px #0028550c}
+article h3{grid-column:1/-1;display:flex;align-items:center;gap:13px;margin:0}
+b{border-radius:50%;background:#002855;color:white;flex:none;width:38px;text-align:center;line-height:38px}
+article:nth-of-type(2) b{background:#0070f0}
+article:nth-of-type(3) b{background:#46b1ef;color:#001731}
+article:nth-of-type(4) b{background:#97e152;color:#002855}
+blockquote{margin:0}blockquote strong{display:block;color:#005cbf;margin-bottom:6px}
+blockquote p+p{margin-top:7px}
+.student{font-size:19px;color:#002855;margin-top:18px}
+@media(max-width:740px){article{grid-template-columns:1fr;padding:20px}h2{font-size:21px}}
 
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange: async (config) => {
-          const titleEl = document.getElementById('main-title');
-          if (titleEl) titleEl.textContent = config.main_title || defaultConfig.main_title;
+blockquote strong{color:#0070F0}
+@media(max-width:740px){article{grid-template-columns:1fr;padding:20px}h2{font-size:21px}}
+.gear{display:grid;grid-template-columns:1fr 1fr;gap:26px 42px;padding:0;margin:26px 0 0;list-style:none}
+.gear li{display:flex;align-items:center;gap:16px;margin:0}
+.gear svg{width:50px;height:50px;padding:12px;flex:none;border-radius:50%;color:white;background:#002855}
+.gear li:nth-child(2) svg{background:#0070F0}
+.gear li:nth-child(3) svg{background:#46B1EF;color:#001731}
+.gear li:nth-child(4) svg{background:#97E152;color:#002855}
+@media(max-width:760px){.gear{grid-template-columns:1fr;gap:20px}}
+.gear li:nth-child(5) svg{background:#0070F0}
+.gear li:nth-child(6) svg{background:#46B1EF;color:#001731}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Live Events</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 3 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 5m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
 
-          const subtitleEl = document.getElementById('subtitle');
-          if (subtitleEl) subtitleEl.textContent = config.subtitle || defaultConfig.subtitle;
 
-          const baseSize = config.font_size || defaultConfig.font_size;
-          document.body.style.fontSize = `${baseSize}px`;
-        },
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.primary_color || defaultConfig.primary_color,
-              set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
-            },
-            {
-              get: () => config.highlight_color || defaultConfig.highlight_color,
-              set: (value) => { config.highlight_color = value; window.elementSdk.setConfig({ highlight_color: value }); }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
-            }
-          ],
-          borderables: [],
-          fontEditable: {
-            get: () => config.font_family || defaultConfig.font_family,
-            set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
-          },
-          fontSizeable: {
-            get: () => config.font_size || defaultConfig.font_size,
-            set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
-          }
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["subtitle", config.subtitle || defaultConfig.subtitle]
-        ])
-      });
-    }
-  </script>
- </body>
-</html>
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Use the AFFIRM framework to plan and facilitate a live event where students practice a study strategy or explore a course resource together.</li></ul></section>
+<section><h2>What Are Live Events?</h2>
+<p>Live events are planned group coaching sessions that focus on the sections of a course students find most challenging. Your leaders use assessment data to identify those topics, and you’ll use the structure of your assigned section to decide which study strategies or course resources could help students work through it.</p>
+<p>Depending on the course, topic, and time of day, you’ll typically work with a group of 2 to 15 students. Whether you’re introducing one or two strategies, exploring a course resource, or doing both, your role is to bring students into the conversation so they can practice together and learn from one another.</p>
+<h3 style="margin-top:24px">Intern Responsibilities</h3>
+<ul class="checks">
+<li>Identify the most challenging parts of your assigned section and pair them with strategies or resources that address those challenges.</li>
+<li>Complete your Discussion Map in full, detailing how you’ll introduce the strategy or resource and involve students in practice.</li>
+<li>Guide students as they practice a strategy or learn to find and use a resource without teaching course content or giving advice.</li>
+<li>Invite students to share their thinking and respond to one another, stepping in to redirect any inappropriate or off-topic conversation.</li>
+<li>Represent WGU professionally by bringing positive energy to the group and making students feel welcome to participate.</li>
+</ul></section>
+<section><h2>How to Be Successful in a Live Event</h2>
+<p>A smile and a warm welcome can make it easier for students to speak up, especially when they’re struggling with the topic. The positive energy you bring and the interest you show in their ideas help students feel comfortable sharing how they think. <strong>You might be the best part of a student’s day!</strong></p>
+<p>As you plan your event, <strong>focus on the parts of the topic students find most challenging</strong>, even when an easier example would take less time to demonstrate. Build powerful questions into your Discussion Map so you’re ready to explore how students use a strategy or resource and what they find helpful. Instead of looking for one right answer, ask, “What led you to organize your ideas that way?” Then invite another perspective with “Who approached it differently?” As students talk through their choices, they give one another new ways to approach the same challenge.</p>
+<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+ padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+ border-radius: 8px; will-change: transform;">
+  <iframe title="Live Event Demonstration" loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+    src="https://www.canva.com/design/DAG5QK5y7fo/kt-yUzNl_ZtTI9qNoaPGNA/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+  </iframe>
+</div></section>
+<section class="flow"><h2>The Coaching Flow</h2>
+<p>In this example, students are working through a section that introduces several ideas in quick succession. You’ve chosen a mind map to help the group see how those ideas fit together.</p>
+<article><h3><b>1</b>Achievement Orientation &amp; Frame the Session</h3>
+<div><p>As you welcome students, <strong>engage them early</strong> by inviting them to join you on camera and mic. A simple question gives everyone a chance to contribute while you build rapport. The longer you wait to invite participation, the harder it can be to get a conversation going.</p>
+<p>Share your agenda so students know what they’ll practice and how they’ll participate. Avoid comparing the roles of Course Instructors and Peer Navigators.</p></div>
+<blockquote><strong>Invite students into the conversation</strong>
+<p>“Welcome! I’m glad you’re here. You’re welcome to turn on your camera and mic or join in through the chat. What’s been the trickiest part of keeping track of the ideas in this section?”</p>
+<p>“Tonight we’ll use a mind map to explore [topic], look at a few resources that can help you with this section, and set a goal.”</p></blockquote></article>
+<article><h3><b>2</b>Focused Instruction</h3>
+<div><p>Share a challenge you experienced with the topic or something you noticed while preparing for the event. Begin <strong>I Do</strong> by explaining what the strategy is, when to use it, and how it can help.</p>
+<p>As you prepare for the event, make a copy of the mind map template from the <a href="https://westerngovernorsuniversity.sharepoint.com/sites/SILeaderTeamSpace/SitePages/Peer-Coaching-Toolbox.aspx" target="_blank" rel="noopener">Strategy Toolbox</a> and <strong>add the link to your copy to your Discussion Map</strong>. During the event, open that copy alongside the reading and use a short passage to model how you choose the central idea and decide where a supporting detail belongs.</p></div>
+<blockquote><strong>Think aloud as you model</strong>
+<p>“I noticed how many ideas this section introduces on one page. When I want to see how ideas connect, I use a mind map. It starts with a central idea and branches out to related ones.”</p>
+<p>“I’ll start with the section heading in the center. This first subheading names one part of that larger topic, so I’ll use it for my first branch. I’ll put this example underneath because it illustrates that particular idea.”</p></blockquote></article>
+<article><h3><b>3</b>Intentional Practice</h3>
+<div><p><strong>Share the link to your copy of the template with the group.</strong> Explain how students can contribute and briefly walk them through the on-screen directions <em>(included in most templates)</em>.</p>
+<p>During <strong>We Do</strong>, use powerful questions to help students choose the next detail and add it in their own words. Give them time to think before rephrasing or narrowing the question.</p>
+<p>Offer feedback on how students organize their map. If someone asks whether a connection is correct, redirect the question to the group and help students locate a passage they can use to check it.</p></div>
+<blockquote><strong>Build the map together</strong>
+<p>“What stands out to you in the next paragraph?”</p>
+<p>“How would you describe that idea in a few words? Go ahead and add it to the map where you think it fits.”</p>
+<p>“Who sees another way to connect those ideas?”</p>
+<p>“Which part of the reading could help us check that connection?”</p></blockquote></article>
+<article><h3><b>4</b>Reflect and Review</h3>
+<div><p>Invite students to reflect on what they learned as they built the map. Use their responses to clarify any part of the strategy or resource they’re still unsure about.</p>
+<p>Before wrapping up, give everyone a chance to identify a goal or a specific next step they’ll take after the event.</p></div>
+<blockquote><strong>Make room for reflection</strong>
+<p>“What did you notice about the ideas once you saw them on the map?”</p>
+<p>“Which part of building the map would you like to go over again?”</p>
+<p>“Where in your course would you like to try this next, and when will you give it a try?”</p></blockquote></article>
+<p style="margin-top:24px"><strong>Before ending the event,</strong> invite students to attend another live event, schedule an appointment using the link for their course, and join the conversation in the course community. Show them where to find all three options in the <strong>takeaway document</strong>.</p>
+<p><strong>Point out the feedback form in the takeaway document and ask students to complete it.</strong> Explain why their feedback matters. “Please take a moment to tell us what helped you tonight and what you’d like us to spend more time on. Your feedback helps us plan future events.”</p>
+</section>
+<section><h2>Live Event Requirements</h2><ul class="gear"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9M12 7v5l4 2"/></svg><span>Be in your Webex room <strong>15 minutes before the event starts</strong>, ready to facilitate.</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h13v12H2zM15 10l7-4v12l-7-4"/></svg><span>Keep your camera on and use your <strong>WGU-issued headset</strong> throughout the event.</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span><strong>Do not end your live event early.</strong> Keep students engaged throughout the session and avoid prolonged silence, study hall, or quiet individual work.</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h8l2 3h10v12H2zM12 17v-6m-3 3 3-3 3 3"/></svg><span>Save your Discussion Map in your <strong>SharePoint folder</strong>, not OneDrive. Post the link on your course’s schedule <strong>at least 24 hours before the event</strong> and verify that the sharing permissions are correct.</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 14l3 3 5-6"/></svg><span>Complete your <strong>Discussion Map Reflections</strong> after every event as part of your live event time. Your leader audits these reflections regularly. Use what you learn after each event to <em>keep refining your Discussion Maps</em>. Don’t treat them as “one and done”!</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M6 20v-2a6 6 0 0 1 12 0v2zM5 6a3 3 0 0 0 0 6M19 6a3 3 0 0 1 0 6M4 15q-3 1-3 5h2M20 15q3 1 3 5h-2"/></svg><span><strong>Be mindful and inclusive of your audience.</strong> You may not always know who’s behind the screen. Maintain professionalism, use inclusive language, and stay within the boundaries of your role, even when someone repeatedly asks you to explain course content or provide answers.</span></li>
+</ul></section>
+<section style="margin-top:18px"><h2>Reflection Questions</h2><ul><li>Think of a group discussion you felt comfortable joining. What did the facilitator do that made it easier to speak up?</li><li>How might you invite participation differently with two students in the room compared with fifteen?</li></ul></section></main></body></html>
