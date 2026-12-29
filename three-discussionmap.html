@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning Your Discussion Map | Week 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:54px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
+
+body *{font-family:Arial,sans-serif!important}
+
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
+
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
+
+
+
+.checks{list-style:none;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:13px;margin:0}
+.checks li:before{content:"✓";background:#97e152;color:#002855;border-radius:50%;width:25px;height:25px;text-align:center;flex:none;font-weight:bold}
+.flow{margin-top:42px;background:#eef6f9;padding-bottom:40px}
+article{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;background:white;border-radius:16px;padding:26px;margin-top:20px;box-shadow:0 3px 12px #0028550c}
+article h3{grid-column:1/-1;display:flex;align-items:center;gap:13px;margin:0}
+article h3 b{border-radius:50%;background:#002855;color:white;flex:none;width:38px;text-align:center;line-height:38px}
+article:nth-of-type(2) h3 b{background:#0070f0}
+article:nth-of-type(3) h3 b{background:#46b1ef;color:#001731}
+article:nth-of-type(4) h3 b{background:#97e152;color:#002855}
+blockquote{margin:0}blockquote strong{display:block;color:#005cbf;margin-bottom:6px}
+blockquote p+p{margin-top:7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.box{background:white;border-radius:15px;box-shadow:0 4px 16px #00285515;padding:22px;border-left:5px solid #97E152}
+.box+.box{border-color:#46B1EF}
+strong{color:#002855}a{color:#005bbf}
+.flow article>div,.flow blockquote{min-width:0}
+.flow h3 b{height:38px}
+.flow blockquote strong{color:#0070F0}
+section>h3{margin-top:28px}
+
+
+
+.checks li{display:grid;grid-template-columns:25px 1fr}
+@media(max-width:740px){.row,article{grid-template-columns:1fr}article{padding:20px}}
+
+.deadline{display:grid;grid-template-columns:minmax(132px,max-content) minmax(0,1fr);align-items:center;gap:24px;margin-top:24px}
+.badge{color:#002855;font-weight:bold;text-align:center;white-space:nowrap;overflow-wrap:normal;line-height:1.25;border-right:3px solid #97e152;padding:4px 22px 4px 0;letter-spacing:1px}
+.badge span{display:block;font-size:42px;line-height:1.1;letter-spacing:0}
+.media{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:28px}
+.video{background:#002855;color:white;aspect-ratio:16/9;border-radius:14px;display:grid;place-content:center;text-align:center;padding:14px}
+.video span{color:#97e152}
+.flow article{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.flow article h3{display:grid;grid-template-columns:38px minmax(0,1fr)}
+.flow article h4,.flow blockquote strong{font-size:16px;line-height:1.5;margin:0 0 9px;font-weight:bold}
+.flow article h4{color:#002855}
+.flow blockquote ul{margin-top:10px}
+#takeaway ul{margin-top:18px}
+@media(max-width:760px){.media,.flow article,.row{grid-template-columns:1fr}.flow article{padding:20px}.deadline{grid-template-columns:minmax(92px,max-content) minmax(0,1fr);gap:14px}.badge{padding-right:12px}.badge span{font-size:34px}h2{font-size:21px}}
+@media(max-width:400px){.deadline{grid-template-columns:1fr}.badge{border:0;text-align:left;padding:0}.badge span{display:inline;margin-right:8px;font-size:28px}}
+.dmPanel{border:1px solid #c6d8e6;border-radius:16px;margin-top:22px;overflow:hidden;box-shadow:0 4px 16px #0028550c}
+.dmTop{background:#002855;padding:20px 5%}
+.dmTop small{color:#97e152;font-weight:bold;letter-spacing:1px}
+.dmTop h3{color:white;margin:4px 0 0}
+#dmChoices,.dmFoot{display:flex;gap:18px;padding:24px 5% 0}
+.dmPanel button{font:inherit;cursor:pointer;color:#002855;border-radius:12px}
+#dmChoices button{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0;text-align:left;padding:20px;background:white;border:2px solid #dbe6ed;opacity:1}
+#dmChoices span{display:block;font-weight:bold;color:#005cbf;margin-bottom:8px}
+#dmChoices button:hover:enabled,#dmChoices .dmRetry{border-color:#0070F0;background:#f3faff}
+#dmChoices .dmGood{background:#f4fcec;border-color:#97e152}
+.dmPanel button:focus-visible{outline:3px solid #0070f0;outline-offset:3px}
+#dmFeedback{margin:18px 5% 0;min-height:3.3em}
+.dmFoot{padding:14px 5% 22px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:bold}
+#dmNext{background:#97e152;padding:10px 20px;border:0}
+#dmNext:enabled:hover{background:#0070F0;color:white}
+#dmNext[hidden]{display:none}.dmTop{scroll-margin-top:16px}#dmFeedback{scroll-margin-bottom:90px}
+.dmPanel button:disabled{cursor:default}
+@media(max-width:720px){#dmChoices{flex-direction:column}#dmChoices button{flex:auto}}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Planning Your Discussion Map</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 3 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 11m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+
+
+
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Plan a live event using the Discussion Map to connect a student challenge with a strategy or resource, guide group practice through AFFIRM, and help students set a goal.</li></ul></section>
+<section><h2>SharePoint Resources You’ll Need</h2>
+<ul><li>Discussion Map template</li><li>Your course schedule</li><li>Course Lookup Tool to access your course</li><li><a href="https://westerngovernorsuniversity.sharepoint.com/sites/SILeaderTeamSpace/SitePages/Peer-Coaching-Toolbox.aspx" target="_blank" rel="noopener">Strategy Toolbox</a></li></ul></section>
+<section><h2>What Goes Into a Discussion Map?</h2>
+<p>Your Discussion Map (DM) is the plan you’ll follow as you facilitate your live event. Imagine you’ve just modeled a strategy and the room goes quiet. A glance at your DM should tell you which passage students will work with next, what you’ll ask them, and how you’ll invite them to participate.</p>
+<p>Start with your name and session topic. Include enough detail for another Peer Navigator to picture how the session will unfold, from the challenge you’ll introduce to what students will practice and how you’ll bring the group back together to set a goal. <strong>Your DM must be complete before you can be approved to go live.</strong></p><div class="deadline"><div class="badge" aria-hidden="true"><span>24</span>HOURS</div><p>Save your DM in your personal folder on the team SharePoint so your leaders and peers can access it. Once you’ve checked the sharing permissions, post the link on your course schedule <strong>at least 24 hours before the event</strong>.</p></div></section>
+<section><h2>Pre-Planning: Frame the Session</h2>
+<p>The key beneath the topics, days, and times on your course schedule shows the range of material your event can cover. Within that range, choose the area students find most challenging so you can spend more time helping them practice.</p>
+<p>Think about your own experience with the material, what your course partner has noticed, and feedback from previous events. Your leader can also help you narrow the focus using assessment data, unless the course uses a third-party exam.</p>
+<h3>What makes this topic challenging?</h3>
+<p>Look at how the course is organized for clues about where students might struggle. In your DM, describe the difficulty, how it affects students, and why your chosen approach will help.</p>
+<div class="row"><div class="box"><h3>Course material strategies</h3>
+<p>“Several sections describe related ideas, but the connections are easy to miss. Students will build a mind map so they can see where each idea fits and explain how the ideas relate.”</p></div>
+<div class="box"><h3>Success Tools</h3>
+<p>“Students may spend so much time on one task that they fall behind on the others. We’ll use time blocking to compare the work ahead with the time available and make a realistic plan for the week.”</p></div></div>
+<h3>Choose a strategy or resource</h3>
+<p>Remember <strong>Connecting Challenges to Strategies</strong> from Week 2? Use that guide to match the challenge you identified with a strategy type. For example, you might consider active recall for retention, note-taking for dense text, or graphic organizers for connections and sequences. As you vary your approach across events, let the challenge guide which strategy you choose.</p>
+<p>Choose strategies from the Strategy Toolbox and resources from WGU, including course materials, the Academic Coaching Center, and the Student Handbook. Get <strong>your leader’s approval</strong> before introducing a strategy outside the Toolbox or a free external tool. Keep Google searches, YouTube, AI, and personal materials out of the activity.</p></section>
+<section><h2>Prepare Your Session Tools</h2>
+<div class="media"><div><p>Include direct links in your DM to the course material, presentation, and your copies of the strategy templates. As you prepare each activity, make sure the materials meet digital accessibility requirements and students can follow the on-screen directions.</p>
+<p><strong>Check what students can open.</strong> Students don’t have access to the Peer Navigator team SharePoint, so share direct links to the documents they’ll use during the event. Keep your internal DM separate from those materials.</p></div><div class="video"><!-- Replace this placeholder with the video embed. --><div>Preparing Your Session Tools<br><span>Video placeholder</span></div></div></div><div class="row"><div class="box"><h3>Word</h3><ol><li>Select <strong>Share</strong>, then <strong>Manage Access</strong>.</li><li>Under the document title, select the blue <strong>Share</strong> link. Open the gear beside <strong>Copy Link</strong>.</li><li>Choose <strong>People in Western Governors University</strong>, select <strong>Can Edit</strong>, and then <strong>Apply</strong>.</li></ol></div>
+<div class="box"><h3>Canva</h3><ol><li>Select <strong>Share</strong> in the upper-right corner.</li><li>Under <strong>Access Level</strong>, open <strong>Only you can access</strong> and choose <strong>Anyone with the link</strong>.</li><li>Select <strong>Copy link</strong> after changing the permissions.</li></ol></div></div>
+</section>
+<section class="flow"><h2>Planning the Coaching Flow</h2>
+<p>For each stage of AFFIRM, jot down how you’ll engage the group, which questions you’ll ask, and how you’ll move into the next activity. The sample DM entries on the right follow a group using a mind map to connect related ideas.</p>
+<article><h3><b>1</b>Achievement Orientation and Frame the Session</h3>
+<div><h4>Welcome the group</h4><p>Use <strong>up to 3 minutes</strong> to introduce yourself and set expectations for the event. As you share two or three things about yourself, invite students to join you on camera and mic. If you include an icebreaker, choose one that’s appropriate for adults.</p>
+<p>Explain how Peer Navigators help students develop study skills and use resources, then <strong>Frame the Session</strong> by walking the group through the agenda. Avoid comparisons with Course Instructors and check with your leader before adding other session norms.</p></div>
+<blockquote><strong>What to include in your DM</strong><p><b>Opening plan</b> · Introduce myself, invite students to join on camera and mic, and explain how Peer Navigators support learning. </p><p><b>Frame the Session</b> · Preview the mind map activity, course resources, and goal setting.</p>
+<p><b>Engagement</b> · Invite responses in chat or on mic. Use students’ examples to introduce the challenge.</p>
+<ul><li>What stood out when you first opened this section?</li><li>Which ideas have been hard to connect?</li><li>How have you tried organizing them so far?</li></ul></blockquote></article>
+<article><h3><b>2</b>Focused Instruction</h3>
+<div><h4>Introduce and model the strategy</h4><p>Share the section on screen so students can see the challenge you’re describing. As you introduce the strategy, explain when students might use it and how it addresses that challenge.</p>
+<p>For <strong>I Do</strong>, identify the short passage you’ll use and plan how you’ll think aloud as you model the strategy. Keep your demonstration to <strong>5 minutes or less</strong> so students have plenty of time to practice.</p></div>
+<blockquote><strong>What to include in your DM</strong><p><b>Challenge</b> · The reading introduces related ideas under separate headings, making it hard to see how they fit together. A mind map can show those connections on one page.</p>
+<p><b>Strategy</b> · Note what a mind map is, how it works, and when students might use it to connect ideas across a reading.</p>
+<p><b>I Do</b> · Record the page number of the example and link to both the passage and my copy of the template. Model how I use the section title to choose a central idea, then think aloud as I decide which example belongs on the first branch.</p>
+<p><b>Transition</b> · What did you notice about how I decided where to put that example?</p></blockquote></article>
+<article><h3><b>3</b>Intentional Practice: We Do &amp; You Do</h3>
+<div><h4>Guide group practice</h4><p>Plan for <strong>at least 20 to 25 minutes of strategy practice</strong>. Share the link to your copy of the template and walk the group through the on-screen directions.</p>
+<p><strong>Include plenty of powerful questions and follow-ups in your DM</strong> for each part of the activity. As you plan your questions, it can help to try the strategy yourself and include an example in your DM. If you’re asking students to reword a passage for a mind map, write down one way you could shorten it while keeping the main idea. Use your example to plan questions about how students chose what to keep. Their wording may be completely different from yours.</p>
+<p>As you divide the material into manageable parts, decide how students will contribute at each step. Give students 20 to 30 seconds to read a short passage before inviting discussion.</p><p>Write out your initial question (Q1), a rephrased or inverse version (Q2), and a hint paired with a question (Q3). Pause after each question and move to the next only if the group needs more support.</p></div>
+<blockquote><strong>What to include in your DM</strong><p><b>We Do</b> · Share my template link, show where to type, and invite students to add a detail from the next paragraph in their own words.</p>
+<ul style="padding-left:1.6em;margin-bottom:14px"><li><b>Q1:</b> How would you put this sentence in your own words for our mind map? <em>Wait 15 to 20 seconds.</em></li>
+<li><b>Q2:</b> If you were telling a friend the main idea in a few words, what would you say? <em>Wait 10 seconds.</em></li>
+<li><b>Q3:</b> Look at what changed and what caused it. How could you show that connection in a short phrase? <em>Wait 5 seconds.</em></li></ul>
+<p><b>Planning example</b></p>
+<p><b>Original sentence</b> · “A prolonged period of low rainfall reduced the amount of water available to farmers.”</p>
+<p><b>One possible rewording for the map</b> · “Long dry spell → less water for farms”</p>
+<p><b>Possible follow-ups</b></p><ul><li>How did you decide which details to keep?</li><li>What did you leave out, and why?</li><li>How could you check that your wording still captures the original idea?</li></ul></blockquote></article>
+<article><h3><b>4</b>Reflect &amp; Move Forward</h3>
+<div><h4>Plan the closing</h4><p>Reserve the final <strong>10 minutes</strong> for closing. Share any last-minute tips and encourage students to reflect on what had the greatest impact on them during the session. Leave room for students to identify a goal and explain how they’ll use what they practiced.</p></div>
+<blockquote><strong>What to include in your DM</strong><p><b>Resources</b> · Link the completed map and a fresh copy of the template in the takeaway document.</p>
+<p><b>Reflection prompts</b></p><ul><li>Which connection became clearer as we built the map?</li><li>What still feels hard to organize?</li><li>What would you change about the map to make it more useful to you?</li></ul>
+<p><b>Goal setting</b> · What goal would you like to set? Invite students to share in chat, then post the takeaway link and point out the feedback form.</p></blockquote></article>
+<p style="margin-top:24px"><strong>Be ready to pivot.</strong> If students are sharing ideas in chat but struggling to edit the map, invite them to direct you as you add their ideas. Ask where each detail belongs and what led them to that choice.</p><p><strong>When students ask for answers,</strong> redirect to the group first, then to the course materials and, if needed, to a Course Instructor. Never supply answers to course questions, study guides, or retake plans.</p></section>
+<section id="dmPractice">
+<h2>Practice: Which Discussion Map Is Better Prepared?</h2>
+<p>Imagine you’re reading another intern’s Discussion Map for a live event on drought. For each AFFIRM stage, select the entry that gives you enough detail to picture how that part of the event will unfold.</p>
+<div class="dmPanel">
+<div class="dmTop"><small id="dmCount"></small><h3 id="dmTitle" tabindex="-1"></h3></div>
+<div id="dmChoices"><button type="button"></button><button type="button"></button></div>
+<div id="dmFeedback" role="status" aria-live="polite"></div>
+<div class="dmFoot"><span id="dmProgress"></span><button type="button" id="dmNext" hidden>Next stage →</button></div>
+</div>
+</section>
+<script>
+(()=>{
+const rounds=[
+['Achievement Orientation',
+'Open the session.',
+'Introduce myself and invite students to share their program in chat or on mic.\nAsk: “What’s been tricky about following the reading so far?”',
+1,'The intern gives students a way to introduce themselves and share their experience with the reading.','Which entry shows how the intern will welcome students and invite them into the conversation?'],
+['Frame the Session',
+'Challenge: Causes and effects are scattered across several paragraphs.\nAgenda:\n• Use a mind map to connect causes and effects of drought.\n• Explore the study guide in WGU Connect.\n• Set a goal.',
+'Share the agenda and introduce the topic.',
+0,'The agenda shows how the group will tackle the challenge, which resource they’ll explore, and how they’ll wrap up.','Which entry spells out what students will do during the event?'],
+['Focused Instruction',
+'I Do: Open the reading and show students how to use a mind map.',
+'Open the first paragraph on drought beside my copy of the mind map.\n• Introduce when to use a mind map.\n• Think aloud as I shorten “a prolonged period of low rainfall” to “long dry spell.”\n• Model how I decide where the first arrow goes.',
+1,'The entry identifies the passage, the materials, and the decisions the intern will model.','Which entry gives you a specific example to use during the think aloud?'],
+['Intentional Practice',
+'Share my map link and show where to type. Read paragraph two together.\nQ1: How would you shorten this sentence for the map?\nQ2: How would you say it to a friend?\nQ3: Look at what changed. What few words capture that change?',
+'Share the template. Ask powerful questions while students practice.',
+0,'The plan shows how students will participate and gives the intern a rephrased question and a hint if students need support.','Which entry gives you a question to start with and a way to help if the group gets stuck?'],
+['Reflect',
+'Ask how it went. See if anyone has questions.',
+'Display our group map. Invite responses in chat or on mic.\n• Which connection became clearer as we added branches?\n• What helped you see it?\n• What would you change about the map to make it more useful for studying?',
+1,'The prompts help students identify how the strategy worked for them and how they might adapt it.','Which entry invites students to think about what they gained from using the map?'],
+['Move Forward',
+'Goal prompt: What goal would you like to set? Share one step in chat.\nPost my takeaway document. Point out the study guide, next event, and appointment link.\nHighlight the feedback form and how I’ll use responses to improve the event.',
+'Set goals. Share links and wrap up.',
+0,'The plan includes a goal prompt, a way to participate, and specific resources to highlight before closing.','Which entry tells you how students will set a goal and what to highlight in the takeaway?']
+];
+const el=id=>document.getElementById('dm'+id), choices=Array.from(el('Choices').children), next=el('Next');
+let i=0,done=false;
+function show(){
+done=false;
+el('Feedback').style.fontWeight='normal';
+el('Count').textContent='AFFIRM   /   STAGE '+(i+1)+' OF 6';
+el('Title').textContent=rounds[i][0];
+el('Feedback').textContent='Select the stronger entry to see feedback and continue.';
+el('Progress').textContent=i+' of 6 completed';
+next.hidden=true;next.textContent=i===5?'Finish practice':'Next stage →';
+choices.forEach((btn,j)=>{
+btn.className='';btn.disabled=false;
+const label=document.createElement('span');label.textContent='Example '+(j?'B':'A');
+const entry=document.createElement('span');
+entry.style.cssText='white-space:pre-line;color:inherit;font-weight:normal;margin:0';
+entry.textContent=rounds[i][j+1];
+btn.replaceChildren(label,entry);
+btn.onclick=()=>{
+if(done)return;
+done=j===rounds[i][3];
+choices.forEach(b=>b.className='');
+btn.className=done?'dmGood':'dmRetry';
+el('Feedback').textContent=(done?'Correct! '+label.textContent+' is stronger. ':'Try again. ')+rounds[i][done?4:5];
+if(done){next.hidden=false;el('Progress').textContent=(i+1)+' of 6 completed';next.textContent=i===5?'Practice again':'Next stage →';choices.forEach(b=>b.disabled=true)}
+el('Feedback').style.fontWeight=done?'bold':'normal';
+el('Feedback').scrollIntoView({block:'nearest'});
+if(done)next.focus();
+};
+});
+}
+next.onclick=()=>{if(done){i=(i+1)%6;show();el('Title').focus({preventScroll:true});el('Title').parentElement.scrollIntoView({block:'start'})}};
+show();
+})();
+</script>
+<section><h2>Do You Need a Second Strategy?</h2>
+<p>Depending on the size and complexity of the topic, one strategy may carry the group through the entire practice session. If the section presents multiple challenges and there’s time for another 20 to 25 minutes of meaningful practice, complete Part 2 using the same framing, modeling, and practice sequence.</p>
+<p>In <strong>Success Tools</strong> and <strong>Dive into Action</strong> events, you may move between modeling and group practice several times. You might begin by discussing a challenge students face, show them where to find a resource, and coach them through using it. As the conversation turns to another challenge, you can explore a different resource together or give students a chance to practice a strategy.</p></section>
+<section id="takeaway"><h2>Build the Takeaway Document</h2>
+<div class="media"><div><p>Make a copy of the required <strong>Live Event Takeaway Template</strong> found in your Discussion Map and link your completed copy in the DM. As you wrap up, show students where to find the materials they practiced with and explain how their feedback helps you improve future events.</p>
+<ul class="checks"><li><span>Include the session resources and the strategy templates students practiced with.</span></li>
+<li><span>To find links for upcoming events, open <strong>Connect with a Peer Navigator</strong> in the Academic Coaching Center and select the button for your course. On the event calendar, right-click the enrollment link for the next event and select <strong>Copy link</strong>. Include links to both the event and the calendar in your takeaway document.</span></li>
+<li><span>For the appointment link, open the <strong>Appointments</strong> page on the Peer Navigator Team SharePoint. Right-click the appropriate appointment button and select <strong>Copy link</strong>.</span></li>
+<li><span>Use the <strong>Peer Support Feedback Form</strong> for school events or the <strong>Gen Ed Feedback Form</strong> for General Education events.</span></li></ul></div><div class="video"><!-- Replace this placeholder with the video embed. --><div>Building the Takeaway Document<br><span>Video placeholder</span></div></div></div></section>
+<section><h2>After the Event</h2><p style="margin-top:20px">Think about when students were most engaged and where they seemed to get stuck. Use those observations to decide what to keep or change in your DM. For example, if students only began adding ideas to the map after you showed them where to type, include that demonstration in your opening directions next time.</p>
+<div class="deadline"><div class="badge" aria-hidden="true"><span>48</span>HOURS</div><p>Your live event time on your calendar includes 15 minutes for opening and 15 minutes for closing. You will use this time to complete your Session Reflections while the experience is fresh. Your leader reviews these regularly, and you must complete them <strong>within 48 hours of the live session</strong>.</p></div></section>
+<section><h2>No Attendance Live Events</h2>
+<p>If no one joins, keep your Webex room open for <strong>15 minutes after the scheduled start time</strong> before closing it. Your leader can see when the room opened and closed, so please don’t close it early.</p>
+<p>Use the remaining event time for <strong>outreach calling</strong>. You should average approximately three outreach calls per 30 minutes.</p></section>
+</main></body></html>
