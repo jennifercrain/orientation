@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1:1 Coaching Appointments | Week 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:50px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
+
+body *{font-family:Arial,sans-serif!important}
+
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+aside{margin-top:22px;border-left:4px solid #0070F0;background:#EEF6F9;padding:18px 22px}
+
+ol,ul{padding-left:22px}
+li+li{margin-top:10px}
+
+strong,dt{color:#002855}a{color:#005abb}
+.band{background:#eef6f9;margin-top:50px;padding-bottom:44px}
+.card,aside{background:white;border:0;box-shadow:0 4px 17px #00285516;border-radius:15px;padding:22px}
+aside{border-left:5px solid #97E152}
+dl,dd{margin:0}
+.row{display:grid;grid-template-columns:32% 1fr;gap:24px;padding:16px 0;align-items:start}
+.row+.row{border-top:1px solid #d6e4ed}
+dt{font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.types h3{display:flex;align-items:center;gap:14px;font-size:18px}
+.icon,.letter{display:inline-grid;place-items:center;color:white;background:#002855;border-radius:50%;width:46px;height:46px;flex:none}
+svg{width:24px;height:24px}
+.types article:first-child{grid-column:1/-1;border-left:5px solid #97e152}
+.types article:nth-child(2) .icon,.letter.blue{background:#0070F0}
+.types article:nth-child(3) .icon,.letter.sky{background:#46b1ef;color:#001731}
+.types article:nth-child(4) .icon,.letter.green{background:#97e152;color:#002855}
+.steps{list-style:none;counter-reset:step;padding:0}
+.steps li{counter-increment:step;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start}
+.steps li:before{content:counter(step);background:#002855;color:white;line-height:32px;width:32px;border-radius:50%;text-align:center;font-weight:bold}
+.steps li+li{margin-top:17px}
+.example{margin-top:22px}
+.example dt{display:flex;align-items:center;gap:12px;line-height:1.35}
+.example .letter{width:36px;height:36px}
+.example .row{align-items:center}
+
+.compare h3{font-size:18px}
+.compare article:first-child{border-left:5px solid #97e152}
+@media(max-width:700px){.row,.grid{grid-template-columns:1fr}.row{gap:5px}.example .row{gap:10px}.card,aside{padding:18px}h2{font-size:21px}}
+
+.practice{background:#eef6f9;margin-top:50px;padding-bottom:44px}
+
+ 
+.spot{margin-top:22px}
+.spot .radio{position:absolute;opacity:0;width:1px;height:1px}
+.switch{display:inline-block;padding:9px 20px;border-radius:30px;color:#002855;background:white;cursor:pointer;font-weight:bold;margin:0 8px 10px 0}
+.radio:checked+.switch{background:#002855;color:white}
+.radio+.switch:hover{background:#0070F0;color:white}
+.radio:focus-visible+.switch,.spot input:focus-visible,.spot button:focus-visible{outline:3px solid #0070F0;outline-offset:3px}
+.stack,.messages,.versions{display:grid;min-width:0}
+.case,.bubble,.versions>div{grid-area:1/1;min-width:0;visibility:hidden}
+#case1:checked~.stack .one,#case2:checked~.stack .two{visibility:visible}
+.case{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;align-items:start;margin-top:10px}
+.paper,.choices{min-width:0;border-radius:16px;background:white;box-shadow:0 4px 16px #00285514}
+.case h3{padding:16px 20px;margin:0;border-radius:16px 16px 0 0;background:#002855;color:white;font-size:18px}
+.choices h3{background:#46b1ef;color:#001731}
+.versions>div{padding:20px;visibility:inherit}
+.versions .edited{visibility:hidden}
+.case:not(:has(.pick[data-issue]:not(:checked),.pick:not([data-issue]):checked)):has(.edit:checked) .original{visibility:hidden}
+.case:not(:has(.pick[data-issue]:not(:checked),.pick:not([data-issue]):checked)):has(.edit:checked) .edited{visibility:inherit}
+.messages{margin:18px 18px 0}
+.bubble{padding:14px 18px;background:#002855;color:white;border-radius:14px;line-height:1.45;position:relative;align-content:center}
+.bubble:after{content:"";position:absolute;bottom:-9px;left:25px;border-top:10px solid #002855;border-left:10px solid transparent;border-right:10px solid transparent}
+.bubble b{color:#97e152}
+.bubble.base{visibility:inherit}.case:not(:has(.pick[data-issue]:not(:checked),.pick:not([data-issue]):checked)):has(.edit:checked) .messages .bubble{visibility:hidden}.case:not(:has(.pick[data-issue]:not(:checked),.pick:not([data-issue]):checked)):has(.edit:checked) .messages .base{visibility:inherit;z-index:20;font-size:0}.case:not(:has(.pick[data-issue]:not(:checked),.pick:not([data-issue]):checked)):has(.edit:checked) .base:before{content:"Revised note · Select Show original note to return to the original.";font-size:16px}
+.case:has(.pick:checked) .base{visibility:hidden}
+.choices label,.view{display:flex;gap:11px;align-items:start;padding:14px 0;margin:0 18px;line-height:1.45;cursor:pointer}
+.choices label+label,.view{border-top:1px solid #dce8ef}
+.spot input[type=checkbox]{width:19px;height:19px;flex:none;accent-color:#002855;margin:2px 0 0}
+.view{font-weight:bold;color:#002855}
+.choices label:has(:checked){color:#0056ad}
+.spot mark{color:inherit;background:transparent;border-radius:3px}
+.spot button{background:#97e152;color:#002855;border:0;font:inherit;font-weight:bold;padding:7px 20px;border-radius:24px;cursor:pointer;margin:8px 18px 18px}
+.spot button:hover{background:#0070F0;color:white}
+@media(max-width:720px){.case{grid-template-columns:1fr;align-content:start}.switch{padding:8px 13px}.messages{margin:12px 12px 0}.versions>div{padding:16px}}
+.one:has(#p11:checked) .m1{background:#97E152}
+.one:has(#p11:checked) .b1{visibility:inherit;z-index:1}
+.one:has(#p11:checked:focus) .b1,.one:has(label:hover #p11:checked) .b1{z-index:10}
+.one:has(#p12:checked) .m2{background:#97E152}
+.one:has(#p12:checked) .b2{visibility:inherit;z-index:2}
+.one:has(#p12:checked:focus) .b2,.one:has(label:hover #p12:checked) .b2{z-index:10}
+.one:has(#p13:checked) .m3{background:#97E152}
+.one:has(#p13:checked) .b3{visibility:inherit;z-index:3}
+.one:has(#p13:checked:focus) .b3,.one:has(label:hover #p13:checked) .b3{z-index:10}
+.one:has(#p14:checked) .m4{background:#bde6fa}
+.one:has(#p14:checked) .b4{visibility:inherit;z-index:4}
+.one:has(#p14:checked:focus) .b4,.one:has(label:hover #p14:checked) .b4{z-index:10}
+.one:has(#p15:checked) .m5{background:#97E152}
+.one:has(#p15:checked) .b5{visibility:inherit;z-index:5}
+.one:has(#p15:checked:focus) .b5,.one:has(label:hover #p15:checked) .b5{z-index:10}
+.two:has(#p21:checked) .m1{background:#bde6fa}
+.two:has(#p21:checked) .b1{visibility:inherit;z-index:1}
+.two:has(#p21:checked:focus) .b1,.two:has(label:hover #p21:checked) .b1{z-index:10}
+.two:has(#p22:checked) .m2{background:#97E152}
+.two:has(#p22:checked) .b2{visibility:inherit;z-index:2}
+.two:has(#p22:checked:focus) .b2,.two:has(label:hover #p22:checked) .b2{z-index:10}
+.two:has(#p23:checked) .m3{background:#97E152}
+.two:has(#p23:checked) .b3{visibility:inherit;z-index:3}
+.two:has(#p23:checked:focus) .b3,.two:has(label:hover #p23:checked) .b3{z-index:10}
+.two:has(#p24:checked) .m4{background:#97E152}
+.two:has(#p24:checked) .b4{visibility:inherit;z-index:4}
+.two:has(#p24:checked:focus) .b4,.two:has(label:hover #p24:checked) .b4{z-index:10}
+.two:has(#p25:checked) .m5{background:#bde6fa}
+.two:has(#p25:checked) .b5{visibility:inherit;z-index:5}
+.two:has(#p25:checked:focus) .b5,.two:has(label:hover #p25:checked) .b5{z-index:10}
+.messages .bubble{align-self:stretch}
+.case .messages .bubble[hidden]{display:none}
+.case .messages .bubble.current{z-index:15}
+
+.right .view{visibility:hidden;border:0;background:#97E152;border-radius:24px;align-items:center;justify-content:center;margin:14px 0 0;padding:12px 18px}
+.case:not(:has(.pick[data-issue]:not(:checked),.pick:not([data-issue]):checked)) .view{visibility:inherit}
+.right .view:hover{background:#0070F0;color:white}
+.right .view input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.right .view:focus-within{outline:3px solid #0070F0;outline-offset:3px}
+.view .back,.view input:checked~.show{display:none}
+.view input:checked~.back{display:inline}
+.policy{display:flex;align-items:center;gap:14px}
+.policy .icon{background:#97E152;color:#002855}
+
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Student Note Documentation &amp; Etiquette</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 3 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 11m</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Complete the Student Note Form accurately and document an appointment using clear, professional coaching language that protects the student’s privacy.</li></ul></section>
+<section><h2>The Student Note Form</h2>
+<p>A student note is the written record of your interaction with a student. WGU requires every student interaction to be documented in the student’s record. Your notes help document academic activity and engagement and can inform a student’s reattempt plan.</p>
+<p>Other members of the student’s Community of Care rely on your notes to understand what the student has already tried and how to support their next steps. WGU also uses these records for accreditation, data analysis, and collaboration across teams to support student progress.</p>
+<aside><strong>Submit every note by the end of the shift in which the interaction took place. No exceptions.</strong> Use your <em>Admin</em> or <em>Session Documentation</em> time. Salesforce timestamps each note when it uploads, and the date cannot be changed.</aside>
+<p style="margin-top:22px">Your leader will regularly audit your notes and give you direct feedback. <strong>Failure to maintain accurate, professional, and timely records can result in the immediate end of your internship.</strong></p></section>
+<section><h2>Completing the Student Note Form</h2>
+<p>Open the <strong>Peer Navigator Services - Interaction Form</strong> on the <strong>Appointments</strong> SharePoint page. The appointment information you submit syncs to the student’s record, where all WGU faculty and staff can access it.</p>
+<ol class="steps" style="margin-top:22px"><li><div>Select your <strong>leader</strong> and the <strong>date of the interaction</strong>.</div></li>
+<li><div>Indicate whether you provided <strong>general</strong> or <strong>course-specific</strong> support, then select your school and the course.</div></li>
+<li><div>For an appointment, set the interaction type to <strong>Student Appointment</strong>.</div></li></ol></section>
+<section><h2>Entering Student Information</h2>
+<p>Use the <strong>Call Verification Dashboard</strong> to verify the student’s username, name, email address, and phone number. Enter all four exactly as shown. <strong>Do not enter N/A in any of these fields.</strong></p>
+<p>A typo or incorrect detail can prevent the note from syncing to the student’s record. When that happens, leadership receives an error message with your submission.</p></section>
+<section class="band"><h2>Choosing the Note Type</h2>
+<p>Select the option that matches how you connected with the student. If you used Webex, the deciding question is whether you also spoke by phone.</p><div class="grid types"><article class="card"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 3h5l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2C10 21 3 14 3 6q0-3 1-3Z"/></svg></span>Live Call &amp; Email to Student</h3><p>This is the most common selection. You spoke with the student through Genesys and sent the follow-up email. Choose this option even when you used <strong>Webex alongside the phone call</strong>.</p></article>
+<article class="card"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg></span>Email to Student</h3><p>You and the student exchanged emails. Either of you could have started the conversation, but the other person replied.</p></article>
+<article class="card"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 6h13v12H2z M15 10l7-4v12l-7-4"/></svg></span>Video Call and Email to Student</h3><p>The student couldn’t connect by phone, so you met <strong>only in Webex</strong> and sent the follow-up email.</p></article>
+<article class="card"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M10 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M22 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M6 16h12"/></svg></span>Voicemail and Email to Student</h3><p>You called, left one or more voicemails, and sent the student an email afterward.</p></article>
+<article class="card"><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 8v5M12 17h.01M10 4L2 19q0 2 2 2h16q2 0 2-2L14 4q-2-3-4 0Z"/></svg></span>Voicemail Full/Email to Student</h3><p>You called but couldn’t leave a voicemail, so you sent the student an email.</p></article>
+</div></section>
+<section><h2>Academic Activities</h2>
+<dl><div class="row"><dt>Course/Program Information Discussed</dt><dd>You and the student discussed a course or program resource, such as how to locate and use a course study guide.</dd></div>
+<div class="row"><dt>Course/Program Information Requested</dt><dd>The student asked for information about a course or program, such as where to find the schedule for a cohort.</dd></div>
+<div class="row"><dt>Set Academic Goals</dt><dd><strong>Always select this for an AFFIRM coaching session.</strong> Setting an academic goal is part of the coaching model.</dd></div>
+<div class="row"><dt>Student Learning Occurred</dt><dd>The student demonstrated learning during the session. For example, they practiced a strategy and explained how they would use it independently.</dd></div>
+<div class="row"><dt>Non-academic content covered</dt><dd>You covered a topic outside academic learning, such as referring the student to Student Wellbeing Services or Financial Aid. Keep personal details out of the note.</dd></div>
+</dl></section>
+<section class="band"><h2>Documenting AFFIRM</h2>
+<p>Write <strong>one to three sentences per stage</strong>. Tell the story of the appointment clearly enough for someone else to understand the student’s goal, what you practiced, and what happens next. Keep each entry brief and include only the details needed to understand the interaction.</p>
+<h3 style="margin-top:24px">Example student note</h3>
+<p>In this example, the student wanted a way to distinguish similar terms in Section 6.</p><dl class="example card"><div class="row"><dt><span class="letter " aria-hidden="true">A</span>Achievement Orientation</dt><dd>The student shared that they recognized the terms in Section 6 but mixed them up when studying. They wanted a way to identify what made each term distinct.</dd></div>
+<div class="row"><dt><span class="letter blue" aria-hidden="true">F</span>Frame the Session</dt><dd>We agreed to practice comparing two terms from Section 6 using a T-chart.</dd></div>
+<div class="row"><dt><span class="letter sky" aria-hidden="true">F</span>Focused Instruction</dt><dd>I modeled how to set up a T-chart and used a think aloud to show how I chose details to compare.</dd></div>
+<div class="row"><dt><span class="letter green" aria-hidden="true">I</span>Intentional Practice</dt><dd>The student selected another feature to compare and added it to the chart in their own words. I prompted them to check their notes against the reading.</dd></div>
+<div class="row"><dt><span class="letter " aria-hidden="true">R</span>Reflect &amp; Review</dt><dd>The student said that placing the details side by side made it easier to spot differences they had missed when rereading.</dd></div>
+<div class="row"><dt><span class="letter blue" aria-hidden="true">M</span>Move Forward</dt><dd>The student plans to use a T-chart for the next pair of terms. We’ll meet again to explore additional study strategies.</dd></div>
+</dl></section>
+<section><h2>Student Note Etiquette</h2>
+<p>Name the strategy or resource you used and describe what the student did. For example, “The student practiced creating a mind map for Section 6” or “I modeled how to find test-taking resources in the Academic Coaching Center.”</p>
+<div class="grid compare"><article class="card"><h3>Use coaching language</h3><p>Guided, practiced, facilitated, explored, reframed, modeled.</p></article>
+<article class="card"><h3>Avoid teaching language</h3><p>Taught, teach-back, instructed, quizzed, evaluated, reviewed.</p></article></div><h3 style="margin-top:30px">Protect student privacy</h3>
+<p>Students can request to review their records, including your notes. Write with the student and their Community of Care in mind. See WGU’s <a href="https://wgu.service-now.com/esc?id=kb_article&amp;sysparm_article=KB0021080" target="_blank" rel="noopener">FERPA guidelines</a> for more information.</p>
+<p><strong>If a student is struggling with their Course Instructor or Program Mentor, leave those concerns out of the student note.</strong> Focus on the learning challenge and the support you provided.</p>
+<div class="grid compare"><article class="card"><h3>Document the challenge</h3><p>“The student described a history of difficulty managing their time.”</p></article>
+<article class="card"><h3>Leave out the diagnosis</h3><p>“The student discussed challenges with time management due to ADHD.”</p></article></div>
+</section><section><h2>Before You Submit</h2><dl><div class="row"><dt>Clear</dt><dd>Can another member of the Community of Care quickly tell why the student reached out and what you worked on together?</dd></div>
+<div class="row"><dt>Complete</dt><dd>Include all relevant AFFIRM details, the strategies and resources you used, and the date and time of the next appointment if one was scheduled.</dd></div>
+<div class="row"><dt>Professional</dt><dd>Use respectful, factual language. <strong>Leave out diagnoses, medical information, and personal details</strong>, even when the student volunteers them.</dd></div>
+<div class="row"><dt>Timely</dt><dd>Check the student’s information and submit the note before your shift ends on the day of the interaction.</dd></div>
+</dl></section><section class="practice"><h2>Practice: Spot What’s Wrong</h2>
+<p>Try both fictional notes. Select each issue you notice. A highlight shows the relevant wording, and the bubble above the note explains whether to keep or change it. Select all the issues and leave the other boxes unchecked to unlock <strong>Show revised note</strong> below the checklist.</p>
+<div class="spot"><input class="radio" type="radio" name="case" id="case1" checked><label class="switch" for="case1">Example 1</label>
+<input class="radio" type="radio" name="case" id="case2"><label class="switch" for="case2">Example 2</label><div class="stack"><form class="case one"><div class="paper"><h3>Student note · Time management</h3><div class="messages" aria-live="polite"><div class="bubble base">Find <b>4 issues</b> in this note. Select a statement to see feedback here.</div><div class="bubble b1"><b>Leave out the diagnosis.</b> The opening sentence already explains the student’s planning challenge.</div><div class="bubble b2"><b>Remove the comment about the mentor.</b> Keep the focus on the study plan you worked on together.</div><div class="bubble b3"><b>Describe the coaching action.</b> Here, the intern modeled time blocking. “I modeled” captures that action more accurately.</div><div class="bubble b4"><b>Keep this detail.</b> Adding and moving study blocks shows exactly how the student practiced the strategy.</div><div class="bubble b5"><b>Remove the judgment.</b> The student’s reflection and Sunday plan show what changed without making assumptions about responsibility.</div></div><div class="versions"><div class="original"><p>The student wanted to plan study time around overlapping deadlines. They said <mark class="m1">their ADHD makes it hard to stay organized</mark> and <mark class="m2">their Program Mentor hasn’t been helpful</mark>.</p><p>We agreed to build a weekly study plan. <mark class="m3">I taught the student how to use time blocking.</mark> <mark class="m4">The student added study blocks to their calendar and moved two blocks to avoid a conflict.</mark></p><p><mark class="m5">The student finally got it and should be more responsible now.</mark> They said the calendar made it easier to see when to study and plan to add next week’s blocks on Sunday.</p></div><div class="edited"><p>The student wanted to plan study time around overlapping deadlines. We agreed to build a weekly study plan using time blocking.</p><p>I modeled how to use time blocking. The student added study blocks to their calendar and moved two blocks to avoid a conflict.</p><p>The student said the calendar made it easier to see when to study and plans to add next week’s blocks on Sunday.</p></div></div></div><div class="right"><div class="choices"><h3>What needs to change?</h3><label><input type="checkbox" class="pick" id="p11" data-issue="true"><span>The note includes a diagnosis.</span></label><label><input type="checkbox" class="pick" id="p12" data-issue="true"><span>The note includes a concern about the Program Mentor.</span></label><label><input type="checkbox" class="pick" id="p13" data-issue="true"><span>The intern uses teaching language.</span></label><label><input type="checkbox" class="pick" id="p14"><span>The note leaves out what the student practiced.</span></label><label><input type="checkbox" class="pick" id="p15" data-issue="true"><span>The intern makes a judgment about the student.</span></label><button type="reset">Start over</button></div><label class="view"><input class="edit" type="checkbox"><span class="show">Show revised note</span><span class="back">Show original note</span></label></div></form><form class="case two"><div class="paper"><h3>Student note · Study strategies</h3><div class="messages" aria-live="polite"><div class="bubble base">Find <b>3 issues</b> in this note. Select a statement to see feedback here.</div><div class="bubble b1"><b>The goal is clear.</b> The student wants to distinguish two terms in Section 6. That gives the next reader a specific reason for the appointment.</div><div class="bubble b2"><b>Leave out the instructor concern.</b> The difficulty distinguishing the terms is the relevant learning challenge.</div><div class="bubble b3"><b>Name the strategy.</b> In this example, the intern modeled a T-chart. Naming it helps the next person build on that practice.</div><div class="bubble b4"><b>Name what you shared.</b> Here, the intern sent the T-chart template and the course study guide. Include only resources you actually sent.</div><div class="bubble b5"><b>The next step is specific.</b> The student identified what to do and when to do it. Keep this sentence.</div></div><div class="versions"><div class="original"><p><mark class="m1">The student wanted to tell two similar terms apart in Section 6.</mark> They said <mark class="m2">their Course Instructor never explains anything clearly</mark>.</p><p>We agreed to compare the terms. <mark class="m3">I showed them a strategy.</mark> The student used it to organize key differences and checked their wording against the reading.</p><p><mark class="m4">I sent them some helpful resources.</mark> The student said seeing the differences side by side helped them remember each term. <mark class="m5">They will compare the next pair of terms before Friday.</mark></p></div><div class="edited"><p>The student wanted to tell two similar terms apart in Section 6. We agreed to compare the terms using a T-chart.</p><p>I modeled how to organize the terms in a T-chart. The student added key differences and checked their wording against the reading.</p><p>I sent the T-chart template and the course study guide. The student said seeing the differences side by side helped them remember each term. They will compare the next pair of terms before Friday.</p></div></div></div><div class="right"><div class="choices"><h3>What needs to change?</h3><label><input type="checkbox" class="pick" id="p21"><span>The student’s goal is missing.</span></label><label><input type="checkbox" class="pick" id="p22" data-issue="true"><span>The note includes criticism of the Course Instructor.</span></label><label><input type="checkbox" class="pick" id="p23" data-issue="true"><span>The strategy is unnamed.</span></label><label><input type="checkbox" class="pick" id="p24" data-issue="true"><span>The resources are too vague.</span></label><label><input type="checkbox" class="pick" id="p25"><span>The student’s next step is unclear.</span></label><button type="reset">Start over</button></div><label class="view"><input class="edit" type="checkbox"><span class="show">Show revised note</span><span class="back">Show original note</span></label></div></form></div></div></section><section><h2>AI Policy Reminder</h2><div class="policy"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.2a2 2 0 0 1 3.4 0l8 14A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-2.8zM12 9v4M12 17h.01"/></svg></span><p>Per university policy, <strong>NEVER</strong> enter student information into AI tools. <strong>Do not use AI to write student notes.</strong></p></div></section></main><script>
+document.querySelectorAll('.case').forEach(form=>{
+ const picks=Array.from(form.querySelectorAll('.pick'));
+ const bubbles=Array.from(form.querySelectorAll('.bubble:not(.base)'));
+ const edit=form.querySelector('.edit');
+ let order=[];
+ function sync(){
+  bubbles.forEach((bubble,i)=>{
+   const active=i===order[order.length-1]&&!edit.checked;
+   bubble.style.visibility=active?'inherit':'hidden';
+   bubble.classList.toggle('current',active);
+  });
+ }
+ picks.forEach((pick,i)=>pick.addEventListener('change',()=>{
+  edit.checked=false;
+  order=order.filter(x=>x!==i);
+  if(pick.checked)order.push(i);
+  sync();
+ }));
+ edit.addEventListener('change',sync);
+ form.addEventListener('reset',()=>{order=[];requestAnimationFrame(sync)});
+});
+</script></body></html>
