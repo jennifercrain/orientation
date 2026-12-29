@@ -56,6 +56,16 @@ kbd{font-weight:bold;border:1px solid #bdccda;border-bottom-width:3px;padding:2p
 #player button:focus-visible{outline-color:white}
 #player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:black}
 html:has(#player[open]){overflow:hidden}
+
+.lesson,.method{background:white;border:1px solid #e3ecf3;border-radius:16px;box-shadow:0 5px 18px rgba(0,40,85,.10);padding:clamp(18px,3vw,32px)}
+.lesson{margin:36px 5% 0}
+.method+.method{margin-top:26px}
+#switch{padding-top:40px}
+.reminder{margin:48px 0 0;padding:26px 5%;background:#EEF6F9;color:#001731}
+.reminder h2{margin-bottom:8px}
+.reminder h2:after{display:none}
+.solo{padding-top:36px}
+.solo p:last-child{margin-top:18px}
 </style></head><body><main>
 <div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
 <h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Webex</h1>
@@ -121,7 +131,16 @@ html:has(#player[open]){overflow:hidden}
 <li>Follow the on-screen prompts, then select the green <strong>Launch</strong> button to start the poll.</li>
 <li>Select the red <strong>Stop</strong> button to end the poll.</li>
 </ol></div><div class="video"><!-- Replace this placeholder with the video embed. --><div>Slido Polling<br><span>Video placeholder</span></div></div></div></section>
-</main><dialog id="player" aria-labelledby="demoTitle">
+<section class="reminder"><h2>Reminder: Week 3 Practice</h2>
+<p>If you haven’t already met with a <strong>Senior Peer Navigator</strong>, you’ll meet with one this week to practice using <strong>Webex and Canva</strong>.</p>
+</section>
+<section class="solo"><h2>Practice on Your Own</h2>
+<p>Join your Webex room from two devices to see what students see when you share your screen.</p>
+<ol style="margin-top:14px"><li>On your <strong>WGU employee laptop</strong>, sign in to Webex and start a meeting in your personal room.</li>
+<li>On a <strong>personal device</strong>, such as your phone or personal laptop, join the same room as a guest.</li>
+<li>Share a blank practice template from your employee laptop. Look at your personal device to see the student’s view as you switch windows or annotate the template.</li></ol>
+<p>Use this view to check whether the text is easy to read and students can see what you’re pointing to.</p>
+</section></main><dialog id="player" aria-labelledby="demoTitle">
 <header><h2 id="demoTitle"></h2><button type="button" autofocus>Close ×</button></header>
 <div id="screen"></div>
 </dialog>
