@@ -1,354 +1,174 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Webex Functions &amp; Features</title>
-  <style>
-    body { margin: 0; }
-    #app-wrapper, #app-wrapper * {
-      box-sizing: border-box;
-      font-family: Arial, "Liberation Sans", sans-serif !important;
-    }
-    #app-wrapper {
-      background: #FFFFFF;
-      color: #374151;
-      font-size: 16px !important;
-      line-height: 1.5;
-    }
-    #app-wrapper h1, #app-wrapper h2, #app-wrapper h3, #app-wrapper p,
-    #app-wrapper ol, #app-wrapper ul, #app-wrapper blockquote { margin: 0; }
-    #app-wrapper h1 { font-size: 36px !important; line-height: 1.1 !important; }
-    #app-wrapper h2 { font-size: 24px !important; line-height: 1.2 !important; }
-    #app-wrapper h3 { font-size: 20px !important; line-height: 1.25 !important; }
-    #app-wrapper h2, #app-wrapper h3 { color: #002855; }
-    #app-wrapper .container { max-width: 72rem; margin: 0 auto; padding-inline: 1.5rem; }
-    #app-wrapper .banner {
-      position: relative;
-      overflow: hidden;
-      color: #FFFFFF;
-      text-align: center;
-      background: linear-gradient(135deg, #002855 0%, #0070F0 100%);
-    }
-    #app-wrapper .banner-pattern { position: absolute; inset: 0; opacity: 0.1; pointer-events: none; }
-    #app-wrapper .banner-content { position: relative; padding-block: 4rem; }
-    #app-wrapper .banner-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      margin-bottom: 1.5rem;
-      border-radius: 999px;
-      background: rgba(151, 225, 82, 0.2);
-      color: #97E152;
-      font-weight: 500;
-    }
-    #app-wrapper .banner-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #97E152; }
-    #app-wrapper .banner p { max-width: 48rem; margin: 1.5rem auto 0; color: rgba(255, 255, 255, 0.9); }
-    #app-wrapper .banner-wave { display: block; width: 100%; margin-bottom: -1px; }
-    #app-wrapper main > section { padding-block: 3rem; scroll-margin-top: 1rem; }
-    #app-wrapper main > section + section { border-top: 1px solid #F3F4F6; }
-    #app-wrapper .section-divider {
-      width: 5rem;
-      height: 4px;
-      margin: 1rem 0 1.5rem;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
-    #app-wrapper .two-columns { display: grid; gap: 2rem; }
-    #app-wrapper .with-video { align-items: center; }
-    #app-wrapper .video-panel {
-      min-width: 0;
-      padding: 1rem;
-      border-radius: 1rem;
-      background: linear-gradient(135deg, rgba(0, 112, 240, 0.1), rgba(151, 225, 82, 0.1));
-    }
-    #app-wrapper .video-placeholder {
-      display: grid;
-      place-items: center;
-      aspect-ratio: 16 / 9;
-      padding: 1rem;
-      border: 1px dashed #0070F0;
-      border-radius: 0.75rem;
-      background: #FFFFFF;
-      color: #002855;
-      text-align: center;
-    }
-    #app-wrapper .video-panel > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 0.75rem; }
-    #app-wrapper ol, #app-wrapper ul { padding-left: 1.4rem; }
-    #app-wrapper li + li { margin-top: 0.65rem; }
-    #app-wrapper li > ul { margin-top: 0.5rem; }
-    #app-wrapper strong, #app-wrapper b { color: #0070F0; }
-    #app-wrapper li::marker { color: #002855; font-weight: bold; }
-    #app-wrapper .callout {
-      padding: 1rem 1.25rem;
-      margin-top: 1.25rem;
-      border-left: 4px solid #0070F0;
-      border-radius: 0.5rem;
-      background: linear-gradient(135deg, rgba(0, 40, 85, 0.05), rgba(0, 112, 240, 0.05));
-    }
-    #app-wrapper .callout p + p { margin-top: 0.5rem; }
-    #app-wrapper .download-row { text-align: center; }
-    #app-wrapper .download-link {
-      display: inline-block;
-      padding: 0.75rem 1.25rem;
-      border-radius: 0.75rem;
-      background: #0070F0;
-      color: #FFFFFF;
-      font-weight: bold;
-      text-decoration: none;
-    }
-    #app-wrapper .download-link:hover { background: #002855; }
-    #app-wrapper .download-link:focus-visible { outline-color: #002855; }
-    #app-wrapper .video-note { margin-top: 0.75rem; }
-    #app-wrapper .method + .method { margin-top: 2rem; }
-    #app-wrapper .method h3, #app-wrapper .tool-list h3 { margin-bottom: 0.75rem; }
-    #app-wrapper .tool-list { margin-top: 1.5rem; }
-    #app-wrapper a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-    @media (prefers-reduced-motion: no-preference) {
-      #app-wrapper .banner-dot { animation: banner-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-      #app-wrapper .banner-content > * { animation: banner-fade-in 0.6s ease both; }
-      #app-wrapper .banner-content > :nth-child(1) { animation-delay: 0.1s; }
-      #app-wrapper .banner-content > :nth-child(2) { animation-delay: 0.2s; }
-      #app-wrapper .banner-content > :nth-child(3) { animation-delay: 0.3s; }
-    }
-    @keyframes banner-pulse { 50% { opacity: 0.5; } }
-    @keyframes banner-fade-in {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (min-width: 768px) {
-      #app-wrapper h1 { font-size: 48px !important; }
-      #app-wrapper h2 { font-size: 30px !important; }
-      #app-wrapper .two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 1024px) {
-      #app-wrapper h1 { font-size: 60px !important; }
-    }
-  </style>
-</head>
-<body>
-  <div id="app-wrapper">
-    <header class="banner">
-      <div class="banner-pattern" aria-hidden="true">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hero-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-              <circle cx="30" cy="30" r="2" fill="white" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-        </svg>
-      </div>
-      <div class="container banner-content">
-        <div class="banner-label"><span class="banner-dot" aria-hidden="true"></span>Week Three</div>
-        <h1>Webex Functions &amp; Features</h1>
-        <p>Practice sharing your screen, popping out panels, docking windows, and switching between them until you can do each comfortably.</p>
-      </div>
-      <svg class="banner-wave" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#FFFFFF" />
-      </svg>
-    </header>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webex | Week 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:54px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    <main class="container">
-      <section id="webex-setup" aria-labelledby="webex-setup-title">
-        <h2 id="webex-setup-title">Webex Setup</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <p class="download-row"><a class="download-link" href="https://www.webex.com/downloads.html">Download the Webex application (required)</a></p>
-        <aside class="callout">
-          <p><strong>Screen sharing is required</strong> for Peer Navigators.</p>
-          <p>For appointments, keep your <strong>personal room locked</strong> so the next student can’t join an appointment in progress. <strong>Live event rooms must remain unlocked</strong> at all times.</p>
-        </aside>
-      </section>
+body *{font-family:Arial,sans-serif!important}
 
-      <section id="screensharing" aria-labelledby="screensharing-title">
-        <div class="two-columns with-video">
-          <div>
-            <h2 id="screensharing-title">Screensharing in Webex</h2>
-            <div class="section-divider" aria-hidden="true"></div>
-            <ol>
-              <li>At the bottom of Webex, click <strong>Share</strong>.</li>
-              <li>Select the <strong>screen or application</strong> you want students to see.</li>
-              <li>Uncheck <strong>Show my Webex app</strong> to keep Webex panels, such as Participants, out of the shared view.</li>
-              <li>Click <strong>Share</strong>.</li>
-            </ol>
-            <aside class="callout"><p>If you’re sharing a video, check <strong>Include computer sound</strong> in the right-hand menu before you share.</p></aside>
-          </div>
-          <div class="video-panel">
-<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;" src="https://www.canva.com/design/DAGXmK2aOrA/0xnz7ajhqH1QL3CJNroEUA/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
+
+
+h2{text-transform:none}
+ol,ul{padding-left:24px}li+li{margin-top:10px}li::marker{font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.rooms{margin-top:24px;align-items:stretch;gap:20px}
+.rooms div{padding:20px 22px;border-radius:14px;border-left:5px solid #0070F0;box-shadow:0 3px 16px #00285518}
+.rooms div+div{border-color:#97E152}
+.download{display:block;width:fit-content;margin:24px auto 0;background:#97E152;color:#002855;padding:12px 24px;border-radius:10px;text-decoration:none;text-align:center;font-weight:bold}
+.download:hover,.download:focus-visible{background:#0070F0;color:white}
+.video{background:#002855;color:white;aspect-ratio:16/9;border-radius:14px;display:grid;place-content:center;text-align:center;padding:14px}
+.video span{color:#97e152}
+
+.lesson .grid>div:first-child,.method .grid>div:first-child,.grid ol,.grid ol>li:first-child{margin-top:0;padding-top:0}.launch,.video{margin:0}
+figure{margin:0}
+@media(min-width:761px){.grid>figure,.grid>.video{align-self:start;margin-top:0.35em}}figcaption{font-size:15px;color:#334c65;line-height:1.5;margin-top:12px}
+a{color:#005cbf;text-underline-offset:3px}
+:focus-visible{outline:3px solid #002855;outline-offset:4px}
+.note{margin-top:22px;padding:14px 18px;background:#eef6f9;border-left:4px solid #0070F0}
+.method+.method{margin-top:36px}
+kbd{font-weight:bold;border:1px solid #bdccda;border-bottom-width:3px;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.tools{margin-top:30px}dl{margin:0}dl div{display:grid;grid-template-columns:155px 1fr;gap:14px;border-bottom:1px solid #dae5ed;padding:12px 14px}dl div:nth-child(odd){background:#eef6f9}dt{font-weight:bold;color:#002855}dd{margin:0}
+
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:20px}section{padding-top:40px}dl div{grid-template-columns:1fr;gap:3px}h2{font-size:22px}}
+
+.launch{position:absolute;inset:0;width:100%;height:100%;display:flex;justify-content:flex-end;align-items:flex-end;padding:12px;background:transparent;border:0;cursor:pointer}
+.launch span{background:#97E152;color:#002855;padding:6px 12px;border-radius:24px;font:bold 15px/1.5 Arial;box-shadow:0 2px 5px #00173144}
+.launch:hover span,.launch:focus-visible span{background:#0070F0;color:white}
+.launch:focus-visible{outline:4px solid #97e152;outline-offset:-5px}
+#player{position:fixed;inset:0;margin:auto;width:min(94vw,calc((100vh - 100px)*1.77778));width:min(94vw,calc((100dvh - 100px)*1.77778));max-width:96vw;max-height:96vh;padding:0;border:none;border-radius:14px;color:white;background:#002855}
+#player::backdrop{background:rgba(0,12,30,.85)}
+#player header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px}
+#player h2{color:white;font-size:17px}
+#player h2:after{display:none}
+#player button{background:#97e152;border:0;color:#002855;border-radius:24px;padding:9px 16px;cursor:pointer;font:bold 16px Arial;white-space:nowrap}
+#player button:focus-visible{outline-color:white}
+#player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:black}
+html:has(#player[open]){overflow:hidden}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Webex</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 3 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED READING TIME: 4 min + videos</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
 </div>
-            <p class="video-note">The video may show an earlier version of Webex. Use the written steps for this training.</p>
-          </div>
-        </div>
-      </section>
 
-      <section id="webex-panels" aria-labelledby="webex-panels-title">
-        <div class="two-columns with-video">
-          <div>
-            <h2 id="webex-panels-title">Cameras, Chat, and Participants</h2>
-            <div class="section-divider" aria-hidden="true"></div>
-            <ol>
-              <li>When you start sharing, your camera view should pop out automatically.</li>
-              <li>In the camera view, click the <strong>person icon</strong> to open <strong>Participants</strong>.</li>
-              <li>In the camera view, click the <strong>three dots</strong> for more options and select <strong>Chat</strong>.</li>
-            </ol>
-          </div>
-          <div class="video-panel">
-<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;" src="https://www.canva.com/design/DAGYWnhsnV4/Xq7ibKEsszuZTZhfnmQ0dQ/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
-</div>
-            <p class="video-note">The video may show an earlier version of Webex. Use the written steps for this training.</p>
-          </div>
-        </div>
-      </section>
 
-      <section id="docking-windows" aria-labelledby="docking-windows-title">
-        <div class="two-columns with-video">
-          <div>
-            <h2 id="docking-windows-title">Docking Windows</h2>
-            <div class="section-divider" aria-hidden="true"></div>
-            <ol>
-              <li>Open two separate windows and select the one you want on the left.</li>
-              <li>Hold the <strong>Windows key</strong> and press the <strong>Left Arrow</strong> to dock the selected window on the left.</li>
-              <li>Release the Windows key. When prompted, select the window you want on the right.</li>
-              <li>To resize both windows, drag the divider between them.</li>
-            </ol>
-          </div>
-          <div class="video-panel">
-<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;" src="https://www.canva.com/design/DAGX_tB2Sfo/hwzfDVAUptqrbieMqNmshw/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
-</div>
-          </div>
-        </div>
-      </section>
 
-      <section id="switching-windows" aria-labelledby="switching-windows-title">
-        <h2 id="switching-windows-title">Methods for Switching Between Windows</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="two-columns with-video method">
-          <div>
-            <h3>Method 1: Alt+Tab</h3>
-            <ol>
-              <li>Hold <strong>Alt</strong> and press <strong>Tab</strong> to display your open windows.</li>
-              <li>Keep holding <strong>Alt</strong> and tap <strong>Tab</strong> to cycle through the windows.</li>
-              <li>Release <strong>Alt</strong> when the window you want is highlighted.</li>
-            </ol>
-          </div>
-          <div class="video-panel">
-<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;" src="https://www.canva.com/design/DAGYD-kY6s0/JVzbh0kSBIzqCmYWZJwbzQ/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
-</div>
-          </div>
-        </div>
-        <div class="two-columns with-video method">
-          <div>
-            <h3>Method 2: Tab Dragging</h3>
-            <ol>
-              <li>With your windows docked, open the tabs you’ll need in a browser window on your other screen.</li>
-              <li>Click and drag the tab you need into the browser window on the screen you’re sharing.</li>
-            </ol>
-          </div>
-          <div class="video-panel">
-<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;" src="https://www.canva.com/design/DAGYEGvJig0/cfzJ62BQDXnbw5ac9IvJzA/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
-</div>
-          </div>
-        </div>
-      </section>
 
-      <section id="annotate" aria-labelledby="annotate-title">
-        <div class="two-columns with-video">
-          <div>
-            <h2 id="annotate-title">Annotate Tool</h2>
-            <div class="section-divider" aria-hidden="true"></div>
-            <ol>
-              <li>After you start sharing, look for the orange sharing bar at the top of the shared screen.</li>
-              <li>Next to <strong>You’re sharing</strong>, click the square icon with a plus sign to open <strong>More sharing options</strong>.</li>
-              <li>Select <strong>Annotate</strong> to open the toolbar. Use it to circle, highlight, or add text directly on the shared screen or application.</li>
-            </ol>
-          </div>
-          <div class="video-panel">
-<div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
- padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
- border-radius: 8px; will-change: transform;">
-  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;" src="https://www.canva.com/design/DAGYbTco28U/c3SFqYHBYCpP39tt3fIolw/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
-  </iframe>
-</div>
-            <p class="video-note">The video may show an earlier version of Webex. Use the written steps for this training.</p>
-          </div>
-        </div>
-        <div class="tool-list">
-          <h3>Annotation Tools</h3>
-          <ul>
-            <li><strong>Laser pointer</strong> draws attention to an area with a mark that fades after a few seconds.</li>
-            <li><strong>Arrow pointer</strong> stamps an arrow with your name. Click another area to move it, or use the paintbrush icon (fourth from the bottom) to remove arrow stamps.</li>
-            <li><strong>Pen</strong> draws marks that stay on the screen until you erase or clear them.</li>
-            <li><strong>Text</strong> adds a typed message.</li>
-            <li><strong>Eraser</strong> removes pen or text markings.</li>
-            <li><strong>Undo/Redo</strong> reverses or restores the last action.</li>
-            <li><strong>Clear all</strong> removes all pointers and annotations.</li>
-          </ul>
-        </div>
-        <aside class="callout"><p><strong>Tip.</strong> To give participants annotation privileges, select the gear icon on the Annotate toolbar and choose <strong>Allow anyone to annotate</strong>.</p></aside>
-      </section>
 
-      <section id="whiteboards" aria-labelledby="whiteboards-title">
-        <div class="two-columns with-video">
-          <div>
-            <h2 id="whiteboards-title">Webex Whiteboards</h2>
-            <div class="section-divider" aria-hidden="true"></div>
-            <ol>
-              <li>After you start sharing, use the <strong>three dots</strong> in the pop-out camera view to open more options, then select <strong>Whiteboards</strong>.</li>
-              <li>Select <strong>New whiteboard</strong>, then <strong>Open for all</strong>.</li>
-              <li>If Webex asks you to stop sharing your current screen or application, click <strong>Continue</strong>.</li>
-              <li>Use the tools on the left to add pen marks, shapes, sticky notes, text, or emojis.</li>
-              <li>Select <strong>Close for all</strong> in the upper right to end the whiteboard. If you were sharing before opening it, select <strong>Resume</strong> on the gray sharing bar at the top of your screen to return to your previous share.</li>
-            </ol>
-          </div>
-          <div class="video-panel">
-            <!-- Replace the placeholder below with the embed code for the Webex Whiteboards video. -->
-            <div class="video-placeholder"><p>Webex Whiteboards video</p></div>
-          </div>
-        </div>
-      </section>
 
-      <section id="slido" aria-labelledby="slido-title">
-        <div class="two-columns with-video">
-          <div>
-            <h2 id="slido-title">Slido Polling</h2>
-            <div class="section-divider" aria-hidden="true"></div>
-            <ol>
-              <li>After you start sharing, use the <strong>three dots</strong> in the pop-out camera view and select <strong>More panels</strong>.</li>
-              <li>Select <strong>Slido (polling and Q&amp;A)</strong>, or open <strong>Apps</strong> and search for Slido.</li>
-              <li>Click <strong>Create new slido</strong>, then <strong>+ Add</strong>.</li>
-              <li>Choose an interaction type: Multiple choice, Word cloud, Open text, Ranking, Rating, Quiz, or Survey.</li>
-              <li>Follow the on-screen prompts, then click the green <strong>Launch</strong> button to start the poll.</li>
-              <li>Click the red <strong>stop</strong> button to end the poll.</li>
-            </ol>
-          </div>
-          <div class="video-panel">
-            <!-- Replace the placeholder below with the embed code for the Slido Polling video. -->
-            <div class="video-placeholder"><p>Slido Polling video</p></div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-</body>
-</html>
+<section class="objective"><h2>Learning Objective</h2><ul><li>Set up Webex for appointments and live events, manage what students see while you share your screen, and use annotations, whiteboards, and polls to invite participation.</li></ul></section>
+<section><h2>Webex Setup</h2>
+<p>Peer Navigators are required to use the <strong>Webex desktop application</strong> and share their screen during coaching. Keep the app updated and check your room settings before students arrive.</p>
+<a class="download" href="https://www.webex.com/downloads.html" target="_blank" rel="noopener">Download the Webex application (required) ↗</a>
+<div class="grid rooms"><div><h3>Appointments</h3><p>Keep your <strong>personal room locked</strong> so the next student can’t join an appointment in progress.</p></div>
+<div><h3>Live events</h3><p>Keep your <strong>live event room unlocked at all times</strong> so students can join throughout the event.</p></div></div>
+</section>
+<section id="share" class="lesson"><h2>Screen Sharing in Webex</h2><div class="grid"><div><ol><li>At the bottom of Webex, select <strong>Share</strong>.</li>
+<li>Choose the <strong>screen or application</strong> you want students to see.</li>
+<li>Uncheck <strong>Show my Webex app</strong> to keep panels such as Participants out of the shared view.</li>
+<li>If you’re sharing a video, check <strong>Include computer sound</strong> in the right-hand menu before you begin.</li>
+<li>Select <strong>Share</strong>.</li>
+</ol></div><figure><div style="position:relative;width:100%;height:0;padding-top:56.25%;padding-bottom:0;box-shadow:0 2px 8px 0 rgba(63,69,81,0.16);margin:0;overflow:hidden;border-radius:8px;will-change:transform">
+<iframe title="Screen Sharing in Webex demonstration" loading="lazy" style="position:absolute;width:100%;height:100%;top:0;left:0;border:none;padding:0;margin:0" src="https://www.canva.com/design/DAGXmK2aOrA/0xnz7ajhqH1QL3CJNroEUA/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div><figcaption>This video may show an earlier version of Webex. Follow the written steps on this page if your screen looks different. </figcaption></figure></div></section>
+<section id="chat" class="lesson"><h2>Cameras, Chat, and Participants</h2><div class="grid"><div><ol><li>When you start sharing, your camera view should pop out automatically.</li>
+<li>In the camera view, select the <strong>person icon</strong> to open <strong>Participants</strong>.</li>
+<li>Select the <strong>three dots</strong> in the camera view, then choose <strong>Chat</strong>.</li>
+</ol></div><figure><div style="position:relative;width:100%;height:0;padding-top:56.25%;padding-bottom:0;box-shadow:0 2px 8px 0 rgba(63,69,81,0.16);margin:0;overflow:hidden;border-radius:8px;will-change:transform">
+<iframe title="Cameras, Chat, and Participants demonstration" loading="lazy" style="position:absolute;width:100%;height:100%;top:0;left:0;border:none;padding:0;margin:0" src="https://www.canva.com/design/DAGYWnhsnV4/Xq7ibKEsszuZTZhfnmQ0dQ/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div><figcaption>This video may show an earlier version of Webex. Follow the written steps on this page if your screen looks different. </figcaption></figure></div></section>
+<section id="dock" class="lesson"><h2>Docking Windows</h2><div class="grid"><div><ol><li>Open two separate windows, such as the course reading and your strategy template. Select the window you want on the left.</li>
+<li>Hold the <kbd>Windows key</kbd> and press <kbd>← Left Arrow</kbd> to dock that window on the left.</li>
+<li>Release the Windows key. When prompted, select the window you want on the right.</li>
+<li>Drag the divider between the windows to resize them together.</li>
+</ol></div><figure><div style="position:relative;width:100%;height:0;padding-top:56.25%;padding-bottom:0;box-shadow:0 2px 8px 0 rgba(63,69,81,0.16);margin:0;overflow:hidden;border-radius:8px;will-change:transform">
+<iframe title="Docking Windows demonstration" loading="lazy" style="position:absolute;width:100%;height:100%;top:0;left:0;border:none;padding:0;margin:0" src="https://www.canva.com/design/DAGX_tB2Sfo/hwzfDVAUptqrbieMqNmshw/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div></figure></div></section>
+<section id="switch"><h2>Methods for Switching Between Windows</h2><div id="alt" class="method"><h3>Method 1: Alt + Tab</h3><div class="grid"><div><ol><li>Hold <kbd>Alt</kbd> and press <kbd>Tab</kbd> to display your open windows.</li>
+<li>Keep holding <kbd>Alt</kbd> and tap <kbd>Tab</kbd> to cycle through the windows.</li>
+<li>Release <kbd>Alt</kbd> when the window you want is highlighted.</li>
+</ol></div><figure><div style="position:relative;width:100%;height:0;padding-top:56.25%;padding-bottom:0;box-shadow:0 2px 8px 0 rgba(63,69,81,0.16);margin:0;overflow:hidden;border-radius:8px;will-change:transform">
+<iframe title="Method 1: Alt + Tab demonstration" loading="lazy" style="position:absolute;width:100%;height:100%;top:0;left:0;border:none;padding:0;margin:0" src="https://www.canva.com/design/DAGYD-kY6s0/JVzbh0kSBIzqCmYWZJwbzQ/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div></figure></div></div>
+<div id="drag" class="method"><h3>Method 2: Tab Dragging</h3><div class="grid"><div><ol><li>With your windows docked, open the tabs you’ll need in a browser window on your other screen.</li>
+<li>Drag the tab you want students to see into the browser window on the screen you’re sharing.</li>
+</ol></div><figure><div style="position:relative;width:100%;height:0;padding-top:56.25%;padding-bottom:0;box-shadow:0 2px 8px 0 rgba(63,69,81,0.16);margin:0;overflow:hidden;border-radius:8px;will-change:transform">
+<iframe title="Method 2: Tab Dragging demonstration" loading="lazy" style="position:absolute;width:100%;height:100%;top:0;left:0;border:none;padding:0;margin:0" src="https://www.canva.com/design/DAGYEGvJig0/cfzJ62BQDXnbw5ac9IvJzA/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div></figure></div></div>
+</section><section id="annotate" class="lesson"><h2>Annotate Tool</h2><div class="grid"><div><ol><li>Once you start sharing, find the orange sharing bar at the top of the shared screen.</li>
+<li>Next to <strong>You’re sharing</strong>, select the square icon with a plus sign to open <strong>More sharing options</strong>.</li>
+<li>Select <strong>Annotate</strong> to open the toolbar. You can now circle, highlight, or add text directly on the shared screen or application.</li>
+</ol></div><figure><div style="position:relative;width:100%;height:0;padding-top:56.25%;padding-bottom:0;box-shadow:0 2px 8px 0 rgba(63,69,81,0.16);margin:0;overflow:hidden;border-radius:8px;will-change:transform">
+<iframe title="Annotate Tool demonstration" loading="lazy" style="position:absolute;width:100%;height:100%;top:0;left:0;border:none;padding:0;margin:0" src="https://www.canva.com/design/DAGYbTco28U/c3SFqYHBYCpP39tt3fIolw/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen"></iframe></div><figcaption>This video may show an earlier version of Webex. Follow the written steps on this page if your screen looks different. </figcaption></figure></div></section>
+<section style="padding-top:30px"><h3>Annotation Tools</h3><dl><div><dt>Laser pointer</dt><dd>Draw attention to an area with a mark that fades after a few seconds.</dd></div><div><dt>Arrow pointer</dt><dd>Place an arrow with your name on the screen. Select another area to move it. To remove arrow stamps, select the paintbrush icon, fourth from the bottom.</dd></div><div><dt>Pen</dt><dd>Draw marks that stay on the screen until you erase or clear them.</dd></div><div><dt>Text</dt><dd>Add a typed message.</dd></div><div><dt>Eraser</dt><dd>Remove individual pen or text markings.</dd></div><div><dt>Undo / Redo</dt><dd>Reverse or restore the last action.</dd></div><div><dt>Clear all</dt><dd>Remove all pointers and annotations.</dd></div></dl><p class="note"><strong>Invite students to annotate.</strong> Select the gear icon on the Annotate toolbar and choose <strong>Allow anyone to annotate</strong>. You might invite students to underline a phrase they would include in their notes.</p></section><section id="boards" class="lesson"><h2>Webex Whiteboards</h2><div class="grid"><div><ol><li>While sharing, select the <strong>three dots</strong> in the pop-out camera view, then choose <strong>Whiteboards</strong>.</li>
+<li>Select <strong>New whiteboard</strong>, then <strong>Open for all</strong>.</li>
+<li>If Webex asks you to stop sharing your current screen or application, select <strong>Continue</strong>.</li>
+<li>Use the tools on the left to add pen marks, shapes, sticky notes, text, or emojis.</li>
+<li>When you’re finished, select <strong>Close for all</strong> in the upper-right corner.</li>
+<li>To return to your previous share, select <strong>Resume</strong> on the gray sharing bar at the top of the screen.</li>
+</ol></div><div class="video"><!-- Replace this placeholder with the video embed. --><div>Webex Whiteboards<br><span>Video placeholder</span></div></div></div></section>
+<section id="slido" class="lesson"><h2>Slido Polling</h2><div class="grid"><div><ol><li>While sharing, select the <strong>three dots</strong> in the pop-out camera view and choose <strong>More panels</strong>.</li>
+<li>Select <strong>Slido (polling and Q&amp;A)</strong>. You can also open <strong>Apps</strong> and search for Slido.</li>
+<li>Select <strong>Create new slido</strong>, then <strong>+ Add</strong>.</li>
+<li>Choose an interaction type. Options include Multiple choice, Word cloud, Open text, Ranking, Rating, Quiz, and Survey.</li>
+<li>Follow the on-screen prompts, then select the green <strong>Launch</strong> button to start the poll.</li>
+<li>Select the red <strong>Stop</strong> button to end the poll.</li>
+</ol></div><div class="video"><!-- Replace this placeholder with the video embed. --><div>Slido Polling<br><span>Video placeholder</span></div></div></div></section>
+</main><dialog id="player" aria-labelledby="demoTitle">
+<header><h2 id="demoTitle"></h2><button type="button" autofocus>Close ×</button></header>
+<div id="screen"></div>
+</dialog>
+<script>
+(()=>{
+const box=document.querySelector('#player');
+if(typeof box.showModal!=='function')return;
+const screen=box.querySelector('#screen'),heading=box.querySelector('h2');
+let opener,position;
+function dismiss(){box.close()}
+box.querySelector('button').addEventListener('click',dismiss);
+box.addEventListener('click',event=>{
+ if(event.target!==box)return;
+ const r=box.getBoundingClientRect();
+ if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dismiss();
+});
+box.addEventListener('close',()=>{
+ screen.replaceChildren();
+ opener.focus({preventScroll:true});
+ window.scrollTo(position.x,position.y);
+});
+document.querySelectorAll('figure iframe').forEach(original=>{
+ const trigger=document.createElement('button');
+ trigger.type='button';
+ trigger.className='launch';
+ trigger.setAttribute('aria-haspopup','dialog');
+ const title=original.title.replace(/ demonstration$/,'');
+ trigger.setAttribute('aria-label','Open video: '+title);
+ trigger.innerHTML='<span aria-hidden="true">Expand ↗</span>';
+ original.tabIndex=-1;
+ original.setAttribute('aria-hidden','true');
+ original.style.pointerEvents='none';
+ const url=original.src;
+ trigger.addEventListener('click',()=>{
+   opener=trigger;
+   position={x:window.scrollX,y:window.scrollY};
+   heading.textContent=title;
+   const frame=document.createElement('iframe');
+   frame.title=original.title;
+   frame.allow='fullscreen; autoplay';
+   frame.allowFullscreen=true;
+   frame.src=url;
+   box.showModal();
+   screen.replaceChildren(frame);
+ });
+ original.parentElement.appendChild(trigger);
+});
+})();
+</script></body></html>
