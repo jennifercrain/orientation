@@ -1,324 +1,146 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Outreach Calling</title>
-  <style>
-    body { margin: 0; }
-    #app-wrapper, #app-wrapper * {
-      box-sizing: border-box;
-      font-family: Arial, "Liberation Sans", sans-serif !important;
-    }
-    #app-wrapper {
-      background: #FFFFFF;
-      color: #374151;
-      font-size: 16px !important;
-      line-height: 1.5;
-    }
-    #app-wrapper h1, #app-wrapper h2, #app-wrapper h3, #app-wrapper p,
-    #app-wrapper ol, #app-wrapper ul, #app-wrapper blockquote { margin: 0; }
-    #app-wrapper h1 { font-size: 36px !important; line-height: 1.1 !important; }
-    #app-wrapper h2 { font-size: 24px !important; line-height: 1.2 !important; }
-    #app-wrapper h3 { font-size: 20px !important; line-height: 1.25 !important; }
-    #app-wrapper h2, #app-wrapper h3 { color: #002855; }
-    #app-wrapper .container { max-width: 72rem; margin: 0 auto; padding-inline: 1.5rem; }
-    #app-wrapper .banner {
-      position: relative;
-      overflow: hidden;
-      color: #FFFFFF;
-      text-align: center;
-      background: linear-gradient(135deg, #002855 0%, #0070F0 100%);
-    }
-    #app-wrapper .banner-pattern { position: absolute; inset: 0; opacity: 0.1; pointer-events: none; }
-    #app-wrapper .banner-content { position: relative; padding-block: 4rem; }
-    #app-wrapper .banner-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      margin-bottom: 1.5rem;
-      border-radius: 999px;
-      background: rgba(151, 225, 82, 0.2);
-      color: #97E152;
-      font-weight: 500;
-    }
-    #app-wrapper .banner-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #97E152; }
-    #app-wrapper .banner p { max-width: 48rem; margin: 1.5rem auto 0; color: rgba(255, 255, 255, 0.9); }
-    #app-wrapper .banner-wave { display: block; width: 100%; margin-bottom: -1px; }
-    #app-wrapper main > section { padding-block: 3rem; scroll-margin-top: 1rem; }
-    #app-wrapper main > section + section { border-top: 1px solid #F3F4F6; }
-    #app-wrapper .section-divider {
-      width: 5rem;
-      height: 4px;
-      margin: 1rem 0 1.5rem;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
-    #app-wrapper .two-columns { display: grid; gap: 2rem; }
-    #app-wrapper ol, #app-wrapper ul { padding-left: 1.4rem; }
-    #app-wrapper li + li { margin-top: 0.65rem; }
-    #app-wrapper li > ul { margin-top: 0.5rem; }
-    #app-wrapper strong, #app-wrapper b { color: #0070F0; }
-    #app-wrapper li::marker { color: #002855; font-weight: bold; }
-    #app-wrapper .callout {
-      padding: 1rem 1.25rem;
-      margin-top: 1.25rem;
-      border-left: 4px solid #0070F0;
-      border-radius: 0.5rem;
-      background: linear-gradient(135deg, rgba(0, 40, 85, 0.05), rgba(0, 112, 240, 0.05));
-    }
-    #app-wrapper .callout p + p { margin-top: 0.5rem; }
-    #app-wrapper .outreach-purpose {
-      margin-top: 1.5rem;
-      padding: 1.25rem 1.5rem;
-      border-radius: 1rem;
-      background: linear-gradient(135deg, rgba(0, 112, 240, 0.1), rgba(151, 225, 82, 0.1));
-    }
-    #app-wrapper .panel {
-      min-width: 0;
-      padding: 1.5rem;
-      border: 1px solid #F3F4F6;
-      border-radius: 1rem;
-      box-shadow: 0 10px 15px rgba(0, 40, 85, 0.08);
-    }
-    #app-wrapper .panel h3 { margin-bottom: 0.75rem; }
-    #app-wrapper .flow > * + * { margin-top: 0.9rem; }
-    #app-wrapper .section-grid { margin-top: 1.5rem; }
-    #app-wrapper blockquote {
-      padding: 0.75rem 1rem;
-      border-left: 3px solid #0070F0;
-      background: rgba(0, 112, 240, 0.05);
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      #app-wrapper .banner-dot { animation: banner-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-      #app-wrapper .banner-content > * { animation: banner-fade-in 0.6s ease both; }
-      #app-wrapper .banner-content > :nth-child(1) { animation-delay: 0.1s; }
-      #app-wrapper .banner-content > :nth-child(2) { animation-delay: 0.2s; }
-      #app-wrapper .banner-content > :nth-child(3) { animation-delay: 0.3s; }
-    }
-    @keyframes banner-pulse { 50% { opacity: 0.5; } }
-    @keyframes banner-fade-in {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (min-width: 768px) {
-      #app-wrapper h1 { font-size: 48px !important; }
-      #app-wrapper h2 { font-size: 30px !important; }
-      #app-wrapper .two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 1024px) {
-      #app-wrapper h1 { font-size: 60px !important; }
-    }
-  </style>
-</head>
-<body>
-  <div id="app-wrapper">
-    <header class="banner">
-      <div class="banner-pattern" aria-hidden="true">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hero-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-              <circle cx="30" cy="30" r="2" fill="white" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-        </svg>
-      </div>
-      <div class="container banner-content">
-        <div class="banner-label"><span class="banner-dot" aria-hidden="true"></span>Week Four</div>
-        <h1>Outreach Calling</h1>
-        <p>Proactively connect with students and build meaningful support relationships</p>
-      </div>
-      <svg class="banner-wave" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#FFFFFF" />
-      </svg>
-    </header>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach Calling | Week 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:54px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    <main class="container">
-      <section aria-labelledby="outreach-overview">
-        <h2 id="outreach-overview">Outreach Calling</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="two-columns">
-          <div class="flow">
-            <p>Outreach calling, sometimes called <strong>care calling</strong>, is an opportunity to connect with students, build rapport, and offer support before they feel disengaged.</p>
-            <p>Students may be surprised by an outreach call because they didn’t schedule it. Keep the conversation supportive and low-pressure. Lead with curiosity and encouragement, and connect students to resources that can help.</p>
-          </div>
-          <div class="panel">
-            <h3>Goals of Outreach</h3>
-            <ul>
-              <li>Understand how the student is doing.</li>
-              <li>Identify possible barriers or challenges.</li>
-              <li>Connect the student to resources or strategies.</li>
-              <li>Encourage continued engagement with their course and support systems.</li>
-            </ul>
-          </div>
-        </div>
-        <aside class="outreach-purpose flow" aria-label="Purpose of outreach">
-          <p>The purpose of outreach is to provide proactive support, increase awareness of peer services, and offer bite-sized coaching support. Calls should average around 2-5 minutes, but may occasionally go over. <strong>An expected average rate of outreach calls is 3 to 5 per half hour.</strong></p>
-          <p>The goal is <strong><em>not</em></strong> to turn the call into an appointment. Outreach calls are unscheduled and take place outside our scheduling system, so they don’t count as appointments in our data. Help students feel supported and encourage them to schedule an appointment or attend a live event, whichever fits their needs.</p>
-        </aside>
-      </section>
+body *{font-family:Arial,sans-serif!important}
 
-      <section aria-labelledby="beginning-the-call">
-        <h2 id="beginning-the-call">Beginning the Call</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <p>Place outreach calls through <strong>Genesys Cloud</strong> using the <strong>Outreach Call List</strong> for your assigned course. You can find lists on the <strong>Support Activities</strong> page on the team SharePoint.</p>
-        <div class="two-columns section-grid">
-          <div class="panel flow">
-            <h3>If the Student Does Not Answer</h3>
-            <p>Leave a brief, professional voicemail and follow up by email.</p>
-            <blockquote>“Hi, this is [Name] from WGU. I’m going to send a follow-up email, and I hope we can reconnect another time. Thank you!”</blockquote>
-            <p><strong>Note:</strong> Unlike appointments, do not provide a call-back if the student does not answer the call the first time. Complete your documentation and move to the next student.</p>
-          </div>
-          <div class="panel flow">
-            <h3>If the Student Answers</h3>
-            <p>Introduce yourself, explain your role, and ask whether it’s a good time to talk.</p>
-            <blockquote>“Hi [Student Name]! This is [Your Name], and I’m a Peer Navigator at WGU. I was hoping we could chat for a few minutes. Is now a good time?”</blockquote>
-            <p>If now isn’t a good time, offer to follow up by email.</p>
-            <blockquote>“No problem! I’ll send a follow-up email in hopes that we can connect another time. Have a great day!”</blockquote>
-          </div>
-        </div>
-        <div class="callout flow">
-          <p><strong>Verify the student’s identity</strong> before discussing student information. Request their:</p>
-          <ul>
-            <li>First and last name</li>
-            <li>Program Mentor’s name</li>
-            <li>Student ID number, or their WGU username if they can’t access their student ID</li>
-          </ul>
-        </div>
-      </section>
+main{padding-bottom:48px}
+p+p{margin-top:14px}
+strong,h3{color:#002855}
+.objective h2:after{display:none}
+ul{padding-left:22px;margin-top:10px}li::marker{color:#0070F0}
+.band{background:#eef6f9;padding-block:34px;margin-top:44px}
 
-      <section aria-labelledby="leading-the-conversation">
-        <h2 id="leading-the-conversation">Leading the Conversation</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="two-columns">
-          <div class="flow">
-            <p>After verification, explain why you’re calling and ask how the student is doing in the course. Help them reflect on what’s challenging and identify what would help them continue.</p>
-            <p>Acknowledge that a course can feel challenging, then help the student identify a manageable next step.</p>
-          </div>
-          <div class="panel">
-            <h3>Example Questions</h3>
-            <ul>
-              <li>“How is [Course] going for you?”</li>
-              <li>“Is there anything in the course that’s been feeling challenging lately?”</li>
-              <li>“What’s been the hardest thing to juggle with school right now?”</li>
-              <li>“Has anything surprised you about how this course is going?”</li>
-              <li>“What kind of support would make the biggest difference for you this week?”</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+h3{font-size:20px;line-height:1.35;margin:24px 0 10px}
+li+li{margin-top:7px}
+.grid,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+article,.metrics{border-radius:15px;background:white;box-shadow:0 4px 18px #00285516;padding:24px}
+article h3:first-child{margin-top:0}
+.metrics{gap:0;margin-bottom:24px;text-align:center;padding:22px 0}
+.metrics div{padding:0 15px}
+.metrics div+div{border-left:1px solid #bed3de}
+.metrics b{display:block;color:#002855;font-size:32px;line-height:1.3;margin-bottom:4px}
+.metrics b:after{content:"";display:block;width:52px;height:4px;background:#97E152;margin:10px auto}
+.metrics div+div b:after{background:#46B1EF}
+blockquote{margin:16px 0;padding:2px 0 2px 16px;border-left:3px solid #46B1EF;color:#002855}
+article blockquote:last-child{margin-bottom:0}
+.icon{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:#97E152;color:#002855;font-size:22px;font-weight:bold}
+.icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.blue{background:#46B1EF}
+article h3{display:flex;gap:12px;align-items:center}
+.notice{display:flex;gap:15px;margin-top:25px;align-items:flex-start}
+.verify{margin-top:26px}
+.verify ol{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:16px;margin-top:18px}
+.verify li{display:flex;align-items:start;gap:12px;margin:0}
+.verify .icon{background:#002855;color:white;width:32px;height:32px;font-size:16px}
+.verify li:nth-child(2) .icon{background:#0070F0}
+.verify li:last-child .icon{background:#97E152;color:#002855}
+table{width:100%;border-collapse:collapse;text-align:left;margin:22px 0}
+th,td{padding:14px 18px;vertical-align:top;border-bottom:1px solid #dce6eb}
+thead{background:#002855;color:white}
+tbody th{background:#eef6f9;color:#002855;width:34%}
+.questions{background:#002855;color:white;padding:24px 26px;border-radius:15px}
+.questions h3{color:#97E152;margin:0 0 12px}
+.questions li::marker{color:#46B1EF}
+.grid>div>h3:first-child{margin-top:0}
+@media(max-width:760px){.grid,.verify ol{grid-template-columns:1fr}section{padding-top:38px}article,.questions{padding:19px}th,td{padding:12px 9px}.metrics b{font-size:26px}.metrics div{padding:0 8px}h2{font-size:22px}}
+@media print{article,.metrics,tr,.notice{break-inside:avoid}*{print-color-adjust:exact}}
+.forms article{padding:0;overflow:hidden}
+.forms .visual{display:flex;align-items:center;gap:16px;padding:20px 24px;background:#eef6f9;color:#002855;font-size:21px;font-weight:bold;line-height:1.25}
+.forms .visual svg{width:58px;height:58px;flex:none}
+.forms .detail{padding:22px 24px}
+.forms .detail h3{margin:0 0 10px;font-size:18px}
+.forms .when{font-size:15px;font-weight:400;display:block;margin-top:5px}
+@media(max-width:480px){.forms .visual,.forms .detail{padding:18px}.forms .visual{font-size:19px;gap:12px}}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Outreach Calling</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 4 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED READING TIME: 5 min</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
 
-      <section aria-labelledby="connecting-to-support">
-        <h2 id="connecting-to-support">Connecting Students to Support</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <p>Once you identify a challenge or concern, introduce a strategy, resource, or support service that may help the student move forward.</p>
-        <div class="two-columns section-grid">
-          <div class="panel">
-            <h3>Resources to Consider</h3>
-            <ul>
-              <li>Course resources or cohorts</li>
-              <li>Academic Coaching Center articles or services</li>
-              <li>Live events</li>
-              <li>Peer Navigator appointments</li>
-              <li>Program Mentors</li>
-              <li>Student Services</li>
-              <li>Student Wellbeing Services</li>
-            </ul>
-          </div>
-          <div class="panel">
-            <h3>What to Explain</h3>
-            <ul>
-              <li>What the resource is</li>
-              <li>How it may help with the student’s challenge</li>
-              <li>How the student can access it</li>
-            </ul>
-          </div>
-        </div>
-        <aside class="callout">
-          <p><strong>Keep strategy discussions brief and approachable.</strong> Use the call to introduce support and encourage engagement. For more detailed practice or guidance, invite the student to a live event or help them schedule an appointment.</p>
-        </aside>
-      </section>
 
-      <section aria-labelledby="inviting-to-reconnect">
-        <h2 id="inviting-to-reconnect">Inviting Students to Reconnect</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="two-columns">
-          <div class="panel flow">
-            <h3>For Appointment-Based Interns</h3>
-            <p>Encourage the student to schedule a session for individualized support.</p>
-            <blockquote>“I also offer Peer Navigator appointments where we can walk through study strategies, explore resources together, or even just check in as accountability partners for this course.”</blockquote>
-            <blockquote>“Would you be interested in scheduling time to reconnect?”</blockquote>
-            <p>If they’re interested, try to schedule the appointment during the call.</p>
-          </div>
-          <div class="panel flow">
-            <h3>For Live Event Interns</h3>
-            <p>Personally invite the student to an upcoming live event and explain how it could help with their goals or challenges.</p>
-            <blockquote>“My next live event is coming up on [Date and Time], and we’ll be talking about [Topic].”</blockquote>
-            <blockquote>“We’re going to focus on [Strategy] and how it can help make that section of the course easier to break down.”</blockquote>
-            <p>If they can’t attend, share a general appointment link or suggest other support options.</p>
-          </div>
-        </div>
-      </section>
 
-      <section aria-labelledby="closing-the-call">
-        <h2 id="closing-the-call">Closing the Call</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="two-columns">
-          <div class="panel flow">
-            <h3>Check for Questions</h3>
-            <blockquote>“Before we wrap up, do you have any questions for me?”</blockquote>
-            <blockquote>“Is there anything else I can help support you with today?”</blockquote>
-          </div>
-          <div class="panel flow">
-            <h3>Thank the Student and Keep the Door Open</h3>
-            <blockquote>“Thank you so much for your time. It was really great talking with you.”</blockquote>
-            <blockquote>“If you need anything, feel free to reply to my email and we’ll make sure you get connected to the right resources.”</blockquote>
-          </div>
-        </div>
-        <div class="callout flow">
-          <p>Let the student know their <strong>follow-up email</strong> will include:</p>
-          <ul>
-            <li>Relevant resources</li>
-            <li>Scheduling links or live event information</li>
-            <li>Additional support information discussed during the call</li>
-          </ul>
-        </div>
-      </section>
 
-      <section aria-labelledby="outreach-documentation">
-        <h2 id="outreach-documentation">Outreach Documentation and Procedures</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <p>After each outreach interaction, complete the required documentation and follow-up tasks.</p>
-        <div class="two-columns section-grid">
-          <div class="panel">
-            <h3>After Each Outreach Interaction</h3>
-            <ul>
-              <li>Update the <strong>Outreach Call List</strong> as needed.</li>
-              <li>Send the follow-up email and <strong>BCC your leader</strong>.</li>
-              <li>Complete the <strong>Outreach-Specific Student Note Form</strong> for each individual student contacted.</li>
-              <li></li>
-            </ul>
-            <h3>By the End of Each Shift</h3>
-            <ul>
-              <li>Complete the <strong>Interaction Data Form</strong> with a cumulative number (total) of calls made per course.</li>
-            </ul>
-          </div>
-          <div class="panel">
-            <h3>Follow-Up Email Expectations</h3>
-            <ul>
-              <li>Personalize the email with the student note, course code, and other relevant details as needed.</li>
-              <li>Use professional formatting in <strong>Arial, size 14</strong>.</li>
-              <li>Follow the team’s email expectations.</li>
-            </ul>
-          </div>
-        </div>
-        <aside class="callout">
-          <p><strong>Interaction Data reminder.</strong> Log outreach interactions as <strong>Outreach Call and FLUP Email</strong>. Outreach calling and the associated follow up <strong>do not get logged as Email Exchanges</strong>.</p>
-        </aside>
-      </section>
-    </main>
-  </div>
-</body>
-</html>
+
+
+
+
+
+
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Lead a brief outreach call, connect a student with relevant support, and complete the follow-up and documentation for each call.</li></ul></section>
+<section><h2>Why We Reach Out</h2>
+<p>Outreach calling, sometimes called care calling, gives you a chance to connect with students before they feel disengaged. A student may be surprised to hear from you because they didn’t schedule a call. Keep the conversation relaxed and give them a choice about whether to talk.</p>
+<p>Use those few minutes to find out how the course is going, listen for anything getting in the way, and help the student identify a manageable next step. This might be a study strategy they can try today or a Peer Navigator service they didn’t know was available.</p>
+<div class="metrics"><div><b>2–5 minutes</b>Average call length</div><div><b>3–5 calls</b>Expected average per 30 minutes</div></div>
+<p>Some conversations may run a little longer. Keep coaching brief and invite the student to schedule an appointment or attend a live event for more in-depth practice. Outreach calls take place outside the scheduling system, so they don’t count as appointments.</p></section>
+<section class="band"><h2>Beginning the Call</h2>
+<p>Open the Support Activities page on the team SharePoint and find the Outreach Call List for your assigned course. Place each call through your school’s queue in Genesys Cloud.</p>
+<div class="grid"><article><h3><span class="icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="4.5"/><circle cx="18" cy="12" r="4.5"/><path d="M6 16.5h12"/></svg></span>If the student doesn’t answer</h3>
+<p>Leave a brief, professional voicemail.</p>
+<blockquote>“Hi, this is [Your Name] from WGU. I’ll send you a follow-up email, and I hope we can connect another time. Thank you!”</blockquote>
+<p><strong>Do not call back a second time.</strong> Send the follow-up email, complete your documentation, and move on to the next student.</p></article>
+<article><h3><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4q0 3-4 2A20 20 0 0 1 3 7Q2 3 5 3Z"/></svg></span>If the student answers</h3>
+<p>Introduce yourself and check whether they have a few minutes.</p>
+<blockquote>“Hi [Student Name]! This is [Your Name], a Peer Navigator at WGU. Is now a good time to talk for a few minutes?”</blockquote>
+<p>If they’re busy, offer to follow up by email.</p>
+<blockquote>“No problem! I’ll send you an email so we can connect another time. Have a great day!”</blockquote></article></div>
+<div class="verify"><h3>If it’s a good time to talk</h3><p>Before discussing the course or any student information, verify the student’s identity by asking for all three of the following.</p>
+<ol role="list"><li><span class="icon" aria-hidden="true">1</span>First and last name</li><li><span class="icon" aria-hidden="true">2</span>Program Mentor’s name</li><li><span class="icon" aria-hidden="true">3</span>Student ID number, or WGU username if they can’t access their ID</li></ol></div></section>
+<section><h2>Leading the Conversation</h2>
+<div class="grid"><div><p>After verification, explain why you’re calling and give the student room to talk about their experience.</p>
+<blockquote>“I’m checking in to see how [Course] is going and share a few ways Peer Navigators can help. How’s the course going for you so far?”</blockquote>
+<p>Let their response guide your next question. If they describe a setback, acknowledge what’s been difficult before offering support. One well-chosen follow-up may be all you need to understand what would help.</p></div>
+<div class="questions"><h3>Questions to draw from</h3><ul><li>“Is there anything in the course that’s been feeling challenging lately?”</li><li>“What’s been the hardest thing to juggle with school right now?”</li><li>“Has anything surprised you about how this course is going?”</li><li>“What kind of support would make the biggest difference for you this week?”</li></ul></div></div></section>
+<section><h2>Connecting Students to Support</h2>
+<p>Choose a strategy, resource, or service that fits what the student shared. Explain what it is, how it could help with their challenge, and where to find it.</p>
+<table><thead><tr><th scope="col">What you hear</th><th scope="col">Support to consider</th></tr></thead><tbody>
+<tr><th scope="row">“I don’t know where to start with this section.”</th><td>Point out a relevant course resource or an upcoming Course Instructor cohort. Explain where to find it and how it relates to the section.</td></tr>
+<tr><th scope="row">“I keep rereading and nothing sticks.”</th><td>Briefly introduce active recall and offer an Academic Coaching Center article or service. A live event or Peer Navigator appointment can give the student time to practice.</td></tr>
+<tr><th scope="row">“I’m falling behind and I’m not sure who to ask.”</th><td>Help the student identify what they need. Their Program Mentor can discuss their academic plan, while Student Services can help with university processes.</td></tr>
+<tr><th scope="row">“I’ve got a lot going on outside school.”</th><td>Acknowledge what they’re managing and offer to connect them with Student Wellbeing Services without asking for personal details.</td></tr>
+</tbody></table></section>
+<section class="band"><h2>Inviting Students to Reconnect</h2>
+<p>Connect the invitation to something the student mentioned so they know what they could gain from spending more time with a Peer Navigator.</p>
+<div class="grid"><article><h3>Appointment Interns</h3>
+<blockquote>“You mentioned wanting some help staying on track. In an appointment, we can try a study strategy, explore course resources, or check in on your goals as accountability partners. Would you like to schedule a time together?”</blockquote>
+<p>If they’re interested, try to schedule the appointment while you’re still on the call.</p></article>
+<article><h3>Live Event Interns</h3>
+<blockquote>“My next live event is on [Date] at [Time]. We’ll use [Strategy] to break down [Topic]. You’ll get to practice with the group and see how other students approach that section. Would you like to join us?”</blockquote>
+<p>If they can’t attend, share a general appointment link or help them find another support option.</p></article></div></section>
+<section><h2>Closing the Call</h2>
+<p>Give the student a chance to ask any remaining questions. Thank them for their time and let them know your follow-up email will include the resources you discussed, relevant scheduling links or live event details, and any other support information you offered.</p>
+<blockquote>“Before we wrap up, what questions do you have for me?”</blockquote>
+<blockquote>“Thanks for taking a few minutes to talk with me. I’ll email you the resources we discussed and the link to schedule an appointment. If something else comes up, you can reply to my email.”</blockquote></section>
+<section><h2>Outreach Documentation and Procedures</h2>
+<p>After each call, update the Outreach Call List as needed and send a follow-up email. <strong>BCC your leader</strong> and follow the team’s email expectations, including Arial, size 14. Personalize the email with the course code, relevant details from your student note, and any support you discussed.</p>
+</section>
+<section><h2>INTERACTION DATA</h2>
+<div class="grid forms">
+<article><div class="visual">
+<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#46B1EF"/><g fill="none" stroke="#002855" stroke-width="2.7" stroke-linecap="round"><circle cx="30" cy="21" r="7.5"/><path d="M15 45v-3c0-13 30-13 30 0v3Z"/></g></svg>
+<div>One form per student<span class="when">After each interaction</span></div></div>
+<div class="detail"><h3>Outreach-Specific Student Note Form</h3>
+<p>Complete a separate form for each student you call, <strong>whether or not they answer</strong>. Document the outcome of the call and any follow-up you provided.</p><p>This note syncs to the student’s record, so follow the same documentation procedures and note etiquette you learned for the appointment Student Note Form.</p></div></article>
+<article><div class="visual">
+<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#97E152"/><g fill="none" stroke="#002855" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 16h7l3 9-5 3q4 8 12 12l4-5 9 3v6q0 4-6 3C25 45 14 34 12 20q0-4 3-4Z"/><path d="M31 15v12m5-12v12m5-12v12m5-12v12M28 26l21-10"/></g></svg>
+<div>Total calls per course<span class="when">By the end of each shift</span></div></div>
+<div class="detail"><h3>Interaction Data Form</h3>
+<p>Count all calls you made during your shift and enter a separate total for each course. If you made three calls for Course A and two for Course B, enter 3 for Course A and 2 for Course B.</p><div class="notice"><span class="icon" aria-hidden="true">!</span><p>Log outreach calls and their follow-up emails as <strong>Outreach Call and FLUP Email</strong>. Neither the call nor its follow-up email counts as an Email Exchange.</p></div></div></article>
+</div>
+</section>
+<section><h2>Reflection Questions</h2>
+<ul><li>Imagine getting a call from WGU that you weren’t expecting. What could the caller say in the first few moments to put you at ease?</li>
+<li>A student says, “I’ve tried a few study strategies, but I’m still having trouble remembering what I read.” What could you offer during a brief call, and how would you invite them to practice further in an appointment or live event?</li></ul>
+</section>
+</main></body></html>
