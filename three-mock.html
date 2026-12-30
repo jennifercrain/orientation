@@ -1,161 +1,93 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Course-Based Mock Session</title>
-  <style>
-    #mock-training, #mock-training * { box-sizing: border-box; }
-    body { margin: 0; }
-    #mock-training {
-      background: #fff;
-      color: #111;
-      font: 16px/1.6 Arial, Helvetica, sans-serif;
-    }
-    #mock-training h1, #mock-training h2, #mock-training h3,
-    #mock-training p, #mock-training ul { margin: 0; }
-    #mock-training .banner {
-      background: linear-gradient(135deg, #002855, #0070F0);
-      color: #fff;
-      overflow: hidden;
-      text-align: center;
-    }
-    #mock-training .banner-content { padding: 4rem 1.5rem; }
-    #mock-training .banner-wave {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin-bottom: -1px;
-    }
-    #mock-training .week {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      margin-bottom: 1rem;
-      padding: .5rem 1rem;
-      border-radius: 999px;
-      color: #97E152;
-      background: rgba(151, 225, 82, .2);
-      font-weight: 500;
-    }
-    #mock-training .week::before {
-      content: "";
-      width: .5rem;
-      height: .5rem;
-      border-radius: 50%;
-      background: #97E152;
-    }
-    #mock-training h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.1; }
-    #mock-training main { max-width: 64rem; margin-inline: auto; padding: 2rem 1.5rem 4rem; }
-    #mock-training section { padding-block: 2rem; }
-    #mock-training h2 {
-      margin-bottom: 1.375rem;
-      color: #002855;
-      font-size: clamp(1.5rem, 3vw, 1.875rem);
-      line-height: 1.2;
-    }
-    #mock-training h2::after {
-      content: "";
-      display: block;
-      width: 4rem;
-      height: 3px;
-      margin-top: .625rem;
-      border-radius: 2px;
-      background: linear-gradient(90deg, #0070F0, #97E152);
-    }
-    #mock-training .mock-topic-heading { margin-bottom: 1.75rem; }
-    #mock-training .mock-topic-heading::after { margin-top: 1rem; }
-    #mock-training h3 { color: #002855; font-size: 1.25rem; line-height: 1.3; margin-bottom: .5rem; }
-    #mock-training strong { color: #0070F0; }
-    #mock-training p + ul, #mock-training ul + p { margin-top: .875rem; }
-    #mock-training ul { padding-inline-start: 1.35rem; }
-    #mock-training li + li { margin-top: .75rem; }
-    #mock-training .intro {
-      border-left: 4px solid #97E152;
-      padding: 1.375rem 1.5rem;
-      background: #f4faff;
-      border-radius: .5rem;
-    }
-    #mock-training .mock-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-    #mock-training .mock-types article {
-      border: 1px solid #dce9f6;
-      border-top: 4px solid #97E152;
-      border-radius: .75rem;
-      padding: 1.375rem 1.5rem;
-    }
-    @media (max-width: 620px) {
-      #mock-training main { padding-inline: 1rem; }
-      #mock-training section { padding-block: 1.5rem; }
-      #mock-training .mock-types { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <div id="mock-training">
-    <header class="banner">
-      <div class="banner-content">
-        <p class="week">Week Three</p>
-        <h1>Course-Based Mock Session</h1>
-      </div>
-      <svg class="banner-wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0,75 Q360,15 720,75 T1440,75 L1440,150 L0,150 Z" fill="#fff" />
-      </svg>
-    </header>
-    <main>
-      <p class="intro">Next in your training, you’ll complete a <strong>course-based mock session</strong>. You’ll practice supporting a student using material from your assigned course. A Senior Peer will play the role of the student, and the Training Supervisor or your leader will observe.</p>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Course-Based Mock Session | Week 3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:54px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-      <section>
-        <h2 class="mock-topic-heading">Find your mock and confirm your topic</h2>
-        <div class="mock-types">
-          <article>
-            <h3>Appointment mock</h3>
-            <p>Look for a 30-minute meeting on your calendar that mimics a student appointment. The meeting title will include the Senior Peer’s first and last name and student ID. Open the meeting details to find the course and topic you’ll prepare for.</p>
-          </article>
-          <article>
-            <h3>Live Event mock</h3>
-            <p>Look for a 30–60-minute meeting on your calendar. The length depends on your school. For your mock, you’ll use the first topic you’re scheduled to facilitate live. You can find it on your course’s Live Event schedule.</p>
-          </article>
-        </div>
-      </section>
+body *{font-family:Arial,sans-serif!important}
 
-      <section>
-        <h2>Review your topic and choose two strategies</h2>
-        <p>As you review the course material, consider where a student might get stuck.</p>
-        <ul>
-          <li><strong>How is the material presented?</strong> Is the text dense, wordy, or hard to follow?</li>
-          <li><strong>What makes the topic challenging?</strong> Does it include several subtopics? Are any concepts hard to visualize or easy to confuse?</li>
-        </ul>
-        <p>Choose <strong>two strategies</strong> that could help a student work through the challenges you identified.</p>
-      </section>
+main{padding-bottom:44px}
+p+p{margin-top:14px}
+h3{font-size:20px;color:#002855;line-height:1.35;margin-bottom:10px}
+.objective h2:after{display:none}
+.objective ul{padding-left:22px;margin-top:10px}
+li::marker{color:#0070F0}
 
-      <section>
-        <h2>Practice modeling your strategies</h2>
-        <p>Prepare for the <strong>“I do”</strong> portion of Focused Instruction. Practice how you’ll:</p>
-        <ul>
-          <li><strong>Share your screen.</strong> Display the course material and strategy template side by side. Zoom in so both are easy to read, and keep the part of the template you’re working on in view.</li>
-          <li><strong>Introduce the strategy.</strong> Briefly explain what it is, how it works, why it can help with this topic, and when a student might use it.</li>
-          <li><strong>Choose an example.</strong> Decide where you’ll start and stop so the student can see how the strategy works with the course material.</li>
-          <li><strong>Think aloud as you model.</strong> Practice saying what you notice, what you decide to do next, and why. Let the student hear the reasoning behind each step.</li>
-          <li><strong>Prepare three powerful questions.</strong> Write questions you can ask while the student practices the strategy. Focus on what the student notices, how they make decisions, and how they use the strategy. Avoid quizzing them on course content.</li>
-          <li><strong>Review available course resources.</strong> Identify any resources that relate directly to your mock topic. Be ready to explain how those resources could help the student.</li>
-        </ul>
-      </section>
 
-      <section>
-        <h2>Complete your mock and meet with your leader</h2>
-        <p>During the mock, your observer will stay off camera and watch for coaching strengths and opportunities for growth. After the mock, you’ll meet with your leader to discuss what went well and what you can work on.</p>
-      </section>
+ol,ul{padding-left:24px}li+li{margin-top:10px}li::marker{font-weight:bold}
 
-      <section>
-        <h2>Reflect on your mock</h2>
-        <p>After meeting with your leader, complete the activity for your role.</p>
-        <ul>
-          <li><strong>Appointment interns</strong> complete an <strong>example Student Note Form</strong>.</li>
-          <li><strong>Live Event interns</strong> complete a <strong>mock session reflection</strong> on their Discussion Map.</li>
-        </ul>
-        <p>Then, watch your mock session recording and complete the <strong>self-evaluation activity</strong> on the <strong>Support Activities</strong> page. Use it to identify the coaching skills you want to work on.</p>
-      </section>
-    </main>
-  </div>
-</body>
-</html>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+article{background:white;padding:22px 24px;border-radius:15px;box-shadow:0 4px 16px #00285518;border-left:5px solid #97E152}
+article+article{border-color:#46B1EF}
+.duration{display:inline-block;font-weight:bold;color:#002855;background:#eef6f9;border-radius:20px;padding:3px 14px;margin-bottom:14px}
+.band{background:#eef6f9;margin-top:48px;padding-block:38px}
+.steps{list-style:none;padding:0;counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:44px 1fr;gap:15px;align-items:start}
+.steps li+li{margin-top:24px}
+.steps li:before{content:counter(step);background:#002855;color:white;border-radius:50%;display:grid;place-items:center;height:44px;font-weight:bold;font-size:19px}
+.steps li:nth-child(2):before{background:#0070F0}
+.steps li:nth-child(3):before{background:#46B1EF;color:#002855}
+.steps li:nth-child(4):before{background:#97E152;color:#002855}
+.steps h3{margin-bottom:4px}
+p+ul{margin-top:15px}
+a{color:#005cbf;text-underline-offset:3px}
+.finish{margin-top:26px;padding:22px;background:#eef6f9;border-radius:12px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}section{padding-top:40px}h2{font-size:22px}.steps li{gap:12px}}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Your Course-Based Mock Session</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 3 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED READING TIME: 3 min</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+
+
+
+
+
+
+
+
+<section class="objective"><h2>Learning Objective</h2>
+<ul><li>Use the AFFIRM framework to model a study strategy, guide a student through practice, and identify coaching skills to strengthen after your mock.</li></ul></section>
+<section><h2>Find Your Mock and Confirm Your Topic</h2>
+<p>Next in your training, you’ll complete a <strong>course-based mock session</strong>. You’ll practice supporting a student using material from your assigned course. A Senior Peer Navigator will play the role of the student while the Training Supervisor or your leader observes.</p>
+<div class="grid">
+<article><h3>Appointment Mock</h3><span class="duration">30 minutes</span>
+<p>Look for a meeting on your Outlook calendar that looks like a student appointment. The title will include the Senior Peer’s first and last name and student ID.</p>
+<p>Open the <strong>meeting details</strong> to find the course and topic you’ll prepare for.</p></article>
+<article><h3>Live Event Mock</h3><span class="duration">60 minutes</span>
+<p>Find your mock on your Outlook calendar.</p>
+<p>Open your course’s <strong>Live Event schedule</strong> and find the first topic you’re scheduled to facilitate. You’ll use that topic for your mock.</p></article>
+</div></section>
+<section><h2>Review Your Topic and Choose Two Strategies</h2>
+<p>As you review the assigned section, think back to <strong>Connecting Challenges to Strategies</strong>. Even if you found this section straightforward, look for places where a student might get stuck.</p>
+<ul><li><strong>How is the material presented?</strong> Is the reading dense or wordy? Are important details spread across several pages?</li>
+<li><strong>What makes the topic challenging?</strong> Does it include several subtopics? Are any ideas difficult to visualize or easy to confuse?</li></ul>
+<p style="margin-top:18px">Choose <strong>two strategies</strong> from the <a href="https://westerngovernorsuniversity.sharepoint.com/sites/SILeaderTeamSpace/SitePages/Peer-Coaching-Toolbox.aspx">Strategy Toolbox</a>. For each one, identify the challenge it could help the student work through and where in the course you could demonstrate it.</p></section>
+<section class="band"><h2>Practice Modeling Your Strategies</h2>
+<p>Rehearse the <strong>I Do</strong> portion of Focused Instruction with each strategy. Walk through the demonstration out loud so you can hear what the student will hear as they follow along.</p>
+<ol class="steps" style="margin-top:24px">
+<li><div><h3>Share your screen</h3><p>Display the course material and your strategy template side by side. Zoom in so both are easy to read, keeping the part of the template you’re using in view.</p></div></li>
+<li><div><h3>Introduce the strategy</h3><p>Briefly explain what the strategy is, how it works, and why it can help with this topic. Describe when the student might use it again.</p></div></li>
+<li><div><h3>Choose an example</h3><p>Decide exactly where you’ll start and stop. Choose enough material to show how the strategy works while leaving a portion for the student to try.</p></div></li>
+<li><div><h3>Think aloud as you model</h3><p>Talk through what you notice, what you decide to do next, and why. For example, if you shorten a sentence for your notes, explain how you decided which words to keep.</p></div></li>
+</ol></section>
+<section><h2>Prepare for Intentional Practice</h2>
+<p>Write <strong>three powerful questions</strong> you can ask as the student takes the lead. Keep the focus on how they use the strategy and make decisions. Avoid quizzing them on course content.</p>
+<ul><li>What stands out to you in this section?</li><li>How did you decide which details to include?</li><li>What would you change about the way you organized this so it’s easier to use later?</li></ul>
+<p style="margin-top:20px"><strong>Review the available course resources.</strong> Identify any that relate directly to your mock topic. Be ready to show the student where to find them and explain how each could help with the challenge you identified.</p></section>
+<section><h2>Complete Your Mock and Discuss Feedback</h2>
+<p>During the mock, your observer will stay off camera while you coach the Senior Peer. They’ll look for coaching strengths and opportunities for growth. Afterward, you’ll usually meet with the <strong>Training Supervisor</strong> to discuss what went well and which coaching skills you’d like to strengthen. In some cases, you’ll have this conversation with your leader.</p></section>
+<section><h2>Reflect on Your Mock</h2>
+<p>After your feedback meeting, complete the activity for your role.</p>
+<div class="grid"><article><h3>Appointment Interns</h3><p>Complete an example <strong>Student Note Form</strong> based on your mock appointment.</p></article>
+<article><h3>Live Event Interns</h3><p>Complete a <strong>mock session reflection</strong> on your Discussion Map.</p></article></div>
+<div class="finish"><h3>Self-Evaluation for All Interns</h3><p>Watch your mock session recording and complete the <strong>self-evaluation activity</strong> on the <strong>Support Activities</strong> page. Use what you notice in the recording and the feedback you received to identify the coaching skills you want to work on.</p></div></section>
+</main></body></html>
