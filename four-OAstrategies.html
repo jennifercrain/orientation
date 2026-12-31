@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OA Strategies &amp; Resources | Week 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:54px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
+
+body *{font-family:Arial,sans-serif!important}
+
+main{padding-bottom:48px}
+p+p{margin-top:14px}
+strong,h3{color:#002855}
+.objective h2:after{display:none}
+ul{padding-left:22px;margin-top:10px}li::marker{color:#0070F0}
+.band{background:#eef6f9;padding-block:34px;margin-top:44px}
+
+
+h3{font-size:20px;line-height:1.35;margin:24px 0 10px}
+li+li{margin-top:7px}
+a{color:#0070F0;font-weight:bold;text-underline-offset:3px}
+.grid,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0}
+article,.steps li,.deck{background:white;box-shadow:0 4px 18px #00285516;border-radius:15px;padding:24px}
+article h3,.steps h3{margin-top:0}
+blockquote{margin:18px 0;padding:5px 18px;border-left:3px solid #46B1EF;color:#002855;font-size:17px}
+blockquote:last-child{margin-bottom:0}
+.steps{list-style:none;padding:0;counter-reset:num}
+.steps li{margin:0;counter-increment:num}
+.steps h3{display:flex;gap:14px;align-items:center}
+.steps h3:before{content:counter(num);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:white;background:#002855}
+.steps li:nth-child(2) h3:before{background:#0070F0}
+.steps li:nth-child(3) h3:before{background:#46B1EF;color:#002855}
+.steps li:nth-child(4) h3:before{background:#97E152;color:#002855}
+.deck{padding:0;overflow:hidden;border:1px solid #d6e3ea;margin-top:20px}
+.stack{display:grid}
+.slide{grid-area:1/1;display:grid;grid-template-columns:38% 1fr}
+.slide[aria-hidden=true]{visibility:hidden}
+.voice{background:linear-gradient(130deg,#001731,#002855);color:white;font-size:21px;line-height:1.5;padding:28px}
+.voice small{display:block;font-weight:bold;font-size:14px;color:#97E152;letter-spacing:1px;margin-bottom:18px}
+.try{padding:28px}
+.try h3{margin-top:0}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 22px}
+button{font:inherit;font-weight:bold;cursor:pointer;background:white;color:#002855;border:1px solid #0070F0;padding:8px 18px;border-radius:24px}
+button:last-child{background:#97E152;border-color:transparent}
+button:hover{background:#0070F0;color:white}
+button:focus-visible,a:focus-visible{outline:3px solid #0070F0;outline-offset:3px}
+.path{padding:22px 5%;margin-top:38px;color:#002855;background:#eef6f9;text-align:center;font-weight:bold;font-size:19px}
+.note{padding:14px 0 14px 18px;border-left:4px solid #97E152;margin-top:22px}
+@media(max-width:720px){.grid,.steps,.slide{grid-template-columns:1fr}.slide{grid-template-rows:1fr auto}.stack .slide{grid-template-rows:auto auto;grid-template-rows:subgrid;grid-row:1/3}.voice,.try,article,.steps li{padding:18px}.voice{font-size:18px}.controls{padding:12px}button{padding:8px 12px}section{padding-top:38px}h2{font-size:22px}}
+@media print{.stack{display:block}.slide[aria-hidden=true]{visibility:visible}.controls{display:none}.slide,article,.steps li{break-inside:avoid}*{print-color-adjust:exact}}
+.prompts{margin:26px 0;padding:24px 28px;background:white;box-shadow:0 4px 18px #00285516;border-radius:16px}
+.prompts h3,.samples h3{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.prompts svg,.samples svg{flex:none;width:42px;height:42px}
+.prompts ul{padding-left:24px}
+.samples article{border:1px solid #e0ebef}
+.samples article+article circle{fill:#97E152}
+@media(max-width:560px){.prompts{padding:18px}.samples h3,.prompts h3{font-size:18px}}
+
+.resource{margin:20px 0 0;padding:14px 0 0;border-top:1px solid #d6e5ed}
+.catalog article{padding:21px}
+.catalog li{line-height:1.45}
+.guidance{display:flex;gap:14px;align-items:flex-start;margin-top:26px}
+.guidance span{display:grid;place-items:center;flex:none;border-radius:50%;width:40px;height:40px;background:#97E152;color:#002855;font-size:22px;font-weight:bold}
+.sequence{padding-left:25px;margin:18px 0}
+.sequence li::marker{font-weight:bold;color:#0070F0}
+.try h3{font-size:19px}
+</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">OA Strategies &amp; Resources</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 4 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 8 min</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="objective"><h2>Learning Objective</h2><ul><li>Choose an OA strategy or resource that fits a student’s challenge and guide the student through practice using course materials.</li></ul></section>
+<section><h2>When to Use an OA Strategy</h2>
+<p>A student may be able to explain a concept while studying and still struggle to show what they know during an Objective Assessment (OA). Ask what happens as they work through a question. Their answer can help you decide whether to focus on recall, pacing, interpreting the wording, or managing the pressure of an assessment.</p>
+<p>Explore the six examples below. Each suggestion gives you a place to start. Ask a follow-up question before deciding together what to practice.</p>
+<div class="deck" role="group" aria-label="Match an OA challenge to a practice activity"><div id="slides" aria-live="polite" aria-atomic="true"><div class="slide"><div class="voice"><small>STUDENT</small>“I know this, but I freeze during the test.”</div><div class="try"><h3>Explore recall under pressure</h3><blockquote>“What do you notice just before you go blank?”</blockquote><p>If the student worries about forgetting key information, practice a short brain dump. If feeling overwhelmed is the main concern, explore an assessment coping resource together.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“The questions trip me up even when I studied.”</div><div class="try"><h3>Work through the wording</h3><blockquote>“How does that word change what you’re looking for?”</blockquote><p>Open a course practice question. Invite the student to circle qualifiers or double negatives and restate the question in their own words.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“I run out of time.”</div><div class="try"><h3>Practice pacing</h3><blockquote>“Where do you tend to spend the most time?”</blockquote><p>Explore the Triage Test-Taking System together. Use a short set of course practice questions to rehearse deciding when to move on and return later.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“I second-guess myself a lot.”</div><div class="try"><h3>Try process of elimination</h3><blockquote>“What makes you reconsider your first choice?”</blockquote><p>Have the student compare two remaining choices using clues from a course practice question.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“Practice questions feel different from the real exam.”</div><div class="try"><h3>Try practice problem rewriting</h3><blockquote>“How did you recognize the concept in the new version?”</blockquote><p>Have the student adapt a course practice problem and talk through what stayed the same when the wording changed.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“My score doesn’t reflect how much I know.”</div><div class="try"><h3>Explore how the student studies</h3><blockquote>“How do you check what you can recall without looking at your notes?”</blockquote><p>Ask the student to describe a typical study session. If most of it involves rereading, try explaining a concept from memory and checking it in the text.</p></div></div>
+</div><div class="controls" id="nav" hidden style="display:none"><button type="button" id="prev">← Previous</button><span id="count"></span><button type="button" id="next">Next →</button></div></div></section>
+<section><h2>Finding Strategies in the Toolbox</h2>
+<p>Open the Strategy Toolbox and select <strong>OA/Test-Taking Strategies</strong>. Choose a strategy to see how it works, watch a demonstration, and find the available templates and resources. Give the student time to practice it with you.</p>
+<div class="guidance"><span aria-hidden="true">!</span><p><strong>Protect test and task security.</strong> Follow team policies whenever you select or share materials. Do not use AI or discuss using AI for students’ academic work. Use course practice materials and never ask students to reproduce questions from an actual OA.</p></div></section>
+<section class="band"><h2>Brain Dumping (Retrieval Practice)</h2>
+<p>A student who keeps repeating formulas or steps in their head may find it hard to focus on the question in front of them. A brain dump gives them a way to put a few important details on a whiteboard from memory so they can refer to them as they work.</p>
+<div class="grid"><article><h3>Choose what to include</h3><p>Open a short section of the course. Ask which formulas, steps, rules, or lists the student worries about forgetting. Help them narrow the list to what they can write in a few minutes.</p><blockquote>“Which of these would you want to find at a glance?”</blockquote></article>
+<article><h3>Practice from memory</h3><p>Cover the material and have the student write on a shared whiteboard, such as a Canva whiteboard. Try an acrostic to cue a sequence. Check the result against the text and repeat until the routine feels familiar.</p><blockquote>“What would make this quicker to write next time?”</blockquote></article></div>
+<p><strong>On assessment day,</strong> students must wait until the proctor gives permission to begin. Once the exam starts, they can write their brain dump on their permitted whiteboard before answering any questions.</p></section>
+<section><h2>Practice Problem Rewriting</h2>
+<p>When a student remembers the answer to a familiar problem, a change in wording can reveal how well they recognize the underlying concept. The student adapts an existing practice problem. <strong>Peer Navigators may not invent questions on the spot.</strong></p>
+<ol class="sequence"><li>Ask the student to choose an existing practice problem from the course material, an approved course resource, or the Preassessment.</li><li>Have them explain what concept or skill the problem asks them to use.</li><li>Invite them to change a number, condition, or scenario while keeping the same concept.</li><li>Have them solve their version, explain their reasoning, and check their logic against the original material.</li></ol>
+<div class="prompts"><h3>For live event interns</h3><p>Follow <em>How to Adapt Scenario-Based Questions</em> in the Strategy Toolbox. Record the original question’s page number in your Discussion Map. <strong>You cannot use the Discussion Map without that page number.</strong></p><p>Use questions in live events only to demonstrate the OA strategies on this page. Never use them to quiz students.</p></div></section>
+<section><h2>Coaching Through Multiple-Choice Questions</h2>
+<p>“I can usually narrow it down to two answers” can mean different things. One student may have missed a word in the prompt. Another may understand the question but struggle to tell the remaining options apart. Ask where the student gets stuck, then choose a technique from the Academic Coaching Center article <em>Taking Multiple Choice Tests</em> in the Strategy Toolbox.</p>
+<p>Open an existing practice question from the course. If it includes a scenario, help the student separate the background information from the prompt that tells them what to do. Keep the answer choices covered while you model how to read the prompt.</p>
+<div class="grid"><article><h3>Flip the question</h3>
+<p>Turn the prompt into an unfinished statement. Model the change in wording and leave the blank for the student.</p>
+<blockquote>“Why is X important for students to prioritize?”</blockquote>
+<p>“It’s important for students to prioritize X because _____.”</p>
+<p>Ask, “What kind of information would complete that sentence?”</p></article>
+<article><h3>Notice the wording</h3>
+<p>Invite the student to circle words such as <em>first</em>, <em>best</em>, or <em>except</em>. If the prompt contains a double negative, have them restate it as a positive statement.</p>
+<blockquote>“How could you check that your version still asks for the same thing?”</blockquote>
+<p>Give them time to compare the two versions before uncovering the choices.</p></article></div>
+<h3>Process of Elimination</h3>
+<p>Invite the student to consider how they’d complete the statement before looking at the options. Then have them read each choice with the original prompt and decide which choices they can rule out.</p>
+<ol class="sequence"><li>With four options, see whether the student can rule out two using evidence. For each one, invite them to finish the sentence, “I’d eliminate this choice because _____.”</li>
+<li>Ask what they notice about mismatched terms, details that don’t fit the scenario, or words like <em>always</em> and <em>never</em>. An absolute word is a reason to look closer. It doesn’t automatically make a choice wrong.</li>
+<li>When two choices seem plausible, ask the student to identify the difference between them and return to the prompt. “Which part of the question helps you decide if that difference matters?”</li></ol>
+<div class="prompts"><h3>When a student asks, “Did I get it right?”</h3>
+<p>Offer feedback on a decision you observed, then help the student verify their own reasoning.</p>
+<blockquote>“You went back to the word ‘first’ when you compared those last two options. Where in the course could you check the order of those steps?”</blockquote>
+<p>During practice, the student can use the course material to check their explanation. On the OA, they’ll need to rely on their own reasoning.</p></div></section><section class="band"><h2>Checking Reasoning With the Feynman Technique</h2>
+<p>If the student asks you to confirm an answer during practice, use the Feynman Technique to help them check their own reasoning against the course material.</p>
+<ol class="steps" role="list">
+<li><h3>Explain</h3>Invite the student to describe the concept or situation in their own words.<blockquote>“How would you explain what’s happening here to someone new to this topic?”</blockquote></li>
+<li><h3>Connect</h3>Ask the student to connect their explanation to the answer choices.<blockquote>“What part of your explanation helped you narrow down the choices?”</blockquote></li>
+<li><h3>Verify</h3>Have the student locate the relevant passage and compare it with their reasoning.<blockquote>“What did you find that supports or changes your thinking?”</blockquote></li>
+<li><h3>Reflect</h3>Give the student time to identify what they’ll carry forward.<blockquote>“What would you do first if you encountered a similar situation on your own?”</blockquote></li>
+</ol>
+<p>The student decides whether to revise their reasoning. Your feedback stays focused on how they used the strategy.</p></section><section><h2>Practicing Under Test-Like Conditions</h2>
+<p>A student can also use the Preassessment independently to rehearse the experience of taking an assessment. Help them decide what they want to try during their next attempt.</p>
+<ul><li>Choose a quiet space and limit distractions.</li><li>Review the directions, including how many answers to select and how much time is available. If the format allows, practice answering familiar questions first and marking harder ones to revisit.</li><li>Use only the tools available for their OA, including a whiteboard if permitted.</li></ul>
+<p style="margin-top:16px">If a student frequently changes answers, ask, “What did you notice on the second read that made you reconsider?” Help them distinguish a specific reason to revise an answer from a moment of doubt.</p><p>If they’ve taken the Preassessment more than once, ask how they can tell when they’ve reasoned through a question and when they simply remember the answer.</p></section>
+<section><h2>Finding OA Resources</h2>
+<p>In the Strategy Toolbox, explore OA/Test-Taking Resources and the Academic Coaching Center resources listed with individual strategies. Pick one that fits the student’s concern and show them how to use it. The titles below are grouped by the kind of support a student might need.</p>
+<div class="grid catalog"><article><h3>Preparing for a first OA</h3><ul><li>Preparing for your First Objective Assessment</li><li>Objective Assessments: Tips for Success</li><li>Online Proctoring Tutorials</li></ul></article><article><h3>Managing assessment anxiety</h3><ul><li>Assessment Fear and Preparation</li><li>Reducing Test Anxiety</li><li>Ten Assessment Coping Strategies</li></ul></article><article><h3>Practicing recall and whiteboard use</h3><ul><li>The Benefits of a Brain Dump</li><li>Using a Whiteboard During an Objective Assessment</li><li>The Study Circuit: 6 High-Impact Studying Tactics - Retrieval Practice</li><li>Tips for Better Test Taking: Utilize a Whiteboard</li></ul></article><article><h3>Working through questions and pacing</h3><ul><li>Taking Multiple Choice Tests</li><li>Taking True/False Tests</li><li>Tips for Better Test-Taking</li><li>Triage Test-Taking System</li></ul></article></div></section>
+<section class="band"><h2>OA Policies and Requirements</h2>
+<p>For questions about assessment rules or proctoring, have the student open <strong>Student Support</strong> in their student portal and select the <strong>Student Handbook</strong>. Help them locate the relevant article and find the section that addresses their question.</p>
+<ul><li>Assessment Policies</li><li>Being Successful with Online Proctoring</li><li>Computer System and Technology Requirements</li><li>Online Proctoring with Meazure Learning</li><li>Verified Student ID Process for OAs</li></ul></section>
+<section><h2>Reflection Questions</h2><ul><li>A student says, “I always get stuck between two answers.” What would you ask to find out whether the challenge is the wording, the choices, or something else?</li><li>How could you tell whether a student is reasoning through a familiar practice question or remembering the answer? What would you invite them to try next?</li></ul></section></main>
+<script>
+const deck=document.getElementById('slides'), slides=[...deck.children], nav=document.getElementById('nav');
+let current=0;
+function show(n){
+ current=(n+slides.length)%slides.length;
+ slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==current)));
+ document.getElementById('count').textContent=(current+1)+' of '+slides.length;
+}
+deck.classList.add('stack');
+document.getElementById('prev').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);nav.hidden=false;nav.style.display='flex';
+</script></body></html>
