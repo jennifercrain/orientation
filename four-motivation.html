@@ -1,266 +1,95 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Burnout &amp; Motivation</title>
-  <style>
-    body { margin: 0; }
-    #app-wrapper, #app-wrapper * {
-      box-sizing: border-box;
-      font-family: Arial, "Liberation Sans", sans-serif !important;
-    }
-    #app-wrapper {
-      background: #FFFFFF;
-      color: #374151;
-      font-size: 16px !important;
-      line-height: 1.5;
-    }
-    #app-wrapper h1, #app-wrapper h2, #app-wrapper h3, #app-wrapper p,
-    #app-wrapper ol, #app-wrapper ul { margin: 0; }
-    #app-wrapper h1 { font-size: 36px !important; line-height: 1.1 !important; }
-    #app-wrapper h2 { font-size: 24px !important; line-height: 1.2 !important; }
-    #app-wrapper h3 { font-size: 20px !important; line-height: 1.25 !important; }
-    #app-wrapper h2, #app-wrapper h3 { color: #002855; }
-    #app-wrapper .container { max-width: 72rem; margin: 0 auto; padding-inline: 1.5rem; }
-    #app-wrapper .banner {
-      position: relative;
-      overflow: hidden;
-      color: #FFFFFF;
-      text-align: center;
-      background: linear-gradient(135deg, #002855 0%, #0070F0 100%);
-    }
-    #app-wrapper .banner-pattern { position: absolute; inset: 0; opacity: 0.1; pointer-events: none; }
-    #app-wrapper .banner-content { position: relative; padding-block: 4rem; }
-    #app-wrapper .banner-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      margin-bottom: 1.5rem;
-      border-radius: 999px;
-      background: rgba(151, 225, 82, 0.2);
-      color: #97E152;
-      font-weight: 500;
-    }
-    #app-wrapper .banner-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #97E152; }
-    #app-wrapper .banner p { max-width: 48rem; margin: 1.5rem auto 0; color: rgba(255, 255, 255, 0.9); }
-    #app-wrapper .banner-wave { display: block; width: 100%; margin-bottom: -1px; }
-    #app-wrapper main > section { padding-block: 1.5rem; scroll-margin-top: 1rem; }
-    #app-wrapper main > section + section { border-top: 1px solid #F3F4F6; }
-    #app-wrapper .section-divider {
-      width: 5rem;
-      height: 4px;
-      margin: 1rem 0 1.5rem;
-      background: linear-gradient(90deg, #002855 0%, #0070F0 50%, #97E152 100%);
-      border-radius: 2px;
-    }
-    #app-wrapper .two-columns { display: grid; gap: 2rem; }
-    #app-wrapper ol, #app-wrapper ul { padding-left: 1.4rem; }
-    #app-wrapper li + li { margin-top: 0.65rem; }
-    #app-wrapper strong, #app-wrapper b { color: #0070F0; }
-    #app-wrapper li::marker { color: #002855; font-weight: bold; }
-    #app-wrapper .callout {
-      padding: 1rem 1.25rem;
-      margin-top: 1.25rem;
-      border-left: 4px solid #0070F0;
-      border-radius: 0.5rem;
-      background: linear-gradient(135deg, rgba(0, 40, 85, 0.05), rgba(0, 112, 240, 0.05));
-    }
-    #app-wrapper .exchange-reminder {
-      margin-top: 1.5rem;
-      padding: 1.25rem 1.5rem;
-      border-radius: 1rem;
-      background: linear-gradient(135deg, rgba(0, 112, 240, 0.1), rgba(151, 225, 82, 0.1));
-    }
-    #app-wrapper .panel {
-      min-width: 0;
-      padding: 1.5rem;
-      border: 1px solid #F3F4F6;
-      border-radius: 1rem;
-      box-shadow: 0 10px 15px rgba(0, 40, 85, 0.08);
-    }
-    #app-wrapper .panel h3 { margin-bottom: 0.75rem; }
-    #app-wrapper .flow > * + * { margin-top: 0.9rem; }
-    #app-wrapper a {
-      color: #002855;
-      font-weight: bold;
-      text-underline-offset: 0.15em;
-    }
-    #app-wrapper blockquote {
-      margin: 0;
-      padding: 0.75rem 1rem;
-      border-left: 3px solid #0070F0;
-      background: rgba(0, 112, 240, 0.05);
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      #app-wrapper .banner-dot { animation: banner-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-      #app-wrapper .banner-content > * { animation: banner-fade-in 0.6s ease both; }
-      #app-wrapper .banner-content > :nth-child(1) { animation-delay: 0.1s; }
-      #app-wrapper .banner-content > :nth-child(2) { animation-delay: 0.2s; }
-      #app-wrapper .banner-content > :nth-child(3) { animation-delay: 0.3s; }
-    }
-    @keyframes banner-pulse { 50% { opacity: 0.5; } }
-    @keyframes banner-fade-in {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (min-width: 768px) {
-      #app-wrapper h1 { font-size: 48px !important; }
-      #app-wrapper h2 { font-size: 30px !important; }
-      #app-wrapper .two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 1024px) {
-      #app-wrapper h1 { font-size: 60px !important; }
-    }
-    #app-wrapper .topic-card { display: block; text-decoration: none; }
-    #app-wrapper .topic-card p { color: #374151; font-weight: normal; }
-    #app-wrapper .topic-card:hover { border-color: #0070F0; }
-    #app-wrapper a:focus-visible, #app-wrapper input:focus-visible, #app-wrapper button:focus-visible {
-      outline: 3px solid #002855;
-      outline-offset: 4px;
-    }
-    #app-wrapper .practice { display: grid; gap: 1.5rem; }
-    #app-wrapper fieldset { margin: 0; min-width: 0; padding: 0; border: 0; }
-    #app-wrapper legend { padding: 0; color: #002855; font-weight: bold; }
-    #app-wrapper .choices { display: grid; gap: 0.5rem; margin-top: 0.65rem; }
-    #app-wrapper .choices label {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.5rem;
-      align-items: baseline;
-      padding: 0.6rem 0.75rem;
-      border: 1px solid #CBD5E1;
-      border-radius: 0.5rem;
-      cursor: pointer;
-    }
-    #app-wrapper input[type="radio"] { accent-color: #0070F0; margin: 0; }
-    #app-wrapper .answer-feedback {
-      display: none;
-      grid-column: 2;
-      padding: 0.6rem 0.75rem;
-      border-left: 3px solid #0070F0;
-      background: #F3F8FF;
-    }
-    #app-wrapper .choices input:checked ~ .answer-feedback { display: block; }
-    #app-wrapper .choices input:focus-visible + span { text-decoration: underline; }
-  </style>
-</head>
-<body>
-  <div id="app-wrapper">
-    <header class="banner">
-      <div class="banner-pattern" aria-hidden="true">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="hero-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
-              <circle cx="30" cy="30" r="2" fill="white" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#hero-pattern)" />
-        </svg>
-      </div>
-      <div class="container banner-content">
-        <div class="banner-label"><span class="banner-dot" aria-hidden="true"></span>Week Four</div>
-        <h1>Burnout &amp; Motivation</h1>
-        <p>Explore what makes it hard to start or sustain coursework, then help the student choose a manageable next step.</p>
-      </div>
-      <svg class="banner-wave" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 80V40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0Z" fill="#FFFFFF" />
-      </svg>
-    </header>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success Tools | Week 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:54px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
 
-    <main class="container">
-      <section aria-labelledby="overview">
-        <h2 id="overview">About Burnout &amp; Motivation</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="two-columns">
-          <p>A student can understand what they need to do and still have trouble starting or following through. Low energy, competing demands, an overwhelming task, or uncertainty about why the work matters can each shape what feels doable.</p>
-          <div class="panel">
-            <h3>What You Might Hear</h3>
-            <ul>
-              <li>“I know what I need to do. I just can’t make myself start.”</li>
-              <li>“I feel so behind that I don’t see the point anymore.”</li>
-              <li>“By the time I sit down to study, I’m already exhausted.”</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+body *{font-family:Arial,sans-serif!important}
 
-      <section aria-labelledby="technique">
-        <h2 id="technique">Coaching Technique</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="flow">
-          <h3>Ask what happens at the point of starting</h3>
-          <p>Reflect what the student shared. Ask them to walk you through the last time they planned to study and listen for what got in the way. Check whether the barrier is the size of the task, the energy they have at study time, or something else.</p>
-          <aside class="callout">
-            <p><strong>What to watch for.</strong> Avoid labeling the student as burned out or unmotivated. Take what they describe seriously. Skip pep talks and ask what would make the next attempt feel manageable.</p>
-          </aside>
-        </div>
-      </section>
+main{padding-bottom:48px}
+p+p{margin-top:14px}
+strong,h3{color:#002855}
+.objective h2:after{display:none}
+ul{padding-left:22px;margin-top:10px}li::marker{color:#0070F0}
+.band{background:#eef6f9;padding-block:34px;margin-top:44px}
 
-      <section aria-labelledby="strategies">
-        <h2 id="strategies">Strategies to Try</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="two-columns">
-          <article class="panel flow">
-            <h3>Micro-Goal Reset</h3>
-            <p>Use this when the student feels overwhelmed by the size of a task. Open the task together, break it into smaller pieces, and ask the student to choose one piece they can start now.</p>
-            <p><strong>Ask.</strong> “Which part could you make smaller? What could you do in the next five minutes?”</p>
-          </article>
-          <article class="panel flow">
-            <h3>Energy-Based Planning</h3>
-            <p>Use this when the student repeatedly tries to study at a time when they have little energy. Look at a typical week together and have them pick an available window and a task that fits it.</p>
-            <p><strong>Ask.</strong> “When do you usually have enough energy to focus? What task could you try during one of those windows?”</p>
-          </article>
-        </div>
-      </section>
 
-      <section aria-labelledby="example">
-        <h2 id="example">Coaching in Action</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="panel flow">
-          <p><strong>Student.</strong> “I open Task 2, see all the requirements, and close it again.”</p>
-          <p><strong>Peer Navigator.</strong> “Seeing the whole task at once sounds overwhelming. Which part feels hardest to begin?”</p>
-          <p><strong>Student.</strong> “The first section. I don’t know what to put in it.”</p>
-          <p><strong>Peer Navigator.</strong> “Would it help to break that section down? Open the rubric with me. What’s one thing the first criterion asks you to do?”</p>
-          <p><strong>Student.</strong> “Identify a stakeholder. I can list two possibilities now and choose one when I sit down tomorrow.”</p>
-          <p><strong>Peer Navigator.</strong> “You’ve got two possibilities on the page now. When tomorrow will you choose one?”</p>
-          <p><strong>Student.</strong> “At 7, after dinner. I’ll pick one before I draft anything.”</p>
-        </div>
-        <div class="callout">
-          <p><strong>What the student did.</strong> The student tried a Micro-Goal Reset by opening the rubric, identifying one requirement, and writing down two possibilities during the session.</p>
-        </div>
-      </section>
 
-      <section aria-labelledby="practice">
-        <h2 id="practice">Practice the Next Move</h2>
-        <div class="section-divider" aria-hidden="true"></div>
-        <div class="practice">
-          <blockquote>A student says, “I keep setting aside an hour after my shift, but I’m too tired to get much done.”</blockquote>
-          <div class="panel practice-question flow">
-            <fieldset>
-              <legend>What would you ask first?</legend>
-              <div class="choices">
-                <label><input type="radio" name="question-1" aria-labelledby="question-1-option-1"> <span id="question-1-option-1">Could you try setting an earlier alarm to study before work?</span> <span class="answer-feedback"><strong>No.</strong> That suggests a schedule change before you know when the student has energy or time.</span></label>
-                <label><input type="radio" name="question-1" aria-labelledby="question-1-option-2"> <span id="question-1-option-2">When do you usually have enough energy to focus, and what does your schedule look like then?</span> <span class="answer-feedback"><strong>Yes.</strong> This checks when the student can focus and whether that time is actually available.</span></label>
-                <label><input type="radio" name="question-1" aria-labelledby="question-1-option-3"> <span id="question-1-option-3">You’ve made time for school already, so just stay positive.</span> <span class="answer-feedback"><strong>No.</strong> This recognizes their effort but leaves the energy barrier unexplored.</span></label>
-              </div>
-            </fieldset>
-          </div>
-          <div class="panel practice-question flow">
-            <fieldset>
-              <legend>The student says they have more energy on Saturday mornings. After introducing Energy-Based Planning, what do you ask?</legend>
-              <div class="choices">
-                <label><input type="radio" name="question-2" aria-labelledby="question-2-option-1"> <span id="question-2-option-1">Can you open your calendar and choose one Saturday study window and one task that fits it?</span> <span class="answer-feedback"><strong>Yes.</strong> The student applies the strategy by selecting a realistic time and a specific task.</span></label>
-                <label><input type="radio" name="question-2" aria-labelledby="question-2-option-2"> <span id="question-2-option-2">Does studying on Saturdays sound helpful?</span> <span class="answer-feedback"><strong>No.</strong> Agreement can start the conversation. Ask the student to choose a time and task so they can apply the idea.</span></label>
-                <label><input type="radio" name="question-2" aria-labelledby="question-2-option-3"> <span id="question-2-option-3">Can you commit to studying every Saturday for the rest of the term?</span> <span class="answer-feedback"><strong>No.</strong> Start with one realistic trial and let the student decide whether the change fits.</span></label>
-              </div>
-            </fieldset>
-          </div>
-        </div>
-      </section>
+h3{font-size:19px;line-height:1.35;margin-bottom:7px}
 
-    </main>
-  </div>
-</body>
-</html>
+li+li{margin-top:8px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
+article,.quotes,.dialog{background:white;box-shadow:0 4px 18px #00285518;border-radius:15px;padding:22px 24px}
+.quotes{margin:22px 0;display:grid;grid-template-columns:48px 1fr;gap:16px}
+.quotes svg{width:100%}
+.compare article{border-left:5px solid #46B1EF}
+.compare article+article{border-color:#97E152}
+.compare h3{font-size:20px}
+blockquote{margin:0;color:#002855;font-size:17px}
+blockquote+p{border-top:1px solid #d5e5eb;margin-top:16px;padding-top:13px}
+.tools blockquote{margin-top:14px;padding-left:14px;border-left:3px solid #46B1EF;font-size:16px}
+.dialog{margin:20px 0}
+.dialog p{display:grid;grid-template-columns:135px 1fr;gap:12px}
+.dialog p+p{padding-top:12px;border-top:1px solid #e0edf3;margin-top:12px}
+@media(max-width:700px){.pair,.dialog p{grid-template-columns:1fr}.dialog p{gap:3px}.quotes{grid-template-columns:34px 1fr;gap:10px}.quotes,article,.dialog{padding:18px}section{padding-top:38px}h2{font-size:22px}}
+@media print{article,.quotes,.dialog{break-inside:avoid}}
+.tools h3{display:flex;align-items:center;gap:15px;margin-bottom:14px;font-size:20px}.tools svg{flex:none}.tools article{border:1px solid #e4edf2}.tools blockquote{border:0;padding:12px 15px;background:#eef6f9;border-radius:10px}@media(max-width:440px){.tools svg{width:46px;height:46px}.tools h3{font-size:18px;gap:11px}}</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">Burnout &amp; Motivation</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 4 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 5 min</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="objective"><h2>Learning Objective</h2><ul><li>Explore what makes it hard for a student to start or sustain coursework and coach them through choosing a manageable next step.</li></ul></section>
+<section><h2>About Burnout &amp; Motivation</h2>
+<p>A student can know exactly what they need to do and still struggle to get started. Some students have little energy left by the time they sit down to study. Others have fallen behind and wonder whether the time they can give to school will make a difference.</p>
+<aside class="quotes"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#46B1EF"/><path fill="#002855" d="M12 32V24Q12 16 21 14V18Q16 20 17 24H22V32ZM26 32V24Q26 16 35 14V18Q30 20 31 24H36V32Z"/></svg><div><h3>What you might hear</h3><ul><li>“I know what I need to do. I just can’t make myself start.”</li><li>“I feel so behind that I don’t see the point anymore.”</li><li>“By the time I sit down to study, I’m already exhausted.”</li></ul></div></aside>
+<h3>Find out what happens when they try to start</h3>
+<p>Reflect what you heard and invite the student to walk you through the last time they planned to study. Listen for the moment their plan changed. Was it when they saw the length of the reading, when another responsibility came up, or somewhere else?</p>
+<p>Use the student’s own words. Avoid labeling them as burned out or unmotivated. If you feel tempted to give a pep talk, pause and ask what would make their next attempt feel more manageable.</p></section>
+<section class="band compare"><h2>Advising vs. Coaching</h2>
+<p>A student tells you, “I plan to study after work, but by the time I get home, I’m too tired to focus.” Consider who makes the decision in each response.</p>
+<div class="pair"><article><h3>Advising</h3><blockquote>“You should get up half an hour earlier and study before work. That way you’ll get it done before you’re tired.”</blockquote><p>You’ve picked a schedule for the student without knowing what their mornings look like or when they have the energy to focus.</p></article>
+<article><h3>Coaching</h3><blockquote>“It sounds like you’re pretty drained after work. When during the week do you find it easier to concentrate?”</blockquote><p>Give the student time to think. If they mention a quiet stretch on Saturday, follow up with “What would you like to work on during that time?”</p></article></div></section>
+<section><h2>Strategies to Try</h2><p>You’ll find these strategies under Success Tools in the Strategy Toolbox. Peer Perspective and the Academic Coaching Center also offer resources on burnout and motivation. Choose a starting point based on what the student shares, then explore how they could use it.</p>
+<div class="pair tools"><article><h3><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#46B1EF" d="M5 54V42h15V31h14V20h14v34Z"/><path fill="#97E152" d="M40 20V5l17 5-17 5"/><path d="M4 32 20 16m-10 0h10v10"/></svg>Micro-Goal Reset</h3><p>When the whole task feels overwhelming, ask the student to break it into smaller pieces until they find one they feel ready to start. Give them a chance to try it during the conversation.</p><blockquote>“What’s one part you could start in the next five minutes?”</blockquote></article>
+<article><h3><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="14" width="46" height="36" rx="6" fill="#46B1EF"/><path fill="#fff" d="M52 25h6v14h-6z"/><path fill="#97E152" d="M34 4 15 35h13l-3 24 21-32H32Z"/></svg>Energy-Based Planning</h3><p>Look at a typical week together. Invite the student to match a task that takes concentration with a time when they usually have the energy for it.</p><blockquote>“When do you feel most alert, and what does your schedule look like then?”</blockquote></article>
+<article><h3><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M26 5h12M32 5v8M47 18l6-6m-3-3 6 6"/><circle cx="32" cy="36" r="22" fill="#E5F5FF"/><path fill="#97E152" d="M32 19a17 17 0 0 1 17 17H32Z"/><path d="M32 36 21 26M32 49v3M16 36h3"/></svg>Minimum Viable Progress (MVP)</h3><p>If the student puts off studying until they can finish an entire section, explore what a shorter session could accomplish. They might decide that spending 10 minutes getting started counts as progress.</p><blockquote>“If you had 10 minutes today, what would feel worth doing?”</blockquote></article>
+<article><h3><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#46B1EF" d="M6 33h13l-5 5q6 9 15 9V25H18v-6h11v-4a7 7 0 1 1 6 0v4h11v6H35v22q9 0 15-9l-5-5h13v14l-4-4Q47 54 32 59 17 54 10 43l-4 4Z"/><path fill="#97E152" d="M32 40 22 30q-2-10 10-6 12-4 10 6Z"/></svg>Values Re-Anchoring</h3><p>When coursework feels disconnected from a student’s goals, invite them to revisit what brought them to school and what matters to them now.</p><blockquote>“What are you looking forward to being able to do with your degree?”</blockquote></article>
+<article><h3><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="11" y="9" width="40" height="49" rx="5" fill="#46B1EF"/><rect x="16" y="14" width="30" height="39" rx="2" fill="#fff"/><rect x="22" y="5" width="18" height="11" rx="4" fill="#97E152"/><path d="m21 25 3 3 5-6m-8 15 3 3 5-6m5-8h7m-7 12h7"/><path fill="#97E152" d="m48 36 3 8 9 1-7 6 2 8-7-4-8 4 2-8-6-6 9-1Z"/></svg>Progress Inventory</h3><p>If the student feels like they’re standing still, invite them to look back over the week and name steps they’ve taken, including work that hasn’t led to a submission yet.</p><blockquote>“What can you do now that was difficult at the start of this unit?”</blockquote></article>
+<article><h3><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#E5F5FF" d="m5 18 18-7 17 7 18-7v36l-18 7-17-7-18 7Z"/><path d="M23 11v36m17-29v36"/><path stroke="#0070F0" stroke-dasharray="3 5" d="M11 42Q21 21 30 35T49 27"/><path fill="#97E152" d="M47 31Q27 5 47 5T47 31Z"/><circle cx="47" cy="14" r="3" fill="#fff"/></svg>Barrier Mapping</h3><p>Walk through a recent study attempt together. Once the student spots a recurring obstacle, help them identify one part of the plan they can change.</p><blockquote>“What usually interrupts you once you settle in to study?”</blockquote></article>
+<article><h3><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#46B1EF" d="M9 27h36v8q0 17-18 17T9 35Z"/><path d="M45 30h5q15 0 2 11l-9 2M5 55h47M18 21c-8-8 7-8 0-16M27 21c-7-7 5-8 1-13"/><path fill="#97E152" d="M36 23Q32 7 54 6 53 23 36 23Z"/><path d="m34 26 12-12"/></svg>Recovery Permission</h3><p>If a student feels guilty taking a break, make room to talk about rest as part of their study plan. Let them describe what helps them recharge.</p><blockquote>“What would a genuinely restful break look like for you this week?”</blockquote></article>
+<article><h3><svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#002855" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path fill="#E5F5FF" d="M12 12h40q5 0 5 5v35q0 5-5 5H12q-5 0-5-5V17q0-5 5-5Z"/><path fill="#46B1EF" d="M7 24v-7q0-5 5-5h40q5 0 5 5v7Z"/><path d="M18 6v11M46 6v11"/><path fill="#97E152" d="M24 30q-4 12 11 15a11 11 0 1 1-11-15Z"/><path d="m39 39 4 5 8-11"/></svg>Rest-Work Rhythm</h3><p>If the student wants more structure around rest, explore a pattern of two full days away from coursework followed by one planned workday. Ask how that rhythm would fit their commitments and deadlines.</p><blockquote>“If you tried this rhythm, how would you decide whether it was working for you?”</blockquote></article>
+</div></section>
+<section class="band"><h2>Coaching in Action</h2><p>Notice how the Peer Navigator helps the student use a Micro-Goal Reset while the student keeps their work private.</p><div class="dialog"><p><strong>Student</strong><span>“I open Task 2, see all the requirements, and close it again.”</span></p>
+<p><strong>Peer Navigator</strong><span>“Seeing the whole task at once sounds overwhelming. What happens when you try to start?”</span></p>
+<p><strong>Student</strong><span>“I keep thinking I have to finish the first section in one sitting. I don’t have that much time tonight.”</span></p>
+<p><strong>Peer Navigator</strong><span>“If you gave yourself five minutes tonight, what could you get started?”</span></p>
+<p><strong>Student</strong><span>“I could jot down a couple of ideas and pick one tomorrow.”</span></p>
+<p><strong>Peer Navigator</strong><span>“Would you like a minute to do that now? You can keep your notes to yourself.”</span></p>
+<p><strong>Student</strong><span>“Okay, I’ve got two possibilities written down. That was quicker than I expected.”</span></p>
+<p><strong>Peer Navigator</strong><span>“When would you like to come back to those ideas?”</span></p>
+<p><strong>Student</strong><span>“Tomorrow at seven, after dinner. I’ll pick one before I start drafting.”</span></p>
+</div><p><strong>What the student did.</strong> The student turned “finish the first section” into a step they could take right away. They tried it during the conversation and chose when to pick up where they left off.</p></section>
+<section><h2>Reflection Questions</h2><ul><li>A student says, “I just need to be more disciplined.” What could you ask to learn what’s happening during their study time?</li><li>Imagine you’re about to say, “You should take the weekend off.” How could you explore the student’s need for rest while leaving the decision with them?</li></ul></section>
+</main></body></html>
