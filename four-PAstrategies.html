@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PA Strategies &amp; Resources | Week 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;overflow-wrap:anywhere}
+section{padding:54px 5% 0}
+h2,h3,p,ul,ol{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
+
+body *{font-family:Arial,sans-serif!important}
+
+main{padding-bottom:48px}
+p+p{margin-top:14px}
+strong,h3{color:#002855}
+.objective h2:after{display:none}
+ul{padding-left:22px;margin-top:10px}li::marker{color:#0070F0}
+.band{background:#eef6f9;padding-block:34px;margin-top:44px}
+
+
+h3{font-size:20px;line-height:1.35;margin:24px 0 10px}
+li+li{margin-top:7px}
+a{color:#0070F0;font-weight:bold;text-underline-offset:3px}
+.grid,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0}
+article,.steps li,.deck{background:white;box-shadow:0 4px 18px #00285516;border-radius:15px;padding:24px}
+article h3,.steps h3{margin-top:0}
+blockquote{margin:18px 0;padding:5px 18px;border-left:3px solid #46B1EF;color:#002855;font-size:17px}
+blockquote:last-child{margin-bottom:0}
+.steps{list-style:none;padding:0;counter-reset:num}
+.steps li{margin:0;counter-increment:num}
+.steps h3{display:flex;gap:14px;align-items:center}
+.steps h3:before{content:counter(num);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:white;background:#002855}
+.steps li:nth-child(2) h3:before{background:#0070F0}
+.steps li:nth-child(3) h3:before{background:#46B1EF;color:#002855}
+.steps li:nth-child(4) h3:before{background:#97E152;color:#002855}
+.deck{padding:0;overflow:hidden;border:1px solid #d6e3ea;margin-top:20px}
+.stack{display:grid}
+.slide{grid-area:1/1;display:grid;grid-template-columns:38% 1fr}
+.slide[aria-hidden=true]{visibility:hidden}
+.voice{background:linear-gradient(130deg,#001731,#002855);color:white;font-size:21px;line-height:1.5;padding:28px}
+.voice small{display:block;font-weight:bold;font-size:14px;color:#97E152;letter-spacing:1px;margin-bottom:18px}
+.try{padding:28px}
+.try h3{margin-top:0}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 22px}
+button{font:inherit;font-weight:bold;cursor:pointer;background:white;color:#002855;border:1px solid #0070F0;padding:8px 18px;border-radius:24px}
+button:last-child{background:#97E152;border-color:transparent}
+button:hover{background:#0070F0;color:white}
+button:focus-visible,a:focus-visible{outline:3px solid #0070F0;outline-offset:3px}
+.path{padding:22px 5%;margin-top:38px;color:#002855;background:#eef6f9;text-align:center;font-weight:bold;font-size:19px}
+.note{padding:14px 0 14px 18px;border-left:4px solid #97E152;margin-top:22px}
+@media(max-width:720px){.grid,.steps,.slide{grid-template-columns:1fr}.slide{grid-template-rows:1fr auto}.stack .slide{grid-template-rows:auto auto;grid-template-rows:subgrid;grid-row:1/3}.voice,.try,article,.steps li{padding:18px}.voice{font-size:18px}.controls{padding:12px}button{padding:8px 12px}section{padding-top:38px}h2{font-size:22px}}
+@media print{.stack{display:block}.slide[aria-hidden=true]{visibility:visible}.controls{display:none}.slide,article,.steps li{break-inside:avoid}*{print-color-adjust:exact}}
+.prompts{margin:26px 0;padding:24px 28px;background:white;box-shadow:0 4px 18px #00285516;border-radius:16px}
+.prompts h3,.samples h3{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.prompts svg,.samples svg{flex:none;width:42px;height:42px}
+.prompts ul{padding-left:24px}
+.samples article{border:1px solid #e0ebef}
+.samples article+article circle{fill:#97E152}
+@media(max-width:560px){.prompts{padding:18px}.samples h3,.prompts h3{font-size:18px}}
+
+.resource{margin:20px 0 0;padding:14px 0 0;border-top:1px solid #d6e5ed}
+.catalog article{padding:21px}
+.catalog li{line-height:1.45}
+.guidance{display:flex;gap:14px;align-items:flex-start;margin-top:26px}
+.guidance span{display:grid;place-items:center;flex:none;border-radius:50%;width:40px;height:40px;background:#97E152;color:#002855;font-size:22px;font-weight:bold}
+.sequence{padding-left:25px;margin:18px 0}
+.sequence li::marker{font-weight:bold;color:#0070F0}
+.try h3{font-size:19px}
+.questions{margin-top:22px}.questions h3:before{content:"“";display:inline-block;color:#0070F0;font: bold 40px/20px Georgia;vertical-align:middle;margin-right:12px}.grid:last-child{margin-bottom:0}.steps h3:before{flex:none}.steps h3{overflow-wrap:normal}.steps li p+p{margin-top:12px}</style></head><body><main>
+<div style="background-color:#002855;background-image:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white">
+<h1 style="color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px">PA Strategies &amp; Resources</h1>
+<div style="font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px;text-wrap:balance">NEW HIRE TRAINING   <span style="color:#97E152">/</span>   WEEK 4 &nbsp; <span style="color:#97E152">/</span> &nbsp; <span style="letter-spacing:normal;display:inline-block">ESTIMATED TIME: 6 min</span></div>
+<div style="width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)"></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="objective"><h2>Learning Objective</h2><ul><li>Choose a strategy that fits a student’s challenge with a performance assessment and model how to use it while keeping the student’s work private.</li></ul></section>
+<section><h2>Choosing a PA Strategy</h2><p>Two students might both feel overwhelmed by a task. One has ideas scattered across several documents, while the other has a plan but keeps rewriting the same paragraph. Ask what happens when they sit down to work before you decide which tool to introduce.</p>
+<p>Explore the six examples below. Each shows one direction the conversation could take depending on what the student shares.</p>
+<div class="deck" role="group" aria-label="Student concerns and possible strategies"><div id="slides" aria-live="polite" aria-atomic="true"><div class="slide"><div class="voice"><small>STUDENT</small>“I don’t know how to start.”</div><div class="try"><h3>Task Brainstorming</h3><blockquote>“What usually helps you get ideas out of your head and onto the page?”</blockquote><p>If the blank page is the hurdle, model a quick brainstorm with an unrelated topic. Let the student try it privately.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“I’m overwhelmed by the task.”</div><div class="try"><h3>Checklist Creation</h3><blockquote>“What would feel manageable in the time you have today?”</blockquote><p>If the student sees the whole project as one big job, show how to turn a plan into small actions they can check off.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“I don’t know how to organize my response.”</div><div class="try"><h3>Rubric-First Outline</h3><blockquote>“What have you found in the course to help you set up your document?”</blockquote><p>Look for a course template first. If there isn’t one, introduce the idea of using rubric headings to organize a blank document.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“I keep rewriting instead of finishing.”</div><div class="try"><h3>Summary Sheet</h3><blockquote>“When you come back to your draft, how do you decide where to pick up?”</blockquote><p>If rereading leads to another round of edits, try ending each work session with a short note about where to start next time.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“I’m not sure if I’ve covered everything.”</div><div class="try"><h3>Task Table</h3><blockquote>“How are you keeping track of the sections you’ve worked on and the sources you’ve used?”</blockquote><p>If the student has notes in several places, show how a table can bring them together for an independent check.</p></div></div>
+<div class="slide"><div class="voice"><small>STUDENT</small>“I get stuck and don’t make progress.”</div><div class="try"><h3>Appointment Planner</h3><blockquote>“What would you like to feel clearer about before you continue?”</blockquote><p>If the student needs clarification on a task requirement, help them prepare for a conversation with their Course Instructor.</p></div></div>
+</div><div class="controls" id="nav" hidden style="display:none"><button type="button" id="prev">← Previous</button><span id="count" aria-live="polite"></span><button type="button" id="next">Next →</button></div></div></section>
+<section class="band"><h2>Modeling the Six Strategies</h2>
+<p>In the Strategy Toolbox, open PA/Task Strategies and select a strategy to explore its template and any available demonstrations. Use a blank copy or an unrelated example when you share your screen. <strong>Keep the student’s work private.</strong> Students decide how to apply the strategy, interpret their own directions, and write their own responses.</p>
+<ol class="steps" role="list">
+<li><h3>Appointment Planner</h3><p>When a student needs clarification, use the Appointment Planner Template toward the end of your coaching conversation. Invite them to note where they got stuck, what they’ve already tried, and what they’d like to ask their Course Instructor.</p><p>If they have several questions, ask which one would help them move forward first. Encourage them to leave room for notes during the appointment.</p></li>
+<li><h3>Checklist Creation (Student-Generated)</h3><p>Have the student read the directions and rubric independently, then list the steps they think they need to take in their own words. Show how to turn a broad item like “work on my paper” into actions they can schedule and check off.</p><p>Ask how they’ll use their checklist to plan their next work session and check their progress before submitting.</p></li>
+<li><h3>Rubric-First Outline</h3><p>When the course doesn’t provide a template, students can copy rubric headings into a blank document and use them as section headers. They choose where to begin writing and compare their own draft with the rubric.</p><p>After a Not Yet Competent result, the student can use the outline to locate sections they want to revisit. Questions about what the evaluator meant go to the Course Instructor.</p></li>
+<li><h3>Summary Sheet</h3><p>For a student who loses track of progress between study sessions, suggest keeping a short record of what they finished, what’s still open, and where they want to resume.</p><p>Model a stopping point with a familiar activity. “I’ve added my work shifts to my calendar. Next time I’ll check my cohort dates before I choose study blocks.” Explore the Word template and Panopto example in the Toolbox.</p></li>
+<li><h3>Task Brainstorming</h3><p>When a student is trying to write polished sentences before they’ve sorted out their ideas, demonstrate how to jot down short phrases. For example, brainstorm ways to set up a study space, then group related ideas under headings such as “supplies” and “distractions.”</p><p>Ask how they might organize their own brainstorming space. Leave the ideas and examples for the PA entirely to them.</p></li>
+<li><h3>Task Table</h3><p>Show a blank table with one row per task component, such as A, B, B1, and C. Ask which columns would help the student find their notes later. Options include course section, source, page number, and ideas.</p><p>The student fills in brief notes privately before drafting. Ask how they’ll use the table to spot gaps and decide where to look next.</p></li>
+</ol></section>
+<section><h2>PA and Task Resources</h2><p>Use the PA/Task Resources section of the Strategy Toolbox to find support for the part of the writing process the student describes. Once they’ve opened a resource, ask when they could use it and what they’d like to try.</p>
+<div class="grid catalog"><article><h3>Working with sources</h3><ul><li>Help with APA Style</li><li>Originality and Using Sources</li><li>The Guide to Writing and Citing</li></ul></article><article><h3>Writing and self-review</h3><ul><li>Professional Communication</li><li>Use Grammarly for Education Effectively</li><li>Writing Performance Assessment Tips</li></ul></article></div></section>
+<section class="band"><h2>PA Policies and Requirements</h2><p>Help the student open Student Support in their portal and find the Student Handbook. These articles can help them navigate submission procedures and understand general terminology. If they need to know what a term means for their specific task, help them prepare that question for their Course Instructor.</p>
+<ul><li>Assessment Policies</li><li>Grammarly for Education FAQ</li><li>Performance Assessment Submission</li><li>Performance Assessment Tips</li><li>Understanding Key Terms for Performance Assessments</li><li>Understanding and Using Rubrics and Task Directions in Performance Assessments</li></ul></section>
+<section><h2>Reflection Questions</h2><ul><li>A student has a checklist but keeps losing track of where they found their sources. How could you build on the system they already use?</li><li>What everyday topic could you use to demonstrate brainstorming? How would you help the student decide how to use the strategy independently?</li></ul></section></main>
+<script>
+const deck=document.getElementById('slides'), slides=[...deck.children], nav=document.getElementById('nav');
+let current=0;
+function show(n){
+ current=(n+slides.length)%slides.length;
+ slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==current)));
+ document.getElementById('count').textContent=(current+1)+' of '+slides.length;
+}
+deck.classList.add('stack');
+document.getElementById('prev').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);nav.hidden=false;nav.style.display='flex';
+</script></body></html>
