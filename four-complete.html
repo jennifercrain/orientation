@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Congratulations! | Week 4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#001731;background:white;font:16px/1.65 Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding-bottom:48px;overflow-wrap:anywhere}
+.hero{background:linear-gradient(115deg,#001731,#002855 57%,#0070F0 160%);padding:36px 5% 32px;color:white}
+.hero h1{color:white;font:bold 32px/1.2 Arial,sans-serif;margin:0 0 12px}
+.hero-meta{font-size:16px;font-weight:bold;letter-spacing:1px;margin-bottom:18px}
+.hero-meta span{color:#97E152}
+.hero-line{width:185px;height:4px;border-radius:5px;background:linear-gradient(90deg,#97E152,#46B1EF)}
+section{padding:44px 5% 0}
+h2,h3,p{margin:0}
+h2{font:bold 24px/1.3 Arial,sans-serif;text-transform:uppercase;color:#002855}
+h2:after{content:"";display:block;width:160px;border-top:2px solid #0070F0;margin:15px 0 18px}
+h3,strong{color:#002855}
+p+p{margin-top:14px}
+.band{background:#eef6f9;padding-block:34px;margin-top:36px}
+.card{background:white;border:1px solid #dce9ef;box-shadow:0 4px 18px #00285512;border-radius:15px;padding:25px;margin-top:18px}
+label{display:block;font-weight:bold;color:#002855}
+input[type=text]{display:block;width:100%;max-width:540px;font:inherit;padding:12px 14px;border:1px solid #71869e;border-radius:7px;margin:7px 0 17px;color:#001731;background:white}
+.check{display:flex;align-items:flex-start;gap:11px;font-weight:normal;max-width:720px}
+.check input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:#0070F0}
+button{margin-top:22px;border:0;border-radius:7px;background:#0070F0;color:white;font:bold 16px/1.4 Arial,sans-serif;padding:12px 22px;cursor:pointer}
+button:hover:not(:disabled){background:#005cc9}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible{outline:3px solid #002855;outline-offset:3px}
+#status{margin-top:16px;font-weight:bold;color:#002855}
+#status.error{color:#a31924}
+#preview{display:block;width:100%;height:auto;border-radius:5px;border:1px solid #d0e0ed;margin-top:20px}
+#certificate[hidden]{display:none}
+.caption{color:#40536a;font-size:14px;margin-top:6px}
+@media(max-width:700px){section{padding-top:34px}h2{font-size:22px}.card{padding:18px}.hero h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.intro{display:grid;grid-template-columns:auto 1fr;gap:26px}.pair,.levels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+h3{font-size:19px;line-height:1.35;margin-bottom:10px}.levels{grid-template-columns:repeat(3,1fr);padding:0;margin:22px 0;list-style:none;counter-reset:level}
+.levels li{display:flex;align-items:center;gap:12px;padding:14px;background:white;color:#002855;font-weight:bold;border-radius:14px;box-shadow:0 3px 12px #0028550c}
+.levels li:before{counter-increment:level;content:counter(level);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#002855;color:white}
+.levels li:nth-child(2):before{background:#46B1EF;color:#002855}.levels li:last-child:before{background:#97E152;color:#002855}
+button{border-radius:26px;background:#97E152;color:#002855}button:hover:not(:disabled){background:#b6ee82}
+#certificate{margin-top:20px;text-align:center}#status:empty{display:none}
+@media(max-width:760px){.levels,.pair,.intro{grid-template-columns:1fr;gap:12px}.intro svg{width:72px;height:72px}.levels li{padding:10px}.pair{gap:0}}
+body,body *{font-family:Arial,"Liberation Sans",sans-serif!important}
+.award{margin-top:42px;padding:0 5% 10px;text-align:center}
+.award-head{margin:0 -5.55556%;padding:34px 6% 76px;background:radial-gradient(ellipse at 50% 0%,#063d76,#002855 60%,#001731);color:white}
+.award-head h2{color:white;line-height:1.16;font-size:clamp(28px,4.1vw,44px);text-wrap:balance}
+.award-head h2 span{color:#97E152}
+.award-head h2:after{margin:18px auto;width:155px;height:3px;background:linear-gradient(90deg,#97E152,#46B1EF);border:0}
+.award-head p{max-width:615px;margin:auto;text-wrap:balance}
+.emblem{display:block;margin:0 auto 20px;width:82px;height:82px;border-radius:50%;background:var(--leaf) 60% 53% / 142% auto no-repeat;box-shadow:0 0 0 5px #002855,0 0 0 7px #97E152}
+.award .card{position:relative;margin:-48px auto 0;padding:32px 5%;box-shadow:0 10px 28px #00285520;border-radius:20px}
+#completion-form{max-width:680px;margin:auto}
+.award label{text-align:left}
+.award input[type=text]{max-width:none}
+.award button{font-size:18px;padding:15px 32px;border-radius:40px;max-width:100%}
+.award .caption{margin:16px auto 0;max-width:520px;text-wrap:balance}
+@media(max-width:600px){.award .card{padding:22px 6%}.award button{width:100%;padding:14px 10px}.emblem{width:64px;height:64px}}
+</style></head><body><main>
+<header class="hero">
+<h1>Congratulations!</h1>
+<div class="hero-meta">NEW HIRE TRAINING &nbsp; <span>/</span> &nbsp; WEEK 4 &nbsp; <span>/</span> &nbsp; ESTIMATED TIME: 2 min</div>
+<div class="hero-line"></div>
+</header>
+<section class="intro">
+<svg viewBox="0 0 100 100" width="98" height="98" aria-hidden="true" stroke="#002855" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path fill="#46B1EF" d="M35 48 17 88l17-5 8 12 10-36 9 36 9-12 16 5-20-43Z"/><circle cx="51" cy="37" r="29" fill="#97E152"/><circle cx="51" cy="37" r="21" fill="white"/><path fill="#46B1EF" d="m51 20 5 11 12 2-9 8 2 12-10-6-11 6 3-12-9-8 12-2Z"/><path stroke="#0070F0" d="M7 20h10m-5-5v10m72 22h10m-5-5v10"/><path stroke="#79bd37" d="M82 13l6-7M11 50l6-4"/></svg>
+<div><p>Congratulations on completing your Peer Navigator training! Thank you for the curiosity you brought to each conversation, the care you put into practice, and your willingness to try something new when a session didn’t go quite as planned.</p>
+<p>One day, a student may come to you feeling stuck and leave thinking, “I know what I can try next.” The time you’ve spent learning to listen, ask thoughtful questions, and give students room to find their own way forward makes moments like that possible.</p>
+<p>We’re glad you’re part of the team, and we hope you feel excited and confident about what comes next!</p></div></section>
+<section><h2>What Comes Next</h2>
+<p>As you wrap up training, you’ll transition fully to working with your leader and team. Your leader will be your primary contact for questions and ongoing support.</p>
+<div class="pair"><article class="card"><h3>Use the team’s SharePoint resources</h3><p>For student interactions, use the current forms and templates on the team SharePoint. After an appointment, for example, use the Student Note Form on the Appointments page. The mock form and practice templates are for training only.</p></article>
+<article class="card"><h3>Expect a monthly quality audit</h3><p>At least once a month, your leader will observe an appointment, a live event, or both as part of a quality audit. Bring your own reflections to your monthly 1:1 so you can discuss what’s going well and where you’d like more support.</p></article></div></section>
+<section class="band"><h2>Continued Development</h2>
+<p>Your leader’s observations and performance data may lead to your enrollment in the development program led by <strong>Bre Evenson</strong>. Your quality scores determine which of three levels you’ll work on.</p>
+<ol class="levels"><li>Foundational</li><li>Intermediate</li><li>Advanced</li></ol>
+<p>Use the <strong>Professional Development</strong> time on your calendar for assigned micro-trainings, workshops, activities, and hands-on practice with the Senior Peer Navigators who support the program.</p>
+<p>You won’t always be assigned to a development level. When you’re between levels or aren’t participating in the program, use that calendar time for additional Support Activities.</p></section>
+<section class="award" aria-labelledby="get"><div class="award-head"><span class="emblem" aria-hidden="true" style="--leaf:url('data:image/webp;base64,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')"></span><h2 id="get">Get Your <span>Certificate</span> Now</h2>
+<p>Enter your name exactly as you’d like it to appear on your certificate. Once you submit, you’ll see a preview and can download your personalized PDF.</p></div>
+<div class="card">
+<div id="completion-form" role="group" aria-labelledby="get">
+<label for="name">Full Name</label>
+<input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" maxlength="120" required>
+<label class="check"><input id="completed" type="checkbox" required> <span>I confirm that I have completed all assigned new hire training requirements.</span></label>
+<button id="createPdf" type="button" disabled>Get My Certificate</button>
+<p class="caption">The published training page sends your name, completion confirmation, date, and credential ID to the training team in Teams.</p>
+<p id="status" role="status" aria-live="polite">If this message stays visible, open this page in a browser with JavaScript enabled. This preview cannot run the certificate builder.</p>
+</div>
+<div id="certificate" hidden>
+<h3>Your certificate is ready!</h3>
+<p id="identity"></p><button id="download" type="button">Download Certificate (PDF)</button><canvas id="preview" width="4200" height="2550" role="img" aria-label="Personalized certificate of completion"></canvas>
+</div>
+</div>
+</section>
+</main>
+<script>
+'use strict';
+(()=>{
+const endpoint = 'https://intern-training.jennifer-crain.workers.dev/certificate';
+const form = document.getElementById('completion-form');
+const nameInput = document.getElementById('name');
+const completeInput = document.getElementById('completed');
+const submit = document.getElementById('createPdf');
+const statusEl = document.getElementById('status');
+const certificate = document.getElementById('certificate');
+const canvas = document.getElementById('preview');
+const download = document.getElementById('download');
+let issued = null;
+
+function setStatus(message, error = false) {
+  statusEl.textContent = message;
+  statusEl.classList.toggle('error', error);
+}
+
+const leaf = new Image();
+leaf.src='data:image/webp;base64,UklGRooTAABXRUJQVlA4WAoAAAAgAAAAMAEAFwEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggnBEAAFBeAJ0BKjEBGAE+bTaXSCQjIiEmUvmwgA2JY278fJka4zWJ/VdrZnHy/+A/Hf3764/dPyH/T/dd3M9Y+dv5P+9/+D7tPgF6nf1d7BH6/fsB/gOwl5jf3G9Yz0u/3b1AP6X/wut29Bby7/29+IL92/SV1Qrzr/qf6z3Wf6rzX64kta47+P/iXPL/U99fAC/Itt3AB3dEztVeoAeUP/qeT/UP8tT2C/vD7NZKwexoQAIi8cdCABEXjjoQAIi8cdCABEPOsGH/KK5a9ZatTGS3XAerAQdyTzx2O98AEReNrX/JQt1hv+eN+g2IX8UKiNUdcT2NBTNUlDKO1aZwZ6vl2xnKiNEzd5wPKdwAiLhh3/dvGO3V9q07O5WJStiQGwYhFMqLWfaKaP8qTtij/kwv9l8murLbCQgfZtmtxu0WifWrT0uyUHqyaZDzXRM4xRjqypowrPQkNdW2wwzQYXkR8UfQzJtwCyTX3avBcvCVXoi8PbLai1eX4cZ2W9XfnNq6h65KsC/5hOPSei6MI9Icc0xrqGoeHwZ1fJD6/al8JPfGodvGzhC9y5IzcaL2UMvQST3AksEMsuVM5szCKR4ep5RHzY1/UHwzTaoKp/G8t5caPl/dPTpu/Rvcuh/3ScBwHTAiIDUQOAWwwX20YzjB07Ad4+iFPbtTfsEsD9TSY3QGkwRTwK0fBcK++FugGHsxqxnvGjVh5FaWWmA1W1bBLREiKkGVj5lznPNboMg8eTcG2LmicwYtsv+U5/zBf/UIqhnSZFuTbOfLy6NgJ0i88zkMSJWotRqCuwLBXtQdF13phn/4TyN/OddbhYQ+VVywkwdGkS5aMXqs0NsShQ8xy2eApMpf604ReOMlYiTPE/vvHkjO496Jc5DX2ssyrd86Bd7Z0HsaCMb0YwkfCWx69EydXg9Wl5pSn7GqHtAA5D1c5eBEXjjuSG8X3h3RcMTcat6mxcA1K0JQVFn57J//ka32bCszzoPY0MXZLZXfKrM86D2NCABEXjjoIAAA/v8b4fe7vBd17tp9xHAAAAAABf46cFkMZWWx/EHE5cidA4qQ7o0Ezey5OyvObqr/sazmCaStxsIxV4ZHxqj6K4cikwEi3CoFbEg0LbzbvSMTM7uCtud/I/ZcLsDMGXouZ0XrVKv5TomegaAxWOOvat3zouOap4va7BdYyxOwSi2+6D7RzKCLKYAvx+ac9I3DyvsY7XDWgNod6wuPtoFjDbX91v9SX7GTy8juy/trM/kkkdjBOhHTuXIF9oVkXOwsqlRUJKs7kwlmWoNE/GOBP84GgSwy8UAH36Co8LyaVGG7NksI4gSi+/7bjWGPlXaOd69CMMNv1eAXS+GqsR9eYnR2QtIcMVCfjC+gMum90UEKIXYEeA53VIVBcMxcohOcvbhuS0u4YcuMklUF91JfFwacqAy1n8bv7CM3Mif4wpzkCuEBjvHNJHEafCrDs6P23vktHaJ5Dw1SNrudH76Sl3G6/DoXEBPKjCv70tIMo8/fSQni4+MFVgyDjwdGCgvb5TT76tz47ow88tFYkAADlO5WDydl3bK5gM0DYZUiHD25MD2rul3KBmDfQDj4HFiImTBEEz3H8ZfDSxOKxDQKEXf2YC8O+DsU2i64Y79eM9mqyKqLtYub78+MwEFLw3v2p0vJIEAQtFOxeQp52+HOCJZ9RoA/UL6TavNs8vApwPf0fT+T+rb3duNRpJX8SaXoX2Y61WEdv1/f5/o1ZCezvI2lh6hjMGrBJrGWd8T4PVY5MS3F6H76mc+Rar8lgHwLaQcSgw478+AaY1guoz87UEorlqyiZcFOg0flFqaz+LfNy5vIGDtCT0cTCB93i14BTP1zEW+laft/WrSlSnUrERQykEN0+nZRX3Lbqvmiub1wDkMTwLsVWbeQ4RPpAkX/RErDfUeoh6PaX+1IX31TVPJ+6GbpR0cvtzXXZOVEkvA+jMD6LrpxlP7flpBlmy5/RqmnwnXPMuOPMAJkd9tCKZ04nxvxZ5A48G6ot1MpabH2qgADVEqEMt6O3swpzh20tV52/ljVv+SFj5pk+F5OUle2tOm1fwfn+KvjmcMYBo5hUSy7kplvqIG2Jq1eS7RkgYmDBfDXIhrDXGsS7I+BGZumMdBpFG4p+Ce4HJQY3oES3z5sGKXMmi3TFrCnKHkfd6J5Gx9h04SZF9ugsQB0WAIQbJmMz+Jt3ukF324rftHtXny/B/2SYQWS8N8UZ/8FQ3itW00yybAU3/FsDw9+s+q6WhZ50MXdp/KM1LgCB0TvRiVVSqwph5Tpi6ovRwkW8ZyGnAEVQAmKyfzDbttfzZY2gepZFJR2PIK1vjtsfW8Y7vOqHN4+HLGlyl7lD0qudPwOXUj+9Dg6EhvJGARJajEcLywpTdXZxvrqm532C3a68Umqecr13u3hROH3IX/ZTLqBMwVGvPdtpH0TF4g3UkpaS82hBNSIwwaLIUolzkbDe/kcLgz/qbgX91Tp5y44txW8RqAOCxDAzxY8rdPXLl1VwC59cdaz+7P7D/1TlPzxtPq5yni6QvY6zAFjeVRyZnpv9AXdg5JY9bnDG7t5POwZHyagESnswDPHpnyP/qETBPX6wX2fcPzVyYIVasDqwgXRrFvBNOhh5K02MOHHhTDjmzZ+apMB/ZeE01qRrCUW+DgUC2KXYymjUz2uFK3KnNgelt6Qj3lpvforG7XhQfhPYIl17Ag1v1SW7hqR9Q4uji/aC8Bs84OiwLI8u/crMdMf72v0wqCFrfIr10ARzdYcBbHLW/gZ222snmfrktMwyEXI8YZPgzrnj4LIyELw6sQio6U6tOx5lEQD4GdL9eIhi2sbX5omJhb836frM1PESxqVVne8jqUNPl1nLGCi4Y7S7X9toG7dMn0cDVOssCcGPcUVfX2dwSveYaiMArqgsl/ZewZE5wPf2sWVngUSYnU2x3QCkejVxfWJs7NTDpmDZfDokkP9yAXNOTzuhEuIHEia8BKRzgC5Nn7hGKlLlPsy0IuVqmaqI8fdydDNh4ZH/bCam90xt0nXpd6oIwHU56c+IjNxw/Z2QIO498BvB7nUewMuQFpSoT6kAagIF7Cz9Mz68+iphdrLRgsjT+uBfdML1Be33xoZQ5IGYYO+1GRJslXZ3gvgUmkxeOxsRl0B5DKewCHV6ZZj0uvhL+yDVlaiAEdiuTsjwEVtNsAuoPbnwUmjKBrtJoJppPZKJTWZZqw04bRyGaQ32FgJiUrJxvTgbpAfDamGkIavJQYJRAyjmZg7qo1zETVU6FFgeQ3b3+hG69RpoM/e97MRMnQvNIHEWEP0+EQbRisA9bTsJtHkfLDOCQwfoLcSyYt8HTtt9hTvfHBBQMgAtyeaj7haq/JYwOoPNoRs6UB7BS9NCo43mkm6Jlu7vv+tXtodIbTjOBZ/PMG2O3mDh1RW6d4rq/V3xjom9EtQ3BaMhrUy14wpk6TiPKrnniZMSXuRNRTKDNWcPvKUh9WhhWtyy1cBtApZZmNfwctm/uohdKwmuC/Cs2UgnN7ZWwLUm543cPTg9kfx65sLeMijLKvdTjXvZxEaL/UfvuIgWj6nFEwWW8bcdEc2VAtg5Eezi80duQmh1G0rT4maYL+GW5bbDQW0C3HuXz87ly259Kr38/XjthoqZpN6QzAiUNCldBGf8vSEJv9PIN70KNIgPikQEtq8jxlhfaJzB0PV3m6jH7RaBi+um/p25R98fEDJetEyBQAXdg1+PUQ5SmMVv1Pvt8oHTz2jckJAnV/4SEjPjcbRxAHZHOi8Fm01HtJpgPXdkLE3oJOMnuLq4exAQM5YIpR0xhcwLtNgweU4VArWvlb2DP2CC9nwMANf4cO9IzjR26MNigMyWR8EbAb6A7tMr090PocJVpvIEGsmJuiBZbV7mxT9RYFEdr94tmR02zCb7dMemmRYp5BM/3UTg1/aTjp73sz66l40gLRDkzAzbc2SuFlQQjJsKo7ICbNQogDczUEu7QiTpbMRAz/fKfXtww4OyzDGv71i62gie4XMZ4RQDetd/RjbUp6lJkc1qFrwhLaL8Wr6zWN2sHSvJNMJtqs3u7CWA0HSYzpsnJa+Z6x/3zPqp2nSFpb61fBRe8dsdGIJoK4kHw1BpFBV8bNRy2AKntpjqbvt23kXm5PCW78+3LPD/jujBV57efqb1FvLexmOhJYksBFxE8IiQp/quk/c7BoUxVP96pRszTxjSaXCTJZK933W2X7l7np+enqLXUMK+7yPjYOoY2oXhjc6EaS5XWz5oeiSDBdDwBLiKQEVIpRzkos7ymkInlvHUU+M3NMAflOy22Dd2r9JI62vB/DPN5/J08iZtd2mdF/ZReDIoUfoA/AwJm/Mby9OyCIBvIdc478eXzsJq9hLES5/FVHLH9EwdTeqhhR0+GdNfd5maemeHuOTASFpEgNy3lArfUJ9qeHPAb5dF5WXIy0XD/F38virNV3hC4rikCoOcZ2oZDi1ak/pdvZbg9xDjS3mcG0TEn63ACSEmdOxFsh9M4YHcWuZbHFk6Ur4h6NxFtlnua09rD4GSgR2ik6MvKC4Nm3gmh+2iCNAtxTGKG0jZh8OFk4jZrBflgJLVdRywlWx7yRa+iBT7mrTy8ZWCNqfKdl98OoJH6yZG0y7VoLQCRyZ8byyXu5/MJqUfFoFr4jV2UfdLq5rKTC6vEwPVOPNdB+EuqOUVw6Za7tb5D9OcJCG5EBVGcBrRfyxez5J0Gwx6RJ14QIjk5dTboW7xp3qpVadEJS1hGiri6yP7pbgzNjJdPDZ9fn4GuITLl+ydsGUmm+lyo9Jb5SmlE6cyQRHiOKYA2yc2+x6+cKuTqJcrNAUAJXgKXPKsyFudTMPV6+XRDcAPXeDGUEDtKF18VunSRXbWDXQh4auEknor4ANt/XH0iEIVenfWzOomTLP16/yA3oLixZCmG0mqNHh5hgB7xiQJAFZqO4s4PWP4bTpk/uU1j0lTF0ZfhKIr9mkLGhAVHipo8/ClkufDgDJ4ZWxBp+taOAanPn71c2aaq+jXSKZiagMyCUYkqG1lMxMt4SHVqiJtkzy8jg8MgGlu5GgZZ6GLI8ykmDlAZp+9zwdKTUoyHzSW7v+tuicTw+yA9NvAmrvnLWJ2Oa4VoIXRl7EGfVIsTew4kpVZWRFPQqNT/tae4aReeEgUXUMt6G/N+3YroshHebzJIxZXuggJn+7kL+O3Fbp8L1l0IAMtBuJJ7hgUlJ6RpNDflU7ALFknAGqGfkpX5VV5uyh+NheRSDA4zF+54J6SrLf20yPFkvWu3G+TVHDdlLp9ETFYAvhCUEgSknFxGQDXVj1hl2fRmx/TF0jK9Pa6+YA8wthhsvm+zrs4P0AsAB89X94wXNv+Qx7ZdgCEwfxqiWMGZEs2XYDrG/q5QgDZY65MXkFLiEaQLH7mSTyrFO1AzVu5LLXm1DZLqy2oi56Szdouv1QDHPEaE/DFFpiftD+5LhKzvQLZ4Mj9KkA9pZKxhRlbp+36ZHKwd+zmH0IQ/e7yJPKDXvz1BMC7OZdtpeuZQACBCsjWhse96igaxn8Zcp+DR1f3UJKZON9gDNFrGgSMWZMpr3BIV6GXqdqA/p7DLX1yUW31IPHNE6zmcft+AkQI03ZNWvxosI8guTE7fHLgzGK552BuaRhUemUqw4SFODaE8CaVRvBdqz00G/4rPgGyEy/Qm/miklBtag15sgqw6zl3TkBjh2VxL2HpyGPaS73LoGQd/Sh8XD9L5zgrNnf0IYeDY50yUhui2iXx1+YB+hr7g0wACEIABFko8E1ggiSUADYMNNc43+wS7av8ruMCog4svxP+RHB188pmZkhg3RPeDll08L7lNULjkBpoL1sQnZ5+jkayQpICJ/aL6Yqz99SzFY+1LIo+iy9MblBH/xT4HzB1OMMFkcojlqki8lr1l4M6GYMeGA5RpvM2dWl7cQltrlWAeF0ONR/XppuaRyZJ/mbfW83rMnOfD6qEzEAC1/0BAtXeyNr+vAAAAAAAAAAAAAA';
+async function renderCertificate({name,completionDate,credentialId}) {
+  await leaf.decode();
+  const c = canvas.getContext('2d');
+  if (!c) throw new Error('Certificate rendering is unavailable.');
+  const navy='#002855', blue='#0070f0',sky='#46b1ef',lime='#97e152', ink='#001731';
+  c.setTransform(3,0,0,3,0,0);
+  function fill(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+  function label(text,x,y,size,color=navy,bold=false,max=1000){
+    c.font=(bold?'bold ':'')+size+'px Arial, "Liberation Sans", sans-serif';
+    c.fillStyle=color;c.textBaseline='middle';c.textAlign='left';c.fillText(text,x,y,max);
+  }
+  function shape(points,color){
+    c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=color;c.fill();
+  }
+  function ring(x,y,r,color,width){
+    c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  }
+  fill(0,0,1400,850,'white');
+  const g=c.createLinearGradient(0,0,300,850);
+  g.addColorStop(0,ink);g.addColorStop(.65,navy);g.addColorStop(1,'#06467b');
+  fill(0,0,300,850,g);
+  fill(300,0,6,850,sky);fill(300,0,6,176,lime);
+  for(let i=0;i<13;i++)ring(-115,1020,355+i*17,'#ffffff18',1.6);
+  for(let i=0;i<9;i++)ring(355,-170,220+i*17,'#ffffff15',1.6);
+  shape([[99,394],[53,547],[102,523],[127,567],[164,420]],blue);
+  shape([[202,394],[247,547],[199,523],[174,567],[136,420]],sky);
+  c.beginPath();c.arc(150,362,99,0,Math.PI*2);c.fillStyle=navy;c.fill();
+  ring(150,362,99,lime,5);
+  c.save();
+  c.beginPath();c.arc(150,362,88,0,Math.PI*2);c.clip();
+  c.drawImage(leaf,54,35,214,214,62,274,176,176);
+  c.restore();
+  label('WESTERN GOVERNORS UNIVERSITY',380,85,23,navy,true);
+  label('Academic Services',380,121,23,'#445e78');
+  fill(380,167,940,2,'#d6e3eb');fill(380,166,116,4,blue);
+  label('Certificate of Completion',378,248,66,navy,true,950);
+  label('Presented to',380,329,26,'#445e78');
+  let size=74;
+  do {c.font='bold '+size+'px Arial, "Liberation Sans", sans-serif';if(c.measureText(name).width<=938)break;size--}while(size>26);
+  label(name,378,406,size,blue,true,938);
+  fill(380,465,940,2,'#d6e3eb');
+  label('For completing the Peer Navigator New Hire Training Program',380,520,27,navy);
+  label('Introduction to Coaching and Helping Others Learn',380,577,36,navy,true,940);
+  label('Training covered coaching skills, the AFFIRM framework, study strategies,',380,633,25,'#394f68');
+  label('and inclusive ways to support students in appointments and live events.',380,669,25,'#394f68');
+  fill(380,714,940,2,'#d6e3eb');
+  label('COMPLETION DATE',380,757,17,'#445e78',true);
+  label(completionDate,380,796,23,navy,true,310);
+  label('CREDENTIAL ID',744,757,17,'#445e78',true);
+  label(credentialId,744,796,21,navy,false,575);
+  document.getElementById('identity').textContent=name+' • '+completionDate+' • Credential ID: '+credentialId;
+  canvas.setAttribute('aria-label','Peer Navigator training certificate for '+name+' dated '+completionDate+'. Credential ID: '+credentialId);
+}
+
+// Create a dependency-free, single-page US Legal landscape PDF from the
+// high-resolution certificate canvas. All PDF offsets use byte lengths.
+async function makePdf() {
+  const jpg = await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Cannot create image')),'image/jpeg',0.96));
+  const image = new Uint8Array(await jpg.arrayBuffer());
+  const encoder = new TextEncoder();
+  const parts = [];
+  let length = 0;
+  const positions = [0];
+  function push(data) {
+    const bytes=typeof data==='string'?encoder.encode(data):data;
+    parts.push(bytes); length+=bytes.length;
+  }
+  function object(n,body) {
+    positions[n]=length; push(n+' 0 obj\n'); push(body); push('\nendobj\n');
+  }
+  push('%PDF-1.4\n');
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  object(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  object(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1008 612] /Resources << /XObject << /Cert 4 0 R >> >> /Contents 5 0 R >>');
+  positions[4]=length;
+  push('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+image.length+' >>\nstream\n');
+  push(image); push('\nendstream\nendobj\n');
+  const commands='q\n1008 0 0 612 0 0 cm\n/Cert Do\nQ\n';
+  object(5,'<< /Length '+encoder.encode(commands).length+' >>\nstream\n'+commands+'endstream');
+  const xref=length;
+  push('xref\n0 6\n0000000000 65535 f \n');
+  for(let i=1;i<=5;i++)push(String(positions[i]).padStart(10,'0')+' 00000 n \n');
+  push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'});
+}
+
+function newId(){
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  bytes[6]=(bytes[6]&15)|64; bytes[8]=(bytes[8]&63)|128;
+  const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+  return 'PN-'+[hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+}
+nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit.click()}});
+submit.addEventListener('click', async (event)=>{
+  event.preventDefault();
+  if (issued || submit.disabled) return;
+  const name=nameInput.value.trim();
+  if(!name || /[\x00-\x1f\x7f]/.test(name)) {
+    setStatus('Please enter your full name.',true); nameInput.focus(); return;
+  }
+  if(!completeInput.checked){setStatus('Please confirm your training completion.',true);completeInput.focus();return;}
+  submit.disabled=true;
+  try {
+    issued={name,credentialId:newId(),completionDate:new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'long',day:'numeric',year:'numeric'}).format(new Date())};
+    await renderCertificate(issued);
+    certificate.hidden=false;
+    nameInput.readOnly=true;
+    completeInput.disabled=true;
+    submit.textContent='Certificate created';
+    setStatus('Your PDF is ready. Sending your completion to the training team…');
+  } catch {
+    issued=null; submit.disabled=false;
+    setStatus('Unable to create your certificate. Open this page in a current browser and try again.',true);return;
+  }
+  statusEl.scrollIntoView?.({block:'center'});
+  if(location.origin!=='https://jennifercrain.github.io'){
+    setStatus('Preview only. Your PDF is available, but no Teams notification was sent. Submit on the published training site to record completion.',true);return;
+  }
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  try{
+    const response=await fetch(endpoint,{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({name,completed:true,credentialId:issued.credentialId})});
+    if(!response.ok) throw Error();
+    const data=await response.json();
+    if(data.message!=='Accepted'||!/^PN-[A-F0-9-]{36}$/.test(data.credentialId)){
+      setStatus('Your PDF is ready. The training service did not confirm your credential ID. Send your PDF to the Training Supervisor.',true);return;
+    }
+    if(data.credentialId!==issued.credentialId || data.completionDate!==issued.completionDate){
+      issued.credentialId=data.credentialId;issued.completionDate=data.completionDate;
+      await renderCertificate(issued);
+      setStatus('Completion submitted. Download the updated PDF below to match the training record.');return;
+    }
+    setStatus('Your completion was submitted to the training team. Your PDF is ready.');
+  }catch{
+    setStatus('Your PDF is ready, but we couldn’t confirm the Teams notification. Please email your PDF to the Training Supervisor.',true);
+  }finally{clearTimeout(timer)}
+});
+
+download.addEventListener('click',async()=>{
+  if(!issued) return;
+  download.disabled=true;
+  try {
+    const pdf=await makePdf();
+    const url=URL.createObjectURL(pdf);
+    const a=document.createElement('a');
+    const safeName=issued.name.replace(/[^a-zA-Z0-9 -]/g,'').trim().replace(/\s+/g,'_').slice(0,100);
+    a.href=url; a.download=(safeName?safeName+'_':'')+'Peer_Navigator_Training_Certificate.pdf';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),10000);
+  } catch {
+    setStatus('The PDF could not be downloaded. Please try again.',true);
+  } finally {
+    download.disabled=false;
+  }
+});
+submit.disabled=false;setStatus('');
+})();
+</script></body></html>
